@@ -1,0 +1,336 @@
+[
+  {
+    "question": "Cloud 1 có CPU bao nhiêu core?",
+    "ground_truth": [
+      "1 Core",
+      "CPU: 1 Core",
+      "Cloud 1 CPU 1 core"
+    ]
+  },
+  {
+    "question": "Cloud 2 có bao nhiêu GB RAM?",
+    "ground_truth": [
+      "2 GB",
+      "RAM: 2GB",
+      "Cloud 2 RAM 2 GB"
+    ]
+  },
+  {
+    "question": "Cloud 3 có dung lượng ổ cứng là bao nhiêu?",
+    "ground_truth": [
+      "100 GB",
+      "Disk: 100GB",
+      "Ổ cứng 100 GB"
+    ]
+  },
+  {
+    "question": "Cloud 4 cấu hình bao nhiêu?",
+    "ground_truth": [
+      "CPU 4 Core, Ram 8 GB, lưu trữ 100GB",
+      "CPU: 4 Core, RAM: 8GB, Lưu trữ: 100GB",
+      "Cấu hình cloud 4 gồm 4 CPU core, ram 8GB và lưu trữ 100GB"
+    ]
+  },
+  {
+    "question": "Cloud 5 hỗ trợ loại ổ cứng nào?",
+    "ground_truth": [
+      "SSD và HDD",
+      "Ổ cứng SSD và ổ cứng HDD"
+    ]
+  },
+  {
+    "question": "Cloud 6 có RAM bao nhiêu?",
+    "ground_truth": [
+      "32 GB",
+      "RAM: 32GB"
+    ]
+  },
+  
+  {
+    "question": "Có thể cài đặt hệ điều hành Windows trên Cloud không?",
+    "ground_truth": [
+      "Có",
+      "Hỗ trợ Windows"
+    ]
+  },
+  {
+    "question": "Có hỗ trợ cài đặt Linux không?",
+    "ground_truth": [
+      "Có",
+      "Hỗ trợ Linux"
+    ]
+  },
+  {
+    "question": "Cloud Server hỗ trợ GPU không?",
+    "ground_truth": [
+      "Không",
+      "Chưa hỗ trợ GPU"
+    ]
+  },
+  {
+    "question": "Có thể mở rộng ổ cứng vào Cloud Server không?",
+    "ground_truth": [
+      "Có",
+      "Hỗ trợ thêm ổ cứng"
+    ]
+  },
+
+  {
+    "question": "Có thể quản lý Cloud Server qua portal không?",
+    "ground_truth": [
+      "Có",
+      "Portal quản lý"
+    ]
+  },
+  {
+    "question": "Cloud 1 SSD 1 tháng giá bao nhiêu?",
+    "ground_truth": [
+      "240.000 VNĐ và 190.000 VNĐ",
+      "240.000đ 190.000đ/tháng"
+    ]
+  },
+  {
+    "question": "Cloud 2 HDD giá thuê theo 6 tháng bao nhiêu?",
+    "ground_truth": [
+      "2.200.000 VNĐ",
+      "2.200.000đ/6 tháng"
+    ]
+  },
+  {
+    "question": "Cloud 3 giá thuê theo 12 tháng là bao nhiêu?",
+    "ground_truth": [
+      "11.260.000 VNĐ hoặc 8.500.000 VNĐ",
+      "11.260.000 hoặc 8.500.000",
+      "11.260.000",
+      "8.500.000",
+      "11.260.000 VNĐ",
+      "8.500.000 VNĐ"
+    ]
+  },
+  {
+    "question": "Mua thêm 10GB backup giá bao nhiêu 1 tháng?",
+    "ground_truth": [
+      "15.000 VNĐ",
+      "Backup 15.000đ/tháng"
+    ]
+  },
+  {
+    "question": "1 IP Public giá bao nhiêu 1 tháng?",
+    "ground_truth": [
+      "15.000 VNĐ",
+      "IP Public 15.000đ/tháng"
+    ]
+  },
+  
+  {
+    "question": "Thời gian cam kết dịch vụ là bao lâu?",
+    "ground_truth": [
+      "12 tháng",
+      "Cam kết 12 tháng"
+    ]
+  },
+  {
+    "question": "SLA dịch vụ Cloud Server đảm bảo uptime bao nhiêu phần trăm?",
+    "ground_truth": [
+      "99.5%",
+      "Uptime 99.5%"
+    ]
+  },
+  {
+    "question": "Nếu khách hàng không thanh toán thì xử lý thế nào?",
+    "ground_truth": [
+      "Tạm ngừng dịch vụ",
+      "Khóa dịch vụ"
+    ]
+  },
+  {
+    "question": "Mobifone có trách nhiệm bảo mật dữ liệu không?",
+    "ground_truth": [
+      "Có",
+      "Bảo mật dữ liệu"
+    ]
+  },
+  {
+    "question": "Phí dịch vụ thanh toán theo hình thức nào?",
+    "ground_truth": [
+      "Chuyển khoản ngân hàng",
+      "Thanh toán trực tuyến"
+    ]
+  },
+  {
+    "question": "Khách hàng có thể khiếu nại trong bao lâu?",
+    "ground_truth": [
+      "30 ngày",
+      "Thời hạn khiếu nại 30 ngày"
+    ]
+  },
+  {
+    "question": "Dữ liệu khách hàng được lưu trữ ở đâu?",
+    "ground_truth": [
+      "Trung tâm dữ liệu Mobifone",
+      "Data center"
+    ]
+  },
+  {
+    "question": "Có hoàn phí khi hủy dịch vụ không?",
+    "ground_truth": [
+      "Không",
+      "Không hoàn phí"
+    ]
+  },
+  {
+    "question": "Có hỗ trợ kỹ thuật 24/7 không?",
+    "ground_truth": [
+      "Có",
+      "Support 24/7"
+    ]
+  },
+  {
+    "question": "Có backup tự động không?",
+    "ground_truth": [
+      "Có",
+      "Tự động backup"
+    ]
+  },
+  {
+    "question": "Có chính sách bảo mật dữ liệu cá nhân không?",
+    "ground_truth": [
+      "Có",
+      "Đảm bảo bảo mật"
+    ]
+  },
+  {
+    "question": "Có chính sách bồi thường SLA không?",
+    "ground_truth": [
+      "Có",
+      "Bồi thường SLA"
+    ]
+  },
+  
+  {
+    "question": "Có giới hạn số lượng Cloud Server không?",
+    "ground_truth": [
+      "Không",
+      "Không giới hạn"
+    ]
+  },
+  {
+    "question": "Làm sao để khởi tạo Cloud Server mới?",
+    "ground_truth": [
+      "Vào portal",
+      "Khởi tạo trên giao diện web"
+    ]
+  },
+  {
+    "question": "Làm sao để khởi động lại Cloud Server?",
+    "ground_truth": [
+      "Nhấn Restart",
+      "Khởi động lại từ portal"
+    ]
+  },
+  {
+    "question": "Làm sao để tắt Cloud Server?",
+    "ground_truth": [
+      "Nhấn Shutdown",
+      "Tắt trên giao diện web"
+    ]
+  },
+  {
+    "question": "Làm sao để xóa Cloud Server?",
+    "ground_truth": [
+      "Delete VM",
+      "Xóa trong portal"
+    ]
+  },
+  {
+    "question": "Làm sao để gắn thêm IP tĩnh?",
+    "ground_truth": [
+      "Add IP",
+      "Mua thêm IP"
+    ]
+  },
+  {
+    "question": "Có thể đổi hệ điều hành không?",
+    "ground_truth": [
+      "Có",
+      "Reinstall OS"
+    ]
+  },
+  {
+    "question": "Có thể xem log hoạt động ở đâu?",
+    "ground_truth": [
+      "Tab Logs",
+      "Mục nhật ký"
+    ]
+  },
+  {
+    "question": "Làm sao để backup dữ liệu?",
+    "ground_truth": [
+      "Chọn Backup",
+      "Tạo bản sao lưu"
+    ]
+  },
+  {
+    "question": "Làm sao để restore dữ liệu?",
+    "ground_truth": [
+      "Chọn Restore",
+      "Khôi phục từ backup"
+    ]
+  },
+  {
+    "question": "Có thể kết nối Cloud Server bằng SSH không?",
+    "ground_truth": [
+      "Có",
+      "Kết nối SSH"
+    ]
+  },
+  {
+    "question": "Có thể đổi mật khẩu người dùng không?",
+    "ground_truth": [
+      "Có",
+      "Đổi mật khẩu"
+    ]
+  },
+  {
+    "question": "Có thể giám sát tài nguyên ở đâu?",
+    "ground_truth": [
+      "Tab Monitoring",
+      "Mục giám sát"
+    ]
+  },
+  {
+    "question": "Có thể cấu hình cảnh báo không?",
+    "ground_truth": [
+      "Có",
+      "Cấu hình cảnh báo"
+    ]
+  },
+  {
+    "question": "Có thể mở port mới không?",
+    "ground_truth": [
+      "Có",
+      "Mở port trên firewall"
+    ]
+  },
+  {
+    "question": "Có thể upload ISO không?",
+    "ground_truth": [
+      "Có",
+      "Upload file ISO"
+    ]
+  },
+  {
+    "question": "Có thể thay đổi cấu hình phần cứng không?",
+    "ground_truth": [
+      "Có",
+      "Nâng cấp cấu hình"
+    ]
+  },
+  {
+    "question": "Có thể giảm cấu hình không?",
+    "ground_truth": [
+      "Có",
+      "Giảm cấu hình VM"
+    ]
+  }
+]

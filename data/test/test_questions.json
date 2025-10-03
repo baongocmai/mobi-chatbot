@@ -1,0 +1,51 @@
+[
+  {"question": "Cloud 1 có CPU bao nhiêu core?", "ground_truth": ["CPU: 1 Core"]},
+  {"question": "Cloud 1 có RAM bao nhiêu GB?", "ground_truth": ["RAM: 1 GB"]},
+  {"question": "Cloud 1 có dung lượng lưu trữ bao nhiêu?", "ground_truth": ["Lưu trữ: 20 GB"]},
+  {"question": "Giá Cloud 1 trả trước 1 tháng với SSD là bao nhiêu?", "ground_truth": ["240.000 VNĐ"]},
+  {"question": "Giá Cloud 1 trả trước 6 tháng với HDD là bao nhiêu?", "ground_truth": ["1.090.000 VNĐ"]},
+
+  {"question": "Cloud 2 có CPU bao nhiêu core?", "ground_truth": ["CPU: 2 Core"]},
+  {"question": "Cloud 2 có RAM bao nhiêu GB?", "ground_truth": ["RAM: 2 GB"]},
+  {"question": "Cloud 2 có dung lượng lưu trữ bao nhiêu?", "ground_truth": ["Lưu trữ: 40 GB"]},
+  {"question": "Giá Cloud 2 trả trước 12 tháng với SSD là bao nhiêu?", "ground_truth": ["5.300.000 VNĐ"]},
+
+  {"question": "Cloud 3 có CPU bao nhiêu core?", "ground_truth": ["CPU: 4 Core"]},
+  {"question": "Cloud 3 có RAM bao nhiêu GB?", "ground_truth": ["RAM: 4 GB"]},
+  {"question": "Cloud 3 có dung lượng lưu trữ bao nhiêu?", "ground_truth": ["Lưu trữ: 100 GB"]},
+  {"question": "Giá Cloud 3 trả trước 1 tháng với HDD là bao nhiêu?", "ground_truth": ["770.000 VNĐ"]},
+
+  {"question": "Cloud 4 có CPU bao nhiêu core?", "ground_truth": ["CPU: 4 Core"]},
+  {"question": "Cloud 4 có RAM bao nhiêu GB?", "ground_truth": ["RAM: 8 GB"]},
+  {"question": "Cloud 4 có dung lượng lưu trữ bao nhiêu?", "ground_truth": ["Lưu trữ: 100 GB"]},
+  {"question": "Giá Cloud 4 trả trước 12 tháng với SSD là bao nhiêu?", "ground_truth": ["15.200.000 VNĐ"]},
+
+  {"question": "Cloud 5 có CPU bao nhiêu core?", "ground_truth": ["CPU: 8 Core"]},
+  {"question": "Cloud 5 có RAM bao nhiêu GB?", "ground_truth": ["RAM: 16 GB"]},
+  {"question": "Cloud 5 có dung lượng lưu trữ bao nhiêu?", "ground_truth": ["Lưu trữ: 200 GB"]},
+  {"question": "Giá Cloud 5 trả trước 1 tháng với SSD là bao nhiêu?", "ground_truth": ["2.760.000 VNĐ"]},
+
+  {"question": "Cloud 6 có CPU bao nhiêu core?", "ground_truth": ["CPU: 8 Core"]},
+  {"question": "Cloud 6 có RAM bao nhiêu GB?", "ground_truth": ["RAM: 32 GB"]},
+  {"question": "Cloud 6 có dung lượng lưu trữ bao nhiêu?", "ground_truth": ["Lưu trữ: 200 GB"]},
+  {"question": "Giá Cloud 6 trả trước 6 tháng với HDD là bao nhiêu?", "ground_truth": ["21.300.000 VNĐ"]},
+
+  {"question": "Chi phí mua thêm 1 CPU là bao nhiêu?", "ground_truth": ["100 VNĐ/tháng"]},
+  {"question": "Chi phí mua thêm 1 GB RAM là bao nhiêu?", "ground_truth": ["100 VNĐ/tháng"]},
+  {"question": "Chi phí mua thêm 10 GB SSD là bao nhiêu?", "ground_truth": ["35 VNĐ/tháng"]},
+  {"question": "Chi phí mua thêm 10 GB HDD là bao nhiêu?", "ground_truth": ["20 VNĐ/tháng"]},
+  {"question": "Chi phí mua thêm 1 IP Public là bao nhiêu?", "ground_truth": ["120 VNĐ/tháng"]},
+  {"question": "Chi phí mua thêm 10 GB Backup là bao nhiêu?", "ground_truth": ["15 VNĐ/tháng"]},
+  
+  {"question": "Điều kiện để sử dụng dịch vụ Cloud Server của MobiFone là gì?", "ground_truth": ["Khách hàng cần có tài khoản và đăng ký dịch vụ hợp lệ theo hợp đồng"]},
+  {"question": "MobiFone có cam kết chất lượng dịch vụ Cloud Server không?", "ground_truth": ["Cam kết mức độ sẵn sàng dịch vụ (SLA) tối thiểu 99,9%"]},
+  {"question": "Khách hàng phải thanh toán phí dịch vụ Cloud Server theo hình thức nào?", "ground_truth": ["Thanh toán trước theo chu kỳ đã đăng ký (1 tháng, 6 tháng hoặc 12 tháng)"]},
+  {"question": "Khi nào dịch vụ Cloud Server sẽ bị tạm ngưng?", "ground_truth": ["Dịch vụ sẽ bị tạm ngưng nếu khách hàng không thanh toán đúng hạn"]},
+
+  {"question": "Làm sao để khởi tạo một máy chủ Cloud mới?", "ground_truth": ["Đăng nhập portal MobiFone Cloud, chọn dịch vụ Cloud Server, nhấn 'Khởi tạo máy chủ' và nhập cấu hình"]},
+  {"question": "Hướng dẫn reset mật khẩu Cloud Server như thế nào?", "ground_truth": ["Truy cập portal quản trị, chọn máy chủ, nhấn 'Reset mật khẩu'"]},
+  {"question": "Làm thế nào để mở port tường lửa cho Cloud Server?", "ground_truth": ["Trong portal quản trị, chọn máy chủ, mở mục 'Cấu hình tường lửa' và thêm rule port cần mở"]},
+  {"question": "Khách hàng có thể sao lưu dữ liệu Cloud Server không?", "ground_truth": ["Có, khách hàng có thể sử dụng tính năng Backup/Restore trên portal"]},
+  {"question": "Làm thế nào để gán thêm địa chỉ IP Public cho máy chủ?", "ground_truth": ["Trong portal quản trị, chọn máy chủ, vào mục 'Cấu hình mạng' và gán thêm IP Public"]},
+  {"question": "Có thể cài lại hệ điều hành cho Cloud Server không?", "ground_truth": ["Có, trong portal quản trị, chọn máy chủ và chọn 'Cài lại hệ điều hành'"]}
+]

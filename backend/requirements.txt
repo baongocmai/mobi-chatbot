@@ -1,0 +1,30 @@
+weaviate-client>=4.7.0
+fastapi>=0.95.0
+uvicorn>=0.22.0
+google-generativeai>=0.8.5
+rapidfuzz
+python-docx
+pdfplumber 
+beautifulsoup4
+unstructured[all-docs]
+python-dotenv
+
+
+# ---- CPU Only ----
+torch==2.6.0
+torchvision==0.21.0
+torchaudio==2.6.0
+
+# Docling ecosystem
+docling==2.39.0
+docling-core==2.42.0
+docling-ibm-models==3.8.1
+docling-parse==4.1.0
+
+openai==1.95.1
+
+# aiosmtplib email-validator
+
+# fe
+# lucide-react
+# axios
