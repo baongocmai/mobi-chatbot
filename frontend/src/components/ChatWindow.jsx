@@ -1,6 +1,9 @@
 import { useState, useEffect, useRef } from "react";
 import axios from "axios";
 import './ChatWidget.css';
+
+// Configure axios defaults for long AI processing
+axios.defaults.timeout = 30000; // 30 seconds globally
 import ReactMarkdown from "react-markdown";
 import { FaUserCircle, FaPaperPlane, FaMicrophoneAlt } from "react-icons/fa";
 
@@ -12,6 +15,12 @@ export default function ChatWindow({ onClose }) {
   const messagesEndRef = useRef(null);
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   const recognitionRef = useRef(null);
+  
+  // API URL: Use relative path (proxied by nginx in production)
+  // In dev: set VITE_API_URL=http://localhost:8000/api
+  // In prod: nginx proxies /api/* to backend:8000/api/*
+  const API_URL = import.meta.env.VITE_API_URL || "/api";
+  
   const suggestedQuestions = [
   "Mobifone có các gói Cloud Server nào?",
   "Các dịch vụ có ưu đãi như thế nào?",
@@ -87,12 +96,24 @@ const handleSend = async (q) => {
   setLoading(true);
 
   const historyPairs = getHistoryPairs(updatedMessages);
-  const API_URL = "http://localhost:8000";
+  // Use relative URL to work with both localhost and ngrok
+  const API_URL = "/api";
 
   try {
-    const res = await axios.post(`${API_URL}/query`, {
+    const requestData = {
       question: currentQuestion,
+      user_id: "web_user_" + Date.now(), // Generate unique user ID
       history: historyPairs,
+    };
+    
+    console.log("Sending request to:", `${API_URL}/v1/query`);
+    console.log("Request data:", requestData);
+    
+    const res = await axios.post(`${API_URL}/v1/query`, requestData, {
+      timeout: 30000, // 30 seconds timeout for AI processing
+      headers: {
+        'Content-Type': 'application/json'
+      }
     });
 
     const botMsg = {
@@ -104,9 +125,19 @@ const handleSend = async (q) => {
     setMessages((prev) => [...prev, botMsg]);
   } catch (err) {
     console.error("API call error:", err);
+    console.error("Error details:", err.response?.data);
+    console.error("Error status:", err.response?.status);
+    
+    let errorMessage = "Xin lỗi, hiện không thể xử lý yêu cầu.";
+    if (err.response?.data?.detail) {
+      errorMessage += ` (${err.response.data.detail})`;
+    } else if (err.message) {
+      errorMessage += ` (${err.message})`;
+    }
+    
     setMessages((prev) => [
       ...prev,
-      { role: "bot", content: "Xin lỗi, hiện không thể xử lý yêu cầu." },
+      { role: "bot", content: errorMessage },
     ]);
   } finally {
     setLoading(false);

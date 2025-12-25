@@ -1,0 +1,87 @@
+# ==========================================================================
+# BACKEND .DOCKERIGNORE - Optimize build context
+# ==========================================================================
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Documentation
+docs/
+*.md
+README.*
+
+# Git
+.git/
+.gitignore
+
+# Docker files
+Dockerfile*
+docker-compose*
+
+# Environment files (except template)
+.env*
+!.env.example
+
+# Testing and development files
+tests/
+test_*
+*_test.py
+testing/
+benchmark*/
+performance*/
+
+# Frontend files (not needed in backend build)
+frontend/
+nginx/
+node_modules/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp

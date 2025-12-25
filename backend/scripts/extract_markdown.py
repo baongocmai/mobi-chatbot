@@ -9,6 +9,9 @@ from processor.utils import get_logger
 
 logger = get_logger(__name__)
 
+# Define project root
+PROJECT_ROOT = Path(__file__).parent.parent.parent
+
 
 def convert_single(file_path_str: str, output_dir_str: str):
     # Import trong tiến trình con (bắt buộc)
@@ -57,7 +60,7 @@ def convert_single(file_path_str: str, output_dir_str: str):
 
         result = converter.convert(file_path)
         if not result.document:
-            return f"⚠️ Không lấy được nội dung từ: {file_path.name}"
+            return f"Không lấy được nội dung từ: {file_path.name}"
 
         serializer = MarkdownDocSerializer(
             doc=result.document,
@@ -85,16 +88,16 @@ def convert_single(file_path_str: str, output_dir_str: str):
         meta_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
 
         duration = (datetime.now() - start).total_seconds()
-        return f"✅ Done: {file_path.name} ({duration:.2f}s)"
+        return f"Done: {file_path.name} ({duration:.2f}s)"
 
     except Exception as e:
-        return f"❌ Failed: {file_path.name} - {e}"
+        return f"Failed: {file_path.name} - {e}"
 
 
 def convert_folder(input_dir: Path, output_dir: Path, max_workers: int = 4):
     supported_ext = [".pdf", ".docx"]
     files = [p for p in input_dir.iterdir() if p.suffix.lower() in supported_ext]
-    logger.info(f"📁 Tìm thấy {len(files)} file hợp lệ trong {input_dir}")
+    logger.info(f"Tìm thấy {len(files)} file hợp lệ trong {input_dir}")
 
     with ProcessPoolExecutor(max_workers=max_workers) as executor:
         futures = [
@@ -105,10 +108,28 @@ def convert_folder(input_dir: Path, output_dir: Path, max_workers: int = 4):
         for future in as_completed(futures):
             logger.info(future.result())
 
-    logger.info("✅ Hoàn tất convert tất cả file bằng Docling.")
+    logger.info("Hoàn tất convert tất cả file bằng Docling.")
 
 
 if __name__ == "__main__":
-    input_dir = Path("E:/VHC/cloudserver/data/drive/raw")  # Thay đổi nếu cần
-    output_dir = Path("E:/VHC/cloudserver/data/markdown/extracted")
-    convert_folder(input_dir, output_dir, max_workers=4)
+    import sys
+    
+    # Check if single file argument provided
+    if len(sys.argv) > 1:
+        # Process single file
+        file_path = Path(sys.argv[1])
+        if not file_path.exists():
+            logger.error(f"File not found: {file_path}")
+            sys.exit(1)
+        
+        output_dir = PROJECT_ROOT / "data" / "markdown/extracted"
+        output_dir.mkdir(parents=True, exist_ok=True)
+        
+        logger.info(f"Processing single file: {file_path}")
+        convert_single_file(file_path, output_dir)
+    else:
+        # Process entire folder
+        input_dir = PROJECT_ROOT / "data" / "drive/raw" 
+        output_dir = PROJECT_ROOT / "data" / "markdown/extracted"
+        convert_folder(input_dir, output_dir, max_workers=4)
+

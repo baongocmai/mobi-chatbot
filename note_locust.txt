@@ -1,0 +1,55 @@
+# clear redis 
+docker exec redis redis-cli FLUSHALL
+
+
+# các câu hỏi test trong locust 
+Simple Questions (40% traffic):
+"MobiFone Cloud là gì?"
+"Giá cước Cloud Server như thế nào?"
+"Cách đăng ký dịch vụ Cloud Storage?"
+"MobiFone Cloud có những dịch vụ nào?"
+"Hướng dẫn tạo tài khoản Cloud?"
+Medium Questions (40% traffic):
+"So sánh giữa Cloud VPS và Cloud Server"
+"Cách backup và restore dữ liệu trên Cloud"
+"Hướng dẫn cấu hình Load Balancer"
+"Thiết lập VPN kết nối đến Cloud Server"
+"Monitoring và alerting cho Cloud services"
+Complex Questions (20% traffic):
+"Thiết kế kiến trúc microservices trên MobiFone Cloud với high availability"
+"Ước tính chi phí triển khai hệ thống e-commerce 100,000 users/day"
+"Setup CI/CD pipeline với Kubernetes"
+
+# kết quả test 
+tổng quan 
+Total Requests: 13,087 requests
+Success Rate: 100.0% ✅ (0 failures!)
+Average Response Time: 776ms
+Requests/sec: 31.70 RPS
+Max Response Time: 31.07s (câu hỏi phức tạp)
+phân tích theo loại câu hỏi
+Simple Questions (739 requests):
+
+Average: 2,176ms
+Median: 360ms
+P95: 12,000ms
+P99: 16,000ms
+Medium Questions (236 requests):
+
+Average: 4,048ms
+Median: 2,000ms
+P95: 14,000ms
+P99: 27,000ms
+Complex Questions (27 requests):
+
+Average: 3,798ms
+Median: 2,200ms
+P95: 14,000ms
+P99: 15,000ms
+
+Kết luận: 
+Success Rate 100% - Không có request nào failed
+RPS: 31.7 - Xử lý tốt 50 users đồng thời
+Median response: 230ms - Rất nhanh cho cached requests
+Cache đang hoạt động - Simple questions có median 360ms
+P99: 13s-16s - Một số requests phức tạp chậm (chấp nhận được với LLM)

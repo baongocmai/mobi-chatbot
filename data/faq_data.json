@@ -1,11 +1,12 @@
 [
   {
     "question": "Mobifone cung cấp các dịch vụ nào?",
-    "answer": "Mobifone cung cấp các dịch vụ cloud như: MobiFone Cloud Server, MobiFone Cloud GPU Server, MobiFone Cloud VPS, MobiFone Object Storage, v.v..."
+    "answer": "MobiFone cung cấp hệ sinh thái dịch vụ cloud toàn diện bao gồm: \n🔹 **Compute**: Cloud Server, Cloud VPS, Cloud GPU Server, Bare Metal Server\n🔹 **Storage**: Object Storage, File Storage, Block Storage, Backup as a Service\n🔹 **Network & Security**: Load Balancer, VPN, Firewall, CDN, DDoS Protection\n🔹 **Platform Services**: Database as a Service, Container Platform, Kubernetes Service\n🔹 **AI/ML Services**: GPU Computing, Machine Learning Platform, AI APIs\n🔹 **Enterprise**: Hybrid Cloud, Private Cloud, Migration Services, 24/7 Support\n\nVui lòng liên hệ (+84) 931.101.101 để tư vấn giải pháp phù hợp với nhu cầu của bạn."
   },
   {
     "question": "Mobifone có dịch vụ lưu trữ không?",
-    "answer": "Có. MobiFone cung cấp các dịch vụ lưu trữ như MobiFone Object Storage, File Storage và Block Storage."
+    "answer": "Có. MobiFone cung cấp giải pháp lưu trữ toàn diện:\n🔹 **Object Storage**: S3-compatible, unlimited capacity, CDN integration\n🔹 **Block Storage**: High-performance SSD/NVMe cho databases, applications\n🔹 **File Storage**: NFS/SMB shared storage cho enterprise workloads\n🔹 **Backup as a Service**: Automated backup, disaster recovery\n🔹 **Archive Storage**: Long-term retention với cost optimization\n🔹 **Data Sync**: Real-time replication, cross-region backup\n\nLiên hệ support.cloud@mobifone.vn để thiết kế storage architecture phù hợp.",
+    "keywords": ["storage", "lưu trữ", "object", "block", "file", "backup", "archive", "s3", "nfs", "ssd"]
   },
   {
     "question": "Có cách nào để tôi liên hệ về dịch vụ?",
@@ -51,5 +52,35 @@
 {
     "question": "Cài đặt máy ảo thế nào?",
     "answer": "Để cài đặt máy ảo trên MobiFone Cloud, bạn có thể thực hiện theo các bước sau:\n\n 1. Chọn loại máy ảo và nhập tên máy ảo: Xác định loại máy và đặt tên.\n 2. Đề xuất khu vực: Hệ thống sẽ tự động gợi ý khu vực triển khai.\n 3. Chọn gói cấu hình máy ảo: Điều chỉnh CPU, RAM, ổ cứng với thanh trượt; hệ thống sẽ hiển thị bảng giá tương ứng.\n 4. Lựa chọn sử dụng IP public: Chọn có hoặc không sử dụng địa chỉ IP công cộng.\n 5. Chọn dung lượng volume gốc: Cấu hình dung lượng ổ đĩa ban đầu.\n 6. Chọn hệ điều hành: Lựa chọn hệ điều hành và phiên bản phù hợp.\n 7. Chọn keypair hoặc nhập public key: Sử dụng keypair có sẵn hoặc nhập mới.\n 8. Review thông tin: Kiểm tra lại toàn bộ thông tin cấu hình.\n 9. Tự động thanh toán: Hệ thống sẽ tiến hành thanh toán tự động.\n 10. Sinh máy ảo: Máy ảo sẽ được tạo và sẵn sàng sử dụng.\n\n Nếu bạn gặp khó khăn trong quá trình thiết lập, vui lòng liên hệ với bộ phận hỗ trợ qua: số điện thoại (+84) 931.101.101 hoặc email support.cloud@mobifone.vn"
-}
+  },
+  {
+    "question": "MobiFone có dịch vụ AI và Machine Learning không?",
+    "answer": "Có. MobiFone cung cấp đầy đủ dịch vụ AI/ML:\n🔹 **GPU Computing**: Cloud GPU Server với NVIDIA Tesla cho deep learning\n🔹 **ML Platform**: Jupyter Notebook, TensorFlow, PyTorch được cài đặt sẵn\n🔹 **AI APIs**: Computer Vision, Natural Language Processing, Speech Recognition\n🔹 **Data Analytics**: Big Data processing, Real-time analytics\n🔹 **AutoML**: Automated machine learning cho doanh nghiệp\n🔹 **Model Deployment**: MLOps pipeline, model serving, A/B testing\n\nLiên hệ (+84) 931.101.101 để tư vấn giải pháp AI phù hợp.",
+    "keywords": ["ai", "machine learning", "gpu", "deep learning", "tensorflow", "pytorch", "data analytics", "automl", "computer vision", "nlp"]
+  },
+  {
+    "question": "Dịch vụ Database as a Service có những gì?",
+    "answer": "MobiFone Database as a Service hỗ trợ:\n🔹 **Relational DB**: MySQL, PostgreSQL, SQL Server với high availability\n🔹 **NoSQL**: MongoDB, Cassandra, Redis cho ứng dụng hiện đại\n🔹 **Data Warehouse**: Analytics và reporting với Clickhouse, BigQuery\n🔹 **Backup & Recovery**: Automated backup, point-in-time recovery\n🔹 **Scaling**: Auto-scaling theo load, read replicas\n🔹 **Security**: Encryption, access control, compliance\n🔹 **Monitoring**: Performance insights, query optimization\n\nLiên hệ support.cloud@mobifone.vn để thiết kế database architecture.",
+    "keywords": ["database", "mysql", "postgresql", "mongodb", "redis", "sql", "nosql", "backup", "scaling", "data warehouse"]
+  },
+  {
+    "question": "Container và Kubernetes services như thế nào?",
+    "answer": "MobiFone Container Platform cung cấp:\n🔹 **Container Registry**: Private Docker registry với security scanning\n🔹 **Kubernetes Service**: Managed K8s clusters, auto-scaling, monitoring\n🔹 **CI/CD Integration**: GitLab, Jenkins pipeline tích hợp sẵn\n🔹 **Service Mesh**: Istio để quản lý microservices communication\n🔹 **DevOps Tools**: Helm charts, monitoring với Prometheus/Grafana\n🔹 **Multi-cluster**: Hybrid và multi-cloud deployments\n🔹 **Security**: Pod security policies, network policies, RBAC\n\nLiên hệ (+84) 931.101.101 để setup container infrastructure.",
+    "keywords": ["container", "kubernetes", "docker", "k8s", "ci/cd", "devops", "microservices", "helm", "istio", "gitlab"]
+  },
+  {
+    "question": "Network và Security services bao gồm những gì?",
+    "answer": "MobiFone Network & Security services:\n🔹 **Load Balancer**: Application/Network LB với SSL termination\n🔹 **VPN**: Site-to-site VPN, point-to-point VPN, SSL VPN\n🔹 **Firewall**: WAF, Network Firewall, DDoS Protection\n🔹 **CDN**: Global content delivery, edge caching, acceleration\n🔹 **DNS**: Managed DNS, traffic routing, health checks\n🔹 **Security Monitoring**: SIEM, threat detection, compliance reporting\n🔹 **SSL/TLS**: Certificate management, encryption in transit\n\nLiên hệ support.cloud@mobifone.vn để tư vấn network security architecture.",
+    "keywords": ["network", "security", "load balancer", "vpn", "firewall", "cdn", "dns", "ssl", "ddos", "waf"]
+  },
+  {
+    "question": "Có dịch vụ Migration và Hybrid Cloud không?",
+    "answer": "Có. MobiFone cung cấp dịch vụ Migration & Hybrid Cloud:\n🔹 **Cloud Migration**: Assessment, planning, execution với minimal downtime\n🔹 **Hybrid Cloud**: Seamless integration giữa on-premise và cloud\n🔹 **Multi-Cloud**: Management across multiple cloud providers\n🔹 **Data Migration**: Database, application, storage migration tools\n🔹 **Disaster Recovery**: Cross-region backup, failover strategies\n🔹 **Professional Services**: Architecture consulting, best practices\n🔹 **24/7 Support**: Migration support, post-migration optimization\n\nLiên hệ (+84) 931.101.101 để lập kế hoạch migration phù hợp.",
+    "keywords": ["migration", "hybrid cloud", "multi-cloud", "disaster recovery", "consulting", "professional services", "data migration"]
+  },
+  {
+    "question": "Tôi có thể mua thêm cấu hình cho máy ảo không?",
+    "answer": "Có, bạn hoàn toàn có thể mua thêm và nâng cấp cấu hình cho máy ảo đang sử dụng. MobiFone cung cấp các dịch vụ bổ sung:\n\n**Các loại cấu hình có thể mua thêm:**\n• **CPU** (core)\n• **RAM** (GB)\n• **SSD** (GB)\n• **HDD** (GB)\n• **IP Public**\n• **Backup** (GB)\n\n**Cách nâng cấp:**\n1. Đăng nhập Portal Cloud tại https://cloud.mobifone.vn/\n2. Chọn Region > Máy ảo > Danh sách máy ảo\n3. Click **\"Nâng cấp cấu hình\"** tại máy ảo cần nâng cấp\n4. Điều chỉnh cấu hình mong muốn\n\n**Để biết giá chi tiết:**\nBạn có thể hỏi tôi cụ thể về giá từng loại, ví dụ:\n- \"Giá mua thêm CPU là bao nhiêu?\"\n- \"Giá RAM bổ sung?\"\n- \"Chi phí thêm ổ cứng SSD?\"\n\nHoặc liên hệ (+84) 931.101.101 / support.cloud@mobifone.vn để được tư vấn chi tiết.",
+    "keywords": ["mua thêm", "nâng cấp", "bổ sung", "cấu hình", "cpu", "ram", "storage", "ssd", "hdd", "ip", "backup", "upgrade", "thêm"]
+  }
 ]

@@ -2,6 +2,7 @@ import weaviate
 import google.generativeai as genai
 import pandas as pd
 import os
+from pathlib import Path
 from typing import List, Dict
 from dotenv import load_dotenv
 import json
@@ -9,10 +10,14 @@ import numpy as np
 import time
 import re
 
+# Thiết lập đường dẫn động
+PROJECT_ROOT = Path(__file__).parent
+DATA_PATH = PROJECT_ROOT / "data"
+
 load_dotenv()
 genai.configure(api_key=os.getenv("GENAI_API_KEY"))
 
-# ================== Kết nối Weaviate ==================
+# Kết nối Weaviate
 def connect_weaviate():
     client = weaviate.connect_to_custom(
         http_host="localhost",
@@ -24,7 +29,7 @@ def connect_weaviate():
     )
     return client
 
-# ================== Embedding ==================
+# Embedding 
 def create_embedding(text: str) -> List[float]:
     response = genai.embed_content(
         model="models/embedding-001",
@@ -33,13 +38,13 @@ def create_embedding(text: str) -> List[float]:
     )
     return response["embedding"]
 
-# ================== Kiểm tra schema ==================
+# Kiểm tra schema 
 def ensure_schema(client):
     collections = client.collections.list_all()
     if "DocumentChunk" not in collections:
         raise RuntimeError("Schema 'DocumentChunk' chưa tồn tại, bạn cần tạo schema trước.")
 
-# ================== Câu hỏi hardcode ==================
+# Câu hỏi hardcode 
 def load_test_questions() -> List[Dict]:
     return [
         {"question": "Cloud 1 có CPU bao nhiêu core?", "ground_truth": ["CPU: 4 Core"]},
@@ -52,7 +57,7 @@ def load_test_questions() -> List[Dict]:
         {"question": "Cloud 8 chạy hệ điều hành nào?", "ground_truth": ["OS: Windows Server 2019"]},
     ]
 
-# ================== Query Weaviate ==================
+# Query Weaviate 
 def query_weaviate(client, query_text: str, top_k=5):
     embedding = create_embedding(query_text)
     collection = client.collections.get("DocumentChunk")
@@ -64,7 +69,7 @@ def query_weaviate(client, query_text: str, top_k=5):
     )
     return results.objects if results and results.objects else []
 
-# ================== Semantic Matching ==================
+# Semantic Matching 
 def cosine_similarity(a, b):
     return np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))
 
@@ -93,25 +98,28 @@ def recall_at_k(retrieved_texts: List[str], ground_truths: List[str], k: int) ->
     recall = relevant_retrieved / total_relevant if total_relevant > 0 else 0.0
     return min(recall, 1.0)
 
-# ================== Load câu hỏi từ file JSON ==================
-def load_test_questions_from_file(filepath="E:/VHC/cloudserver/data/test/test.json") -> List[Dict]:
+# Load câu hỏi từ file JSON 
+def load_test_questions_from_file(filepath=None) -> List[Dict]:
+    if filepath is None:
+        filepath = DATA_PATH / "test" / "test.json"
+    
     if not os.path.exists(filepath):
-        raise FileNotFoundError(f"❌ Không tìm thấy file {filepath}")
+        raise FileNotFoundError(f"Không tìm thấy file {filepath}")
     with open(filepath, "r", encoding="utf-8") as f:
         return json.load(f)
 
-# ================== Pipeline chính ==================
+# Pipeline chính 
 def run_pipeline(use_auto_questions: bool = True):
     client = connect_weaviate()
     ensure_schema(client)
 
     # Chọn nguồn câu hỏi
     if use_auto_questions:
-        questions = load_test_questions_from_file("E:/VHC/cloudserver/data/test/test.json")
-        print(f"✅ Dùng bộ câu hỏi từ file JSON: {len(questions)} câu")
+        questions = load_test_questions_from_file()
+        print(f"Dùng bộ câu hỏi từ file JSON: {len(questions)} câu")
     else:
         questions = load_test_questions()
-        print(f"✅ Dùng bộ câu hỏi hardcode: {len(questions)} câu")
+        print(f"Dùng bộ câu hỏi hardcode: {len(questions)} câu")
 
     k = 3  
     prec_list, rec_list, faith_list, rel_list = [], [], [], []
@@ -124,7 +132,7 @@ def run_pipeline(use_auto_questions: bool = True):
         question_text = q["question"]
         ground_truths = q["ground_truth"] if isinstance(q["ground_truth"], list) else [q["ground_truth"]]
 
-        print(f"▶️ Đang truy vấn: {question_text}")
+        print(f" Đang truy vấn: {question_text}")
         start_time = time.time()
 
         results = query_weaviate(client, question_text, top_k=k)
@@ -178,17 +186,16 @@ def run_pipeline(use_auto_questions: bool = True):
     }
 
     pd.DataFrame([aggregate]).to_csv("aggregate_results.csv", index=False, encoding="utf-8")
-    print(f"\n✅ Kết quả aggregate đã lưu vào aggregate_results.csv")
+    print(f"\nKết quả aggregate đã lưu vào aggregate_results.csv")
     print(aggregate)
 
     if wrong_questions:
         pd.DataFrame(wrong_questions).to_csv("wrong_questions.csv", index=False, encoding="utf-8")
-        print(f"⚠️ Có {len(wrong_questions)} câu sai, đã lưu vào wrong_questions.csv")
+        print(f"Có {len(wrong_questions)} câu sai, đã lưu vào wrong_questions.csv")
     else:
-        print("✅ Tất cả câu truy vấn đều chính xác")
+        print("Tất cả câu truy vấn đều chính xác")
 
     client.close()
 
-# ================== Chạy pipeline ==================
 if __name__ == "__main__":
     run_pipeline(use_auto_questions=True)

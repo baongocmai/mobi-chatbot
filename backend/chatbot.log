@@ -1,0 +1,954 @@
+2025-12-24 13:26:48 | [32mINFO[0m | mobifone_chatbot:setup_logging:105 | File logging enabled: G:\chatbot\bot\mobi-chatbot\backend\chatbot.log
+2025-12-24 13:26:52 | [32mINFO[0m | mobifone_chatbot.app:<module>:461 | Starting development server with production optimizations...
+2025-12-24 13:26:53 | [32mINFO[0m | mobifone_chatbot:setup_logging:105 | File logging enabled: G:\chatbot\bot\mobi-chatbot\backend\chatbot.log
+2025-12-24 13:26:56 | [32mINFO[0m | mobifone_chatbot.middleware:__init__:42 | Dynamic concurrency: 160 (CPU cores: 8)
+2025-12-24 13:26:56 | [32mINFO[0m | mobifone_chatbot.middleware:_init_redis_connection:82 | Redis connection initialized for sliding window rate limiting
+2025-12-24 13:26:56 | [32mINFO[0m | mobifone_chatbot.app:lifespan:67 | Starting MobiFone Cloud Chatbot API (Production Mode)...
+2025-12-24 13:26:56 | [32mINFO[0m | mobifone_chatbot.app:lifespan:71 | Phase 1: Initializing cache manager...
+2025-12-24 13:26:56 | [32mINFO[0m | mobifone_chatbot.cache:initialize:80 | Redis cache initialized successfully (URL: redis://localhost:6379/0)
+2025-12-24 13:26:56 | [32mINFO[0m | mobifone_chatbot.cache:initialize:284 | Cache manager initialized
+2025-12-24 13:26:56 | [32mINFO[0m | mobifone_chatbot.app:lifespan:75 | Phase 2: Initializing external clients...
+2025-12-24 13:26:57 | [32mINFO[0m | mobifone_chatbot.clients:_create_optimized_client:139 | Weaviate client connected: localhost:8080
+2025-12-24 13:26:57 | [32mINFO[0m | mobifone_chatbot.app:lifespan:84 | Weaviate client initialized and ready
+2025-12-24 13:26:57 | [32mINFO[0m | mobifone_chatbot.clients:configure:627 | Google AI client configured successfully
+2025-12-24 13:26:57 | [32mINFO[0m | mobifone_chatbot.app:lifespan:95 | Google AI client configured
+2025-12-24 13:26:57 | [32mINFO[0m | mobifone_chatbot.app:lifespan:125 | Phase 3: Warming up cache...
+2025-12-24 13:26:57 | [32mINFO[0m | mobifone_chatbot.cache:get_faq_data:521 | Loaded 19 FAQ entries from G:\chatbot\bot\mobi-chatbot\data\faq_data.json
+2025-12-24 13:26:57 | [32mINFO[0m | mobifone_chatbot.cache:warm_up_cache:488 | Cache warmed up with 19 FAQ entries
+2025-12-24 13:26:57 | [32mINFO[0m | mobifone_chatbot.app:lifespan:128 | Cache warm-up completed
+2025-12-24 13:26:57 | [32mINFO[0m | mobifone_chatbot.app:lifespan:135 | Phase 4: Final health check...
+2025-12-24 13:26:57 | [32mINFO[0m | mobifone_chatbot.app:lifespan:140 | APPLICATION STARTUP COMPLETED SUCCESSFULLY!
+2025-12-24 13:26:57 | [32mINFO[0m | mobifone_chatbot.app:lifespan:141 | Total startup time: 653.1ms
+2025-12-24 13:26:57 | [32mINFO[0m | mobifone_chatbot.app:lifespan:142 | Cache status: Redis=connected
+2025-12-24 13:26:57 | [32mINFO[0m | mobifone_chatbot.app:lifespan:143 | Configuration: 200 max concurrent, 4 workers
+2025-12-24 13:26:57 | [32mINFO[0m | mobifone_chatbot.app:lifespan:144 | Ready to handle production traffic!
+2025-12-24 13:26:58 | [32mINFO[0m | mobifone_chatbot.app:test_google_ai:109 | Google AI connectivity verified
+2025-12-24 13:27:20 | [32mINFO[0m | mobifone_chatbot.rag:process_query_optimized:685 | Processing query for user test_chunks_new_001: cách tạo máy ảo...
+2025-12-24 13:27:20 | [31mERROR[0m | mobifone_chatbot.rag:_check_faq_optimized:540 | FAQ check error: 'FAQMatcher' object has no attribute 'find_best_match'
+2025-12-24 13:27:20 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:238 | [SEMANTIC] Found 9 chunks
+2025-12-24 13:27:20 | [32mINFO[0m | mobifone_chatbot.keywords:load_stopwords:47 | Loaded 1942 Vietnamese stopwords
+2025-12-24 13:27:20 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:247 | [KEYWORD] Found 6 chunks
+2025-12-24 13:27:20 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:277 | [SELECTION] After sem+kw: 13 chunks
+2025-12-24 13:27:20 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:329 | [EXPAND] Picked 2 seeds for neighbor expansion
+2025-12-24 13:27:20 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:471 | [EXPAND] Added 1 neighbor chunks via round-robin
+2025-12-24 13:27:20 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:501 | [FILL] Filled 0 more chunks to reach target (with section bonus)
+2025-12-24 13:27:20 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:507 | [FINAL] Returning 14 chunks to generate answer
+2025-12-24 13:27:20 | [32mINFO[0m | mobifone_chatbot.rag:_search_with_embedding_optimized:196 | Search completed and cached: 14 results
+2025-12-24 13:27:20 | [32mINFO[0m | mobifone_chatbot.rag:_generate_answer_optimized:552 | _generate_answer_optimized START: 14 search results
+2025-12-24 13:27:24 | [32mINFO[0m | mobifone_chatbot.rag:process_query_optimized:745 | RAG processing completed for user test_chunks_new_001 in 4200.7ms
+2025-12-24 13:27:24 | [32mINFO[0m | mobifone_chatbot.api:chat_query:209 | Query processed for user test_chunks_new_001 in 4211.9ms
+2025-12-24 13:27:24 | [32mINFO[0m | mobifone_chatbot.middleware:dispatch:185 | Request completed: id=a7ed81ad, user=test_chunks_new_001, time=4216.0ms, path=/api/v1/query
+2025-12-24 13:27:24 | [33mWARNING[0m | mobifone_chatbot.app:performance_monitoring_middleware:322 | Slow request: POST http://localhost:8000/api/v1/query took 4218.1ms
+2025-12-24 13:28:09 | [32mINFO[0m | mobifone_chatbot.app:lifespan:154 | Shutting down MobiFone Cloud Chatbot API...
+2025-12-24 13:28:09 | [32mINFO[0m | mobifone_chatbot.app:lifespan:158 | Phase 1: Stopping new request acceptance...
+2025-12-24 13:28:09 | [32mINFO[0m | mobifone_chatbot.app:lifespan:161 | Phase 2: Completing pending requests...
+2025-12-24 13:28:11 | [32mINFO[0m | mobifone_chatbot.app:lifespan:166 | Phase 3: Cleaning up cache manager...
+2025-12-24 13:28:11 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:205 | Redis connection closed
+2025-12-24 13:28:11 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:501 | Cache manager cleanup completed
+2025-12-24 13:28:11 | [32mINFO[0m | mobifone_chatbot.app:lifespan:170 | Phase 4: Cleaning up clients and threadpools...
+2025-12-24 13:28:11 | [32mINFO[0m | mobifone_chatbot.clients:close:581 | Weaviate connection closed safely
+2025-12-24 13:28:11 | [32mINFO[0m | mobifone_chatbot.clients:cleanup_clients:902 | All clients and threadpools cleaned up
+2025-12-24 13:28:11 | [32mINFO[0m | mobifone_chatbot.app:lifespan:174 | Application shutdown completed in 2029.3ms
+2025-12-24 13:36:09 | [32mINFO[0m | mobifone_chatbot:setup_logging:105 | File logging enabled: G:\chatbot\bot\mobi-chatbot\backend\chatbot.log
+2025-12-24 13:36:13 | [32mINFO[0m | mobifone_chatbot.app:<module>:461 | Starting development server with production optimizations...
+2025-12-24 13:36:14 | [32mINFO[0m | mobifone_chatbot:setup_logging:105 | File logging enabled: G:\chatbot\bot\mobi-chatbot\backend\chatbot.log
+2025-12-24 13:36:18 | [32mINFO[0m | mobifone_chatbot.middleware:__init__:42 | Dynamic concurrency: 160 (CPU cores: 8)
+2025-12-24 13:36:18 | [32mINFO[0m | mobifone_chatbot.middleware:_init_redis_connection:82 | Redis connection initialized for sliding window rate limiting
+2025-12-24 13:36:18 | [32mINFO[0m | mobifone_chatbot.app:lifespan:67 | Starting MobiFone Cloud Chatbot API (Production Mode)...
+2025-12-24 13:36:18 | [32mINFO[0m | mobifone_chatbot.app:lifespan:71 | Phase 1: Initializing cache manager...
+2025-12-24 13:36:18 | [32mINFO[0m | mobifone_chatbot.cache:initialize:80 | Redis cache initialized successfully (URL: redis://localhost:6379/0)
+2025-12-24 13:36:18 | [32mINFO[0m | mobifone_chatbot.cache:initialize:284 | Cache manager initialized
+2025-12-24 13:36:18 | [32mINFO[0m | mobifone_chatbot.app:lifespan:75 | Phase 2: Initializing external clients...
+2025-12-24 13:36:18 | [32mINFO[0m | mobifone_chatbot.clients:_create_optimized_client:139 | Weaviate client connected: localhost:8080
+2025-12-24 13:36:18 | [32mINFO[0m | mobifone_chatbot.app:lifespan:84 | Weaviate client initialized and ready
+2025-12-24 13:36:18 | [32mINFO[0m | mobifone_chatbot.clients:configure:627 | Google AI client configured successfully
+2025-12-24 13:36:18 | [32mINFO[0m | mobifone_chatbot.app:lifespan:95 | Google AI client configured
+2025-12-24 13:36:18 | [32mINFO[0m | mobifone_chatbot.app:lifespan:125 | Phase 3: Warming up cache...
+2025-12-24 13:36:18 | [32mINFO[0m | mobifone_chatbot.cache:get_faq_data:521 | Loaded 19 FAQ entries from G:\chatbot\bot\mobi-chatbot\data\faq_data.json
+2025-12-24 13:36:18 | [32mINFO[0m | mobifone_chatbot.cache:warm_up_cache:488 | Cache warmed up with 19 FAQ entries
+2025-12-24 13:36:18 | [32mINFO[0m | mobifone_chatbot.app:lifespan:128 | Cache warm-up completed
+2025-12-24 13:36:18 | [32mINFO[0m | mobifone_chatbot.app:lifespan:135 | Phase 4: Final health check...
+2025-12-24 13:36:18 | [32mINFO[0m | mobifone_chatbot.app:lifespan:140 | APPLICATION STARTUP COMPLETED SUCCESSFULLY!
+2025-12-24 13:36:18 | [32mINFO[0m | mobifone_chatbot.app:lifespan:141 | Total startup time: 884.1ms
+2025-12-24 13:36:18 | [32mINFO[0m | mobifone_chatbot.app:lifespan:142 | Cache status: Redis=connected
+2025-12-24 13:36:18 | [32mINFO[0m | mobifone_chatbot.app:lifespan:143 | Configuration: 200 max concurrent, 4 workers
+2025-12-24 13:36:18 | [32mINFO[0m | mobifone_chatbot.app:lifespan:144 | Ready to handle production traffic!
+2025-12-24 13:36:19 | [32mINFO[0m | mobifone_chatbot.app:test_google_ai:109 | Google AI connectivity verified
+2025-12-24 13:36:28 | [32mINFO[0m | mobifone_chatbot.rag:process_query_optimized:707 | Processing query for user test_chunks_new_001: cách tạo máy ảo...
+2025-12-24 13:36:28 | [31mERROR[0m | mobifone_chatbot.rag:_check_faq_optimized:562 | FAQ check error: 'FAQMatcher' object has no attribute 'find_best_match'
+2025-12-24 13:36:28 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:238 | [SEMANTIC] Found 9 chunks
+2025-12-24 13:36:28 | [32mINFO[0m | mobifone_chatbot.keywords:load_stopwords:47 | Loaded 1942 Vietnamese stopwords
+2025-12-24 13:36:28 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:247 | [KEYWORD] Found 6 chunks
+2025-12-24 13:36:28 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:290 | [SELECTION] After sem+kw: 13 chunks
+2025-12-24 13:36:28 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:351 | [EXPAND] Picked 2 seeds for neighbor expansion
+2025-12-24 13:36:28 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:493 | [EXPAND] Added 1 neighbor chunks via round-robin
+2025-12-24 13:36:28 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:523 | [FILL] Filled 0 more chunks to reach target (with section bonus)
+2025-12-24 13:36:28 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:529 | [FINAL] Returning 14 chunks to generate answer
+2025-12-24 13:36:28 | [32mINFO[0m | mobifone_chatbot.rag:_search_with_embedding_optimized:196 | Search completed and cached: 14 results
+2025-12-24 13:36:28 | [31mERROR[0m | mobifone_chatbot.cache:set:132 | Redis cache set error for key user:test_chunks_new_001:search:8aa0e6c3411a: Can't pickle local object 'RAGService.progressive_search_optimized.<locals>.MockMetadata'
+2025-12-24 13:36:28 | [32mINFO[0m | mobifone_chatbot.rag:_generate_answer_optimized:574 | _generate_answer_optimized START: 14 search results
+2025-12-24 13:36:33 | [32mINFO[0m | mobifone_chatbot.rag:process_query_optimized:767 | RAG processing completed for user test_chunks_new_001 in 5074.3ms
+2025-12-24 13:36:33 | [32mINFO[0m | mobifone_chatbot.api:chat_query:209 | Query processed for user test_chunks_new_001 in 5074.3ms
+2025-12-24 13:36:33 | [32mINFO[0m | mobifone_chatbot.middleware:dispatch:185 | Request completed: id=b6b13ad1, user=test_chunks_new_001, time=5080.6ms, path=/api/v1/query
+2025-12-24 13:36:33 | [33mWARNING[0m | mobifone_chatbot.app:performance_monitoring_middleware:322 | Slow request: POST http://localhost:8000/api/v1/query took 5084.8ms
+2025-12-24 13:36:59 | [32mINFO[0m | mobifone_chatbot.rag:process_query_optimized:707 | Processing query for user test_chunks_new_001: cách XÓA VOLUME...
+2025-12-24 13:36:59 | [31mERROR[0m | mobifone_chatbot.rag:_check_faq_optimized:562 | FAQ check error: 'FAQMatcher' object has no attribute 'find_best_match'
+2025-12-24 13:36:59 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:238 | [SEMANTIC] Found 9 chunks
+2025-12-24 13:36:59 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:247 | [KEYWORD] Found 3 chunks
+2025-12-24 13:36:59 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:290 | [SELECTION] After sem+kw: 9 chunks
+2025-12-24 13:36:59 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:351 | [EXPAND] Picked 0 seeds for neighbor expansion
+2025-12-24 13:36:59 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:493 | [EXPAND] Added 0 neighbor chunks via round-robin
+2025-12-24 13:36:59 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:523 | [FILL] Filled 0 more chunks to reach target (with section bonus)
+2025-12-24 13:36:59 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:529 | [FINAL] Returning 9 chunks to generate answer
+2025-12-24 13:36:59 | [32mINFO[0m | mobifone_chatbot.rag:_search_with_embedding_optimized:196 | Search completed and cached: 9 results
+2025-12-24 13:36:59 | [32mINFO[0m | mobifone_chatbot.rag:_generate_answer_optimized:574 | _generate_answer_optimized START: 9 search results
+2025-12-24 13:37:10 | [32mINFO[0m | mobifone_chatbot.rag:process_query_optimized:767 | RAG processing completed for user test_chunks_new_001 in 11688.3ms
+2025-12-24 13:37:10 | [32mINFO[0m | mobifone_chatbot.api:chat_query:209 | Query processed for user test_chunks_new_001 in 11693.5ms
+2025-12-24 13:37:10 | [32mINFO[0m | mobifone_chatbot.middleware:dispatch:185 | Request completed: id=2e723c88, user=test_chunks_new_001, time=11693.5ms, path=/api/v1/query
+2025-12-24 13:37:10 | [33mWARNING[0m | mobifone_chatbot.app:performance_monitoring_middleware:322 | Slow request: POST http://localhost:8000/api/v1/query took 11693.5ms
+2025-12-24 13:37:51 | [32mINFO[0m | mobifone_chatbot.rag:process_query_optimized:707 | Processing query for user test_chunks_new_001: TẠO MÁY ẢO...
+2025-12-24 13:37:51 | [31mERROR[0m | mobifone_chatbot.rag:_check_faq_optimized:562 | FAQ check error: 'FAQMatcher' object has no attribute 'find_best_match'
+2025-12-24 13:37:52 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:238 | [SEMANTIC] Found 9 chunks
+2025-12-24 13:37:52 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:247 | [KEYWORD] Found 6 chunks
+2025-12-24 13:37:52 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:290 | [SELECTION] After sem+kw: 14 chunks
+2025-12-24 13:37:52 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:351 | [EXPAND] Picked 2 seeds for neighbor expansion
+2025-12-24 13:37:52 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:493 | [EXPAND] Added 1 neighbor chunks via round-robin
+2025-12-24 13:37:52 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:529 | [FINAL] Returning 15 chunks to generate answer
+2025-12-24 13:37:52 | [32mINFO[0m | mobifone_chatbot.rag:_search_with_embedding_optimized:196 | Search completed and cached: 15 results
+2025-12-24 13:37:52 | [31mERROR[0m | mobifone_chatbot.cache:set:132 | Redis cache set error for key user:test_chunks_new_001:search:1178faff7ca0: Can't pickle local object 'RAGService.progressive_search_optimized.<locals>.MockMetadata'
+2025-12-24 13:37:52 | [32mINFO[0m | mobifone_chatbot.rag:_generate_answer_optimized:574 | _generate_answer_optimized START: 15 search results
+2025-12-24 13:38:05 | [32mINFO[0m | mobifone_chatbot.rag:process_query_optimized:767 | RAG processing completed for user test_chunks_new_001 in 13730.4ms
+2025-12-24 13:38:05 | [32mINFO[0m | mobifone_chatbot.api:chat_query:209 | Query processed for user test_chunks_new_001 in 13738.9ms
+2025-12-24 13:38:05 | [32mINFO[0m | mobifone_chatbot.middleware:dispatch:185 | Request completed: id=89c0897b, user=test_chunks_new_001, time=13744.6ms, path=/api/v1/query
+2025-12-24 13:38:05 | [33mWARNING[0m | mobifone_chatbot.app:performance_monitoring_middleware:322 | Slow request: POST http://localhost:8000/api/v1/query took 13745.3ms
+2025-12-24 13:40:04 | [32mINFO[0m | mobifone_chatbot.app:lifespan:154 | Shutting down MobiFone Cloud Chatbot API...
+2025-12-24 13:40:04 | [32mINFO[0m | mobifone_chatbot.app:lifespan:158 | Phase 1: Stopping new request acceptance...
+2025-12-24 13:40:04 | [32mINFO[0m | mobifone_chatbot.app:lifespan:161 | Phase 2: Completing pending requests...
+2025-12-24 13:40:06 | [32mINFO[0m | mobifone_chatbot.app:lifespan:166 | Phase 3: Cleaning up cache manager...
+2025-12-24 13:40:06 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:205 | Redis connection closed
+2025-12-24 13:40:06 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:501 | Cache manager cleanup completed
+2025-12-24 13:40:06 | [32mINFO[0m | mobifone_chatbot.app:lifespan:170 | Phase 4: Cleaning up clients and threadpools...
+2025-12-24 13:40:06 | [32mINFO[0m | mobifone_chatbot.clients:close:581 | Weaviate connection closed safely
+2025-12-24 13:40:06 | [32mINFO[0m | mobifone_chatbot.clients:cleanup_clients:902 | All clients and threadpools cleaned up
+2025-12-24 13:40:06 | [32mINFO[0m | mobifone_chatbot.app:lifespan:174 | Application shutdown completed in 2071.3ms
+2025-12-24 13:40:11 | [32mINFO[0m | mobifone_chatbot:setup_logging:105 | File logging enabled: G:\chatbot\bot\mobi-chatbot\backend\chatbot.log
+2025-12-24 13:40:18 | [32mINFO[0m | mobifone_chatbot.middleware:__init__:42 | Dynamic concurrency: 160 (CPU cores: 8)
+2025-12-24 13:40:18 | [32mINFO[0m | mobifone_chatbot.middleware:_init_redis_connection:82 | Redis connection initialized for sliding window rate limiting
+2025-12-24 13:40:18 | [32mINFO[0m | mobifone_chatbot.app:lifespan:67 | Starting MobiFone Cloud Chatbot API (Production Mode)...
+2025-12-24 13:40:18 | [32mINFO[0m | mobifone_chatbot.app:lifespan:71 | Phase 1: Initializing cache manager...
+2025-12-24 13:40:18 | [32mINFO[0m | mobifone_chatbot.cache:initialize:80 | Redis cache initialized successfully (URL: redis://localhost:6379/0)
+2025-12-24 13:40:18 | [32mINFO[0m | mobifone_chatbot.cache:initialize:284 | Cache manager initialized
+2025-12-24 13:40:18 | [32mINFO[0m | mobifone_chatbot.app:lifespan:75 | Phase 2: Initializing external clients...
+2025-12-24 13:40:19 | [32mINFO[0m | mobifone_chatbot.clients:_create_optimized_client:139 | Weaviate client connected: localhost:8080
+2025-12-24 13:40:19 | [32mINFO[0m | mobifone_chatbot.app:lifespan:84 | Weaviate client initialized and ready
+2025-12-24 13:40:19 | [32mINFO[0m | mobifone_chatbot.clients:configure:627 | Google AI client configured successfully
+2025-12-24 13:40:19 | [32mINFO[0m | mobifone_chatbot.app:lifespan:95 | Google AI client configured
+2025-12-24 13:40:19 | [32mINFO[0m | mobifone_chatbot.app:lifespan:125 | Phase 3: Warming up cache...
+2025-12-24 13:40:19 | [32mINFO[0m | mobifone_chatbot.cache:get_faq_data:521 | Loaded 19 FAQ entries from G:\chatbot\bot\mobi-chatbot\data\faq_data.json
+2025-12-24 13:40:19 | [32mINFO[0m | mobifone_chatbot.app:test_google_ai:109 | Google AI connectivity verified
+2025-12-24 13:40:19 | [32mINFO[0m | mobifone_chatbot.cache:warm_up_cache:488 | Cache warmed up with 19 FAQ entries
+2025-12-24 13:40:19 | [32mINFO[0m | mobifone_chatbot.app:lifespan:128 | Cache warm-up completed
+2025-12-24 13:40:19 | [32mINFO[0m | mobifone_chatbot.app:lifespan:135 | Phase 4: Final health check...
+2025-12-24 13:40:19 | [32mINFO[0m | mobifone_chatbot.app:lifespan:140 | APPLICATION STARTUP COMPLETED SUCCESSFULLY!
+2025-12-24 13:40:19 | [32mINFO[0m | mobifone_chatbot.app:lifespan:141 | Total startup time: 920.1ms
+2025-12-24 13:40:19 | [32mINFO[0m | mobifone_chatbot.app:lifespan:142 | Cache status: Redis=connected
+2025-12-24 13:40:19 | [32mINFO[0m | mobifone_chatbot.app:lifespan:143 | Configuration: 200 max concurrent, 4 workers
+2025-12-24 13:40:19 | [32mINFO[0m | mobifone_chatbot.app:lifespan:144 | Ready to handle production traffic!
+2025-12-24 13:40:57 | [32mINFO[0m | mobifone_chatbot.app:lifespan:154 | Shutting down MobiFone Cloud Chatbot API...
+2025-12-24 13:40:57 | [32mINFO[0m | mobifone_chatbot.app:lifespan:158 | Phase 1: Stopping new request acceptance...
+2025-12-24 13:40:57 | [32mINFO[0m | mobifone_chatbot.app:lifespan:161 | Phase 2: Completing pending requests...
+2025-12-24 13:40:59 | [32mINFO[0m | mobifone_chatbot.app:lifespan:166 | Phase 3: Cleaning up cache manager...
+2025-12-24 13:41:00 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:205 | Redis connection closed
+2025-12-24 13:41:00 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:501 | Cache manager cleanup completed
+2025-12-24 13:41:00 | [32mINFO[0m | mobifone_chatbot.app:lifespan:170 | Phase 4: Cleaning up clients and threadpools...
+2025-12-24 13:41:00 | [32mINFO[0m | mobifone_chatbot.clients:close:581 | Weaviate connection closed safely
+2025-12-24 13:41:00 | [32mINFO[0m | mobifone_chatbot.clients:cleanup_clients:902 | All clients and threadpools cleaned up
+2025-12-24 13:41:00 | [32mINFO[0m | mobifone_chatbot.app:lifespan:174 | Application shutdown completed in 2554.9ms
+2025-12-24 13:52:51 | [32mINFO[0m | mobifone_chatbot:setup_logging:105 | File logging enabled: G:\chatbot\bot\mobi-chatbot\backend\chatbot.log
+2025-12-24 13:52:55 | [32mINFO[0m | mobifone_chatbot.app:<module>:461 | Starting development server with production optimizations...
+2025-12-24 13:52:56 | [32mINFO[0m | mobifone_chatbot:setup_logging:105 | File logging enabled: G:\chatbot\bot\mobi-chatbot\backend\chatbot.log
+2025-12-24 13:52:59 | [32mINFO[0m | mobifone_chatbot.middleware:__init__:42 | Dynamic concurrency: 160 (CPU cores: 8)
+2025-12-24 13:52:59 | [32mINFO[0m | mobifone_chatbot.middleware:_init_redis_connection:82 | Redis connection initialized for sliding window rate limiting
+2025-12-24 13:52:59 | [32mINFO[0m | mobifone_chatbot.app:lifespan:67 | Starting MobiFone Cloud Chatbot API (Production Mode)...
+2025-12-24 13:52:59 | [32mINFO[0m | mobifone_chatbot.app:lifespan:71 | Phase 1: Initializing cache manager...
+2025-12-24 13:52:59 | [32mINFO[0m | mobifone_chatbot.cache:initialize:80 | Redis cache initialized successfully (URL: redis://localhost:6379/0)
+2025-12-24 13:52:59 | [32mINFO[0m | mobifone_chatbot.cache:initialize:284 | Cache manager initialized
+2025-12-24 13:52:59 | [32mINFO[0m | mobifone_chatbot.app:lifespan:75 | Phase 2: Initializing external clients...
+2025-12-24 13:53:01 | [32mINFO[0m | mobifone_chatbot.clients:_create_optimized_client:139 | Weaviate client connected: localhost:8080
+2025-12-24 13:53:01 | [32mINFO[0m | mobifone_chatbot.app:lifespan:84 | Weaviate client initialized and ready
+2025-12-24 13:53:01 | [32mINFO[0m | mobifone_chatbot.clients:configure:627 | Google AI client configured successfully
+2025-12-24 13:53:01 | [32mINFO[0m | mobifone_chatbot.app:lifespan:95 | Google AI client configured
+2025-12-24 13:53:01 | [32mINFO[0m | mobifone_chatbot.app:lifespan:125 | Phase 3: Warming up cache...
+2025-12-24 13:53:01 | [32mINFO[0m | mobifone_chatbot.cache:get_faq_data:521 | Loaded 19 FAQ entries from G:\chatbot\bot\mobi-chatbot\data\faq_data.json
+2025-12-24 13:53:01 | [32mINFO[0m | mobifone_chatbot.cache:warm_up_cache:488 | Cache warmed up with 19 FAQ entries
+2025-12-24 13:53:01 | [32mINFO[0m | mobifone_chatbot.app:lifespan:128 | Cache warm-up completed
+2025-12-24 13:53:01 | [32mINFO[0m | mobifone_chatbot.app:lifespan:135 | Phase 4: Final health check...
+2025-12-24 13:53:01 | [32mINFO[0m | mobifone_chatbot.app:lifespan:140 | APPLICATION STARTUP COMPLETED SUCCESSFULLY!
+2025-12-24 13:53:01 | [32mINFO[0m | mobifone_chatbot.app:lifespan:141 | Total startup time: 1359.4ms
+2025-12-24 13:53:01 | [32mINFO[0m | mobifone_chatbot.app:lifespan:142 | Cache status: Redis=connected
+2025-12-24 13:53:01 | [32mINFO[0m | mobifone_chatbot.app:lifespan:143 | Configuration: 200 max concurrent, 4 workers
+2025-12-24 13:53:01 | [32mINFO[0m | mobifone_chatbot.app:lifespan:144 | Ready to handle production traffic!
+2025-12-24 13:53:01 | [32mINFO[0m | mobifone_chatbot.app:test_google_ai:109 | Google AI connectivity verified
+2025-12-24 13:53:09 | [32mINFO[0m | mobifone_chatbot.rag:process_query_optimized:744 | Processing query for user test_chunks_new_001: TẠO MÁY ẢO...
+2025-12-24 13:53:09 | [31mERROR[0m | mobifone_chatbot.rag:_check_faq_optimized:562 | FAQ check error: 'FAQMatcher' object has no attribute 'find_best_match'
+2025-12-24 13:53:09 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:238 | [SEMANTIC] Found 9 chunks
+2025-12-24 13:53:09 | [32mINFO[0m | mobifone_chatbot.keywords:load_stopwords:47 | Loaded 1942 Vietnamese stopwords
+2025-12-24 13:53:09 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:247 | [KEYWORD] Found 6 chunks
+2025-12-24 13:53:09 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:290 | [SELECTION] After sem+kw: 14 chunks
+2025-12-24 13:53:09 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:351 | [EXPAND] Picked 2 seeds for neighbor expansion
+2025-12-24 13:53:09 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:493 | [EXPAND] Added 1 neighbor chunks via round-robin
+2025-12-24 13:53:09 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:529 | [FINAL] Returning 15 chunks to generate answer
+2025-12-24 13:53:09 | [32mINFO[0m | mobifone_chatbot.rag:_search_with_embedding_optimized:196 | Search completed and cached: 15 results
+2025-12-24 13:53:09 | [31mERROR[0m | mobifone_chatbot.cache:set:132 | Redis cache set error for key user:test_chunks_new_001:search:1178faff7ca0: Can't pickle local object 'RAGService.progressive_search_optimized.<locals>.MockMetadata'
+2025-12-24 13:53:09 | [32mINFO[0m | mobifone_chatbot.rag:_generate_answer_optimized:574 | _generate_answer_optimized START: 15 search results
+2025-12-24 13:53:14 | [32mINFO[0m | mobifone_chatbot.rag:process_query_optimized:804 | RAG processing completed for user test_chunks_new_001 in 5313.3ms
+2025-12-24 13:53:14 | [32mINFO[0m | mobifone_chatbot.api:chat_query:209 | Query processed for user test_chunks_new_001 in 5316.7ms
+2025-12-24 13:53:14 | [32mINFO[0m | mobifone_chatbot.middleware:dispatch:185 | Request completed: id=89a50fd7, user=test_chunks_new_001, time=5324.8ms, path=/api/v1/query
+2025-12-24 13:53:14 | [33mWARNING[0m | mobifone_chatbot.app:performance_monitoring_middleware:322 | Slow request: POST http://localhost:8000/api/v1/query took 5327.6ms
+2025-12-24 13:54:00 | [32mINFO[0m | mobifone_chatbot.rag:process_query_optimized:744 | Processing query for user test_chunks_new_001: KHOI TAO MAY AO TREN PORTAL NHU NAO...
+2025-12-24 13:54:00 | [31mERROR[0m | mobifone_chatbot.rag:_check_faq_optimized:562 | FAQ check error: 'FAQMatcher' object has no attribute 'find_best_match'
+2025-12-24 13:54:01 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:238 | [SEMANTIC] Found 9 chunks
+2025-12-24 13:54:01 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:247 | [KEYWORD] Found 0 chunks
+2025-12-24 13:54:01 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:290 | [SELECTION] After sem+kw: 9 chunks
+2025-12-24 13:54:01 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:351 | [EXPAND] Picked 0 seeds for neighbor expansion
+2025-12-24 13:54:01 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:493 | [EXPAND] Added 0 neighbor chunks via round-robin
+2025-12-24 13:54:01 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:523 | [FILL] Filled 0 more chunks to reach target (with section bonus)
+2025-12-24 13:54:01 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:529 | [FINAL] Returning 9 chunks to generate answer
+2025-12-24 13:54:01 | [32mINFO[0m | mobifone_chatbot.rag:_search_with_embedding_optimized:196 | Search completed and cached: 9 results
+2025-12-24 13:54:01 | [32mINFO[0m | mobifone_chatbot.rag:_generate_answer_optimized:574 | _generate_answer_optimized START: 9 search results
+2025-12-24 13:54:16 | [31mERROR[0m | mobifone_chatbot.clients:wrapper:61 | Operation generate_answer timed out after 15s
+2025-12-24 13:54:16 | [31mERROR[0m | mobifone_chatbot.rag:_generate_answer_optimized:598 | Answer generation timeout
+2025-12-24 13:54:16 | [32mINFO[0m | mobifone_chatbot.api:chat_query:209 | Query processed for user test_chunks_new_001 in 15522.2ms
+2025-12-24 13:54:16 | [32mINFO[0m | mobifone_chatbot.middleware:dispatch:185 | Request completed: id=b0c342a2, user=test_chunks_new_001, time=15524.2ms, path=/api/v1/query
+2025-12-24 13:54:16 | [33mWARNING[0m | mobifone_chatbot.app:performance_monitoring_middleware:322 | Slow request: POST http://localhost:8000/api/v1/query took 15525.2ms
+2025-12-24 13:54:48 | [32mINFO[0m | mobifone_chatbot.rag:process_query_optimized:744 | Processing query for user test_chunks_new_001: cách khởi tạo máy ảo...
+2025-12-24 13:54:48 | [31mERROR[0m | mobifone_chatbot.rag:_check_faq_optimized:562 | FAQ check error: 'FAQMatcher' object has no attribute 'find_best_match'
+2025-12-24 13:54:49 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:238 | [SEMANTIC] Found 9 chunks
+2025-12-24 13:54:49 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:247 | [KEYWORD] Found 4 chunks
+2025-12-24 13:54:49 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:290 | [SELECTION] After sem+kw: 11 chunks
+2025-12-24 13:54:49 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:351 | [EXPAND] Picked 2 seeds for neighbor expansion
+2025-12-24 13:54:49 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:493 | [EXPAND] Added 3 neighbor chunks via round-robin
+2025-12-24 13:54:49 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:523 | [FILL] Filled 0 more chunks to reach target (with section bonus)
+2025-12-24 13:54:49 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:529 | [FINAL] Returning 14 chunks to generate answer
+2025-12-24 13:54:49 | [32mINFO[0m | mobifone_chatbot.rag:_search_with_embedding_optimized:196 | Search completed and cached: 14 results
+2025-12-24 13:54:49 | [31mERROR[0m | mobifone_chatbot.cache:set:132 | Redis cache set error for key user:test_chunks_new_001:search:138266101048: Can't pickle local object 'RAGService.progressive_search_optimized.<locals>.MockMetadata'
+2025-12-24 13:54:49 | [32mINFO[0m | mobifone_chatbot.rag:_generate_answer_optimized:574 | _generate_answer_optimized START: 14 search results
+2025-12-24 13:55:03 | [32mINFO[0m | mobifone_chatbot.rag:process_query_optimized:804 | RAG processing completed for user test_chunks_new_001 in 14895.8ms
+2025-12-24 13:55:03 | [32mINFO[0m | mobifone_chatbot.api:chat_query:209 | Query processed for user test_chunks_new_001 in 14899.0ms
+2025-12-24 13:55:03 | [32mINFO[0m | mobifone_chatbot.middleware:dispatch:185 | Request completed: id=2939db30, user=test_chunks_new_001, time=14905.1ms, path=/api/v1/query
+2025-12-24 13:55:03 | [33mWARNING[0m | mobifone_chatbot.app:performance_monitoring_middleware:322 | Slow request: POST http://localhost:8000/api/v1/query took 14910.5ms
+2025-12-24 13:57:27 | [32mINFO[0m | mobifone_chatbot.app:lifespan:154 | Shutting down MobiFone Cloud Chatbot API...
+2025-12-24 13:57:27 | [32mINFO[0m | mobifone_chatbot.app:lifespan:158 | Phase 1: Stopping new request acceptance...
+2025-12-24 13:57:27 | [32mINFO[0m | mobifone_chatbot.app:lifespan:161 | Phase 2: Completing pending requests...
+2025-12-24 13:57:29 | [32mINFO[0m | mobifone_chatbot.app:lifespan:166 | Phase 3: Cleaning up cache manager...
+2025-12-24 13:57:31 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:205 | Redis connection closed
+2025-12-24 13:57:31 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:501 | Cache manager cleanup completed
+2025-12-24 13:57:31 | [32mINFO[0m | mobifone_chatbot.app:lifespan:170 | Phase 4: Cleaning up clients and threadpools...
+2025-12-24 13:57:31 | [32mINFO[0m | mobifone_chatbot.clients:close:581 | Weaviate connection closed safely
+2025-12-24 13:57:31 | [32mINFO[0m | mobifone_chatbot.clients:cleanup_clients:902 | All clients and threadpools cleaned up
+2025-12-24 13:57:31 | [32mINFO[0m | mobifone_chatbot.app:lifespan:174 | Application shutdown completed in 4013.2ms
+2025-12-24 13:57:36 | [32mINFO[0m | mobifone_chatbot:setup_logging:105 | File logging enabled: G:\chatbot\bot\mobi-chatbot\backend\chatbot.log
+2025-12-24 13:57:40 | [32mINFO[0m | mobifone_chatbot.middleware:__init__:42 | Dynamic concurrency: 160 (CPU cores: 8)
+2025-12-24 13:57:40 | [32mINFO[0m | mobifone_chatbot.middleware:_init_redis_connection:82 | Redis connection initialized for sliding window rate limiting
+2025-12-24 13:57:40 | [32mINFO[0m | mobifone_chatbot.app:lifespan:67 | Starting MobiFone Cloud Chatbot API (Production Mode)...
+2025-12-24 13:57:40 | [32mINFO[0m | mobifone_chatbot.app:lifespan:71 | Phase 1: Initializing cache manager...
+2025-12-24 13:57:40 | [32mINFO[0m | mobifone_chatbot.cache:initialize:80 | Redis cache initialized successfully (URL: redis://localhost:6379/0)
+2025-12-24 13:57:40 | [32mINFO[0m | mobifone_chatbot.cache:initialize:284 | Cache manager initialized
+2025-12-24 13:57:40 | [32mINFO[0m | mobifone_chatbot.app:lifespan:75 | Phase 2: Initializing external clients...
+2025-12-24 13:57:41 | [32mINFO[0m | mobifone_chatbot.clients:_create_optimized_client:139 | Weaviate client connected: localhost:8080
+2025-12-24 13:57:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:84 | Weaviate client initialized and ready
+2025-12-24 13:57:41 | [32mINFO[0m | mobifone_chatbot.clients:configure:627 | Google AI client configured successfully
+2025-12-24 13:57:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:95 | Google AI client configured
+2025-12-24 13:57:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:125 | Phase 3: Warming up cache...
+2025-12-24 13:57:41 | [32mINFO[0m | mobifone_chatbot.cache:get_faq_data:521 | Loaded 19 FAQ entries from G:\chatbot\bot\mobi-chatbot\data\faq_data.json
+2025-12-24 13:57:41 | [32mINFO[0m | mobifone_chatbot.cache:warm_up_cache:488 | Cache warmed up with 19 FAQ entries
+2025-12-24 13:57:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:128 | Cache warm-up completed
+2025-12-24 13:57:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:135 | Phase 4: Final health check...
+2025-12-24 13:57:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:140 | APPLICATION STARTUP COMPLETED SUCCESSFULLY!
+2025-12-24 13:57:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:141 | Total startup time: 731.6ms
+2025-12-24 13:57:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:142 | Cache status: Redis=connected
+2025-12-24 13:57:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:143 | Configuration: 200 max concurrent, 4 workers
+2025-12-24 13:57:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:144 | Ready to handle production traffic!
+2025-12-24 13:57:42 | [32mINFO[0m | mobifone_chatbot.app:test_google_ai:109 | Google AI connectivity verified
+2025-12-24 13:58:46 | [32mINFO[0m | mobifone_chatbot.app:lifespan:154 | Shutting down MobiFone Cloud Chatbot API...
+2025-12-24 13:58:46 | [32mINFO[0m | mobifone_chatbot.app:lifespan:158 | Phase 1: Stopping new request acceptance...
+2025-12-24 13:58:46 | [32mINFO[0m | mobifone_chatbot.app:lifespan:161 | Phase 2: Completing pending requests...
+2025-12-24 13:58:48 | [32mINFO[0m | mobifone_chatbot.app:lifespan:166 | Phase 3: Cleaning up cache manager...
+2025-12-24 13:58:48 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:205 | Redis connection closed
+2025-12-24 13:58:48 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:501 | Cache manager cleanup completed
+2025-12-24 13:58:48 | [32mINFO[0m | mobifone_chatbot.app:lifespan:170 | Phase 4: Cleaning up clients and threadpools...
+2025-12-24 13:58:48 | [32mINFO[0m | mobifone_chatbot.clients:close:581 | Weaviate connection closed safely
+2025-12-24 13:58:48 | [32mINFO[0m | mobifone_chatbot.clients:cleanup_clients:902 | All clients and threadpools cleaned up
+2025-12-24 13:58:48 | [32mINFO[0m | mobifone_chatbot.app:lifespan:174 | Application shutdown completed in 2044.2ms
+2025-12-24 14:10:54 | [32mINFO[0m | mobifone_chatbot:setup_logging:105 | File logging enabled: G:\chatbot\bot\mobi-chatbot\backend\chatbot.log
+2025-12-24 14:10:58 | [32mINFO[0m | mobifone_chatbot.app:<module>:461 | Starting development server with production optimizations...
+2025-12-24 14:10:59 | [32mINFO[0m | mobifone_chatbot:setup_logging:105 | File logging enabled: G:\chatbot\bot\mobi-chatbot\backend\chatbot.log
+2025-12-24 14:11:03 | [32mINFO[0m | mobifone_chatbot.middleware:__init__:42 | Dynamic concurrency: 160 (CPU cores: 8)
+2025-12-24 14:11:03 | [32mINFO[0m | mobifone_chatbot.middleware:_init_redis_connection:82 | Redis connection initialized for sliding window rate limiting
+2025-12-24 14:11:03 | [32mINFO[0m | mobifone_chatbot.app:lifespan:67 | Starting MobiFone Cloud Chatbot API (Production Mode)...
+2025-12-24 14:11:03 | [32mINFO[0m | mobifone_chatbot.app:lifespan:71 | Phase 1: Initializing cache manager...
+2025-12-24 14:11:03 | [32mINFO[0m | mobifone_chatbot.cache:initialize:80 | Redis cache initialized successfully (URL: redis://localhost:6379/0)
+2025-12-24 14:11:03 | [32mINFO[0m | mobifone_chatbot.cache:initialize:284 | Cache manager initialized
+2025-12-24 14:11:03 | [32mINFO[0m | mobifone_chatbot.app:lifespan:75 | Phase 2: Initializing external clients...
+2025-12-24 14:11:04 | [32mINFO[0m | mobifone_chatbot.clients:_create_optimized_client:139 | Weaviate client connected: localhost:8080
+2025-12-24 14:11:04 | [32mINFO[0m | mobifone_chatbot.app:lifespan:84 | Weaviate client initialized and ready
+2025-12-24 14:11:04 | [32mINFO[0m | mobifone_chatbot.clients:configure:627 | Google AI client configured successfully
+2025-12-24 14:11:04 | [32mINFO[0m | mobifone_chatbot.app:lifespan:95 | Google AI client configured
+2025-12-24 14:11:04 | [32mINFO[0m | mobifone_chatbot.app:lifespan:125 | Phase 3: Warming up cache...
+2025-12-24 14:11:04 | [32mINFO[0m | mobifone_chatbot.cache:get_faq_data:521 | Loaded 19 FAQ entries from G:\chatbot\bot\mobi-chatbot\data\faq_data.json
+2025-12-24 14:11:04 | [32mINFO[0m | mobifone_chatbot.cache:warm_up_cache:488 | Cache warmed up with 19 FAQ entries
+2025-12-24 14:11:04 | [32mINFO[0m | mobifone_chatbot.app:lifespan:128 | Cache warm-up completed
+2025-12-24 14:11:04 | [32mINFO[0m | mobifone_chatbot.app:lifespan:135 | Phase 4: Final health check...
+2025-12-24 14:11:04 | [32mINFO[0m | mobifone_chatbot.app:lifespan:140 | APPLICATION STARTUP COMPLETED SUCCESSFULLY!
+2025-12-24 14:11:04 | [32mINFO[0m | mobifone_chatbot.app:lifespan:141 | Total startup time: 1354.0ms
+2025-12-24 14:11:04 | [32mINFO[0m | mobifone_chatbot.app:lifespan:142 | Cache status: Redis=connected
+2025-12-24 14:11:04 | [32mINFO[0m | mobifone_chatbot.app:lifespan:143 | Configuration: 200 max concurrent, 4 workers
+2025-12-24 14:11:04 | [32mINFO[0m | mobifone_chatbot.app:lifespan:144 | Ready to handle production traffic!
+2025-12-24 14:11:05 | [32mINFO[0m | mobifone_chatbot.app:test_google_ai:109 | Google AI connectivity verified
+2025-12-24 14:11:11 | [32mINFO[0m | mobifone_chatbot.rag:process_query_optimized:765 | Processing query for user test_chunks_new_001: cách khởi tạo máy ảo...
+2025-12-24 14:11:11 | [31mERROR[0m | mobifone_chatbot.rag:_check_faq_optimized:582 | FAQ check error: 'FAQMatcher' object has no attribute 'find_best_match'
+2025-12-24 14:11:12 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:238 | [SEMANTIC] Found 9 chunks
+2025-12-24 14:11:12 | [32mINFO[0m | mobifone_chatbot.keywords:load_stopwords:47 | Loaded 1942 Vietnamese stopwords
+2025-12-24 14:11:12 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:247 | [KEYWORD] Found 4 chunks
+2025-12-24 14:11:12 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:264 |   [KEYWORD #1] BM25=6.506 normalized=1.000 [1. Vận hành dịch vụ máy ảo • 1.3 Vận hành dịch vụ máy ảo]
+2025-12-24 14:11:12 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:264 |   [KEYWORD #2] BM25=4.636 normalized=0.927 [8.1 Đăng ký dịch vụ - khách hàng cá nhân • ]
+2025-12-24 14:11:12 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:264 |   [KEYWORD #3] BM25=4.201 normalized=0.840 [1. Các chức năng của hệ thống phân quyền cho người dùng • ]
+2025-12-24 14:11:12 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:264 |   [KEYWORD #4] BM25=4.038 normalized=0.808 [1. Các chức năng của hệ thống phân quyền cho người dùng • ]
+2025-12-24 14:11:12 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:294 | [SELECTION] After sem+kw: 11 chunks
+2025-12-24 14:11:12 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:345 | [EXPAND] Top 5 candidates for seed selection:
+2025-12-24 14:11:12 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:352 |   #1: score=0.927 bonus=1.077 keyword=True [8.1 Đăng ký dịch vụ - khách hàng cá nhân • ]
+2025-12-24 14:11:12 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:352 |   #2: score=0.840 bonus=0.990 keyword=True [1. Các chức năng của hệ thống phân quyền cho người dùng • ]
+2025-12-24 14:11:12 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:352 |   #3: score=0.658 bonus=0.808 keyword=True [ • ]
+2025-12-24 14:11:12 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:352 |   #4: score=0.639 bonus=0.789 keyword=True [ • ]
+2025-12-24 14:11:12 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:352 |   #5: score=0.638 bonus=0.788 keyword=True [ • ]
+2025-12-24 14:11:12 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:366 | [EXPAND] Picked 2 seeds for neighbor expansion
+2025-12-24 14:11:12 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:371 |   Seed #1 (score=1.077): [8.1 Đăng ký dịch vụ - khách hàng cá nhân • ]
+2025-12-24 14:11:12 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:371 |   Seed #2 (score=0.990): [1. Các chức năng của hệ thống phân quyền cho người dùng • ]
+2025-12-24 14:11:12 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:513 | [EXPAND] Added 3 neighbor chunks via round-robin
+2025-12-24 14:11:12 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:543 | [FILL] Filled 0 more chunks to reach target (with section bonus)
+2025-12-24 14:11:12 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:549 | [FINAL] Returning 14 chunks to generate answer
+2025-12-24 14:11:12 | [32mINFO[0m | mobifone_chatbot.rag:_search_with_embedding_optimized:196 | Search completed and cached: 14 results
+2025-12-24 14:11:12 | [31mERROR[0m | mobifone_chatbot.cache:set:132 | Redis cache set error for key user:test_chunks_new_001:search:138266101048: Can't pickle local object 'RAGService.progressive_search_optimized.<locals>.MockMetadata'
+2025-12-24 14:11:12 | [32mINFO[0m | mobifone_chatbot.rag:_generate_answer_optimized:594 | _generate_answer_optimized START: 14 search results
+2025-12-24 14:11:27 | [31mERROR[0m | mobifone_chatbot.clients:wrapper:61 | Operation generate_answer timed out after 15s
+2025-12-24 14:11:27 | [31mERROR[0m | mobifone_chatbot.rag:_generate_answer_optimized:618 | Answer generation timeout
+2025-12-24 14:11:27 | [32mINFO[0m | mobifone_chatbot.api:chat_query:209 | Query processed for user test_chunks_new_001 in 15551.7ms
+2025-12-24 14:11:27 | [32mINFO[0m | mobifone_chatbot.middleware:dispatch:185 | Request completed: id=5f7b186c, user=test_chunks_new_001, time=15562.0ms, path=/api/v1/query
+2025-12-24 14:11:27 | [33mWARNING[0m | mobifone_chatbot.app:performance_monitoring_middleware:322 | Slow request: POST http://localhost:8000/api/v1/query took 15573.4ms
+2025-12-24 14:11:44 | [32mINFO[0m | mobifone_chatbot.app:lifespan:154 | Shutting down MobiFone Cloud Chatbot API...
+2025-12-24 14:11:44 | [32mINFO[0m | mobifone_chatbot.app:lifespan:158 | Phase 1: Stopping new request acceptance...
+2025-12-24 14:11:44 | [32mINFO[0m | mobifone_chatbot.app:lifespan:161 | Phase 2: Completing pending requests...
+2025-12-24 14:11:46 | [32mINFO[0m | mobifone_chatbot.app:lifespan:166 | Phase 3: Cleaning up cache manager...
+2025-12-24 14:11:46 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:205 | Redis connection closed
+2025-12-24 14:11:46 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:501 | Cache manager cleanup completed
+2025-12-24 14:11:46 | [32mINFO[0m | mobifone_chatbot.app:lifespan:170 | Phase 4: Cleaning up clients and threadpools...
+2025-12-24 14:11:46 | [32mINFO[0m | mobifone_chatbot.clients:close:581 | Weaviate connection closed safely
+2025-12-24 14:11:46 | [32mINFO[0m | mobifone_chatbot.clients:cleanup_clients:902 | All clients and threadpools cleaned up
+2025-12-24 14:11:46 | [32mINFO[0m | mobifone_chatbot.app:lifespan:174 | Application shutdown completed in 2022.7ms
+2025-12-24 14:16:25 | [32mINFO[0m | mobifone_chatbot:setup_logging:105 | File logging enabled: G:\chatbot\bot\mobi-chatbot\backend\chatbot.log
+2025-12-24 14:16:30 | [32mINFO[0m | mobifone_chatbot.app:<module>:461 | Starting development server with production optimizations...
+2025-12-24 14:16:31 | [32mINFO[0m | mobifone_chatbot:setup_logging:105 | File logging enabled: G:\chatbot\bot\mobi-chatbot\backend\chatbot.log
+2025-12-24 14:16:34 | [32mINFO[0m | mobifone_chatbot.middleware:__init__:42 | Dynamic concurrency: 160 (CPU cores: 8)
+2025-12-24 14:16:34 | [32mINFO[0m | mobifone_chatbot.middleware:_init_redis_connection:82 | Redis connection initialized for sliding window rate limiting
+2025-12-24 14:16:34 | [32mINFO[0m | mobifone_chatbot.app:lifespan:67 | Starting MobiFone Cloud Chatbot API (Production Mode)...
+2025-12-24 14:16:34 | [32mINFO[0m | mobifone_chatbot.app:lifespan:71 | Phase 1: Initializing cache manager...
+2025-12-24 14:16:34 | [32mINFO[0m | mobifone_chatbot.cache:initialize:80 | Redis cache initialized successfully (URL: redis://localhost:6379/0)
+2025-12-24 14:16:34 | [32mINFO[0m | mobifone_chatbot.cache:initialize:284 | Cache manager initialized
+2025-12-24 14:16:34 | [32mINFO[0m | mobifone_chatbot.app:lifespan:75 | Phase 2: Initializing external clients...
+2025-12-24 14:16:35 | [32mINFO[0m | mobifone_chatbot.clients:_create_optimized_client:139 | Weaviate client connected: localhost:8080
+2025-12-24 14:16:35 | [32mINFO[0m | mobifone_chatbot.app:lifespan:84 | Weaviate client initialized and ready
+2025-12-24 14:16:35 | [32mINFO[0m | mobifone_chatbot.clients:configure:627 | Google AI client configured successfully
+2025-12-24 14:16:35 | [32mINFO[0m | mobifone_chatbot.app:lifespan:95 | Google AI client configured
+2025-12-24 14:16:35 | [32mINFO[0m | mobifone_chatbot.app:lifespan:125 | Phase 3: Warming up cache...
+2025-12-24 14:16:35 | [32mINFO[0m | mobifone_chatbot.cache:get_faq_data:521 | Loaded 19 FAQ entries from G:\chatbot\bot\mobi-chatbot\data\faq_data.json
+2025-12-24 14:16:35 | [32mINFO[0m | mobifone_chatbot.cache:warm_up_cache:488 | Cache warmed up with 19 FAQ entries
+2025-12-24 14:16:35 | [32mINFO[0m | mobifone_chatbot.app:lifespan:128 | Cache warm-up completed
+2025-12-24 14:16:35 | [32mINFO[0m | mobifone_chatbot.app:lifespan:135 | Phase 4: Final health check...
+2025-12-24 14:16:35 | [32mINFO[0m | mobifone_chatbot.app:lifespan:140 | APPLICATION STARTUP COMPLETED SUCCESSFULLY!
+2025-12-24 14:16:35 | [32mINFO[0m | mobifone_chatbot.app:lifespan:141 | Total startup time: 1309.5ms
+2025-12-24 14:16:35 | [32mINFO[0m | mobifone_chatbot.app:lifespan:142 | Cache status: Redis=connected
+2025-12-24 14:16:35 | [32mINFO[0m | mobifone_chatbot.app:lifespan:143 | Configuration: 200 max concurrent, 4 workers
+2025-12-24 14:16:35 | [32mINFO[0m | mobifone_chatbot.app:lifespan:144 | Ready to handle production traffic!
+2025-12-24 14:16:36 | [32mINFO[0m | mobifone_chatbot.app:test_google_ai:109 | Google AI connectivity verified
+2025-12-24 14:16:48 | [32mINFO[0m | mobifone_chatbot.rag:process_query_optimized:761 | Processing query for user test_chunks_new_001: cách khởi tạo máy ảo...
+2025-12-24 14:16:48 | [31mERROR[0m | mobifone_chatbot.rag:_check_faq_optimized:578 | FAQ check error: 'FAQMatcher' object has no attribute 'find_best_match'
+2025-12-24 14:16:49 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:238 | [SEMANTIC] Found 9 chunks
+2025-12-24 14:16:49 | [32mINFO[0m | mobifone_chatbot.keywords:load_stopwords:47 | Loaded 1942 Vietnamese stopwords
+2025-12-24 14:16:49 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:247 | [KEYWORD] Found 4 chunks
+2025-12-24 14:16:49 | [31mERROR[0m | mobifone_chatbot.rag:progressive_search_optimized:552 | Progressive search error: name 'KeywordResultMetadata' is not defined
+Traceback (most recent call last):
+  File "G:\chatbot\bot\mobi-chatbot\backend\rag_service_optimized.py", line 256, in progressive_search_optimized
+    r.metadata = KeywordResultMetadata(1.0 - normalized, bm25_score)
+NameError: name 'KeywordResultMetadata' is not defined
+2025-12-24 14:16:49 | [32mINFO[0m | mobifone_chatbot.api:chat_query:209 | Query processed for user test_chunks_new_001 in 556.9ms
+2025-12-24 14:16:49 | [32mINFO[0m | mobifone_chatbot.middleware:dispatch:185 | Request completed: id=3c91faa6, user=test_chunks_new_001, time=568.7ms, path=/api/v1/query
+2025-12-24 14:17:30 | [32mINFO[0m | mobifone_chatbot.app:lifespan:154 | Shutting down MobiFone Cloud Chatbot API...
+2025-12-24 14:17:30 | [32mINFO[0m | mobifone_chatbot.app:lifespan:158 | Phase 1: Stopping new request acceptance...
+2025-12-24 14:17:30 | [32mINFO[0m | mobifone_chatbot.app:lifespan:161 | Phase 2: Completing pending requests...
+2025-12-24 14:17:32 | [32mINFO[0m | mobifone_chatbot.app:lifespan:166 | Phase 3: Cleaning up cache manager...
+2025-12-24 14:17:32 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:205 | Redis connection closed
+2025-12-24 14:17:32 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:501 | Cache manager cleanup completed
+2025-12-24 14:17:32 | [32mINFO[0m | mobifone_chatbot.app:lifespan:170 | Phase 4: Cleaning up clients and threadpools...
+2025-12-24 14:17:32 | [32mINFO[0m | mobifone_chatbot.clients:close:581 | Weaviate connection closed safely
+2025-12-24 14:17:32 | [32mINFO[0m | mobifone_chatbot.clients:cleanup_clients:902 | All clients and threadpools cleaned up
+2025-12-24 14:17:32 | [32mINFO[0m | mobifone_chatbot.app:lifespan:174 | Application shutdown completed in 2025.7ms
+2025-12-24 14:17:36 | [32mINFO[0m | mobifone_chatbot:setup_logging:105 | File logging enabled: G:\chatbot\bot\mobi-chatbot\backend\chatbot.log
+2025-12-24 14:17:39 | [32mINFO[0m | mobifone_chatbot.middleware:__init__:42 | Dynamic concurrency: 160 (CPU cores: 8)
+2025-12-24 14:17:39 | [32mINFO[0m | mobifone_chatbot.middleware:_init_redis_connection:82 | Redis connection initialized for sliding window rate limiting
+2025-12-24 14:17:39 | [32mINFO[0m | mobifone_chatbot.app:lifespan:67 | Starting MobiFone Cloud Chatbot API (Production Mode)...
+2025-12-24 14:17:39 | [32mINFO[0m | mobifone_chatbot.app:lifespan:71 | Phase 1: Initializing cache manager...
+2025-12-24 14:17:39 | [32mINFO[0m | mobifone_chatbot.cache:initialize:80 | Redis cache initialized successfully (URL: redis://localhost:6379/0)
+2025-12-24 14:17:39 | [32mINFO[0m | mobifone_chatbot.cache:initialize:284 | Cache manager initialized
+2025-12-24 14:17:39 | [32mINFO[0m | mobifone_chatbot.app:lifespan:75 | Phase 2: Initializing external clients...
+2025-12-24 14:17:41 | [32mINFO[0m | mobifone_chatbot.clients:_create_optimized_client:139 | Weaviate client connected: localhost:8080
+2025-12-24 14:17:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:84 | Weaviate client initialized and ready
+2025-12-24 14:17:41 | [32mINFO[0m | mobifone_chatbot.clients:configure:627 | Google AI client configured successfully
+2025-12-24 14:17:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:95 | Google AI client configured
+2025-12-24 14:17:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:125 | Phase 3: Warming up cache...
+2025-12-24 14:17:41 | [32mINFO[0m | mobifone_chatbot.cache:get_faq_data:521 | Loaded 19 FAQ entries from G:\chatbot\bot\mobi-chatbot\data\faq_data.json
+2025-12-24 14:17:41 | [32mINFO[0m | mobifone_chatbot.app:test_google_ai:109 | Google AI connectivity verified
+2025-12-24 14:17:41 | [32mINFO[0m | mobifone_chatbot.cache:warm_up_cache:488 | Cache warmed up with 19 FAQ entries
+2025-12-24 14:17:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:128 | Cache warm-up completed
+2025-12-24 14:17:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:135 | Phase 4: Final health check...
+2025-12-24 14:17:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:140 | APPLICATION STARTUP COMPLETED SUCCESSFULLY!
+2025-12-24 14:17:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:141 | Total startup time: 1467.2ms
+2025-12-24 14:17:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:142 | Cache status: Redis=connected
+2025-12-24 14:17:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:143 | Configuration: 200 max concurrent, 4 workers
+2025-12-24 14:17:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:144 | Ready to handle production traffic!
+2025-12-24 14:18:40 | [32mINFO[0m | mobifone_chatbot.app:lifespan:154 | Shutting down MobiFone Cloud Chatbot API...
+2025-12-24 14:18:40 | [32mINFO[0m | mobifone_chatbot.app:lifespan:158 | Phase 1: Stopping new request acceptance...
+2025-12-24 14:18:40 | [32mINFO[0m | mobifone_chatbot.app:lifespan:161 | Phase 2: Completing pending requests...
+2025-12-24 14:18:42 | [32mINFO[0m | mobifone_chatbot.app:lifespan:166 | Phase 3: Cleaning up cache manager...
+2025-12-24 14:18:42 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:205 | Redis connection closed
+2025-12-24 14:18:42 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:501 | Cache manager cleanup completed
+2025-12-24 14:18:42 | [32mINFO[0m | mobifone_chatbot.app:lifespan:170 | Phase 4: Cleaning up clients and threadpools...
+2025-12-24 14:18:42 | [32mINFO[0m | mobifone_chatbot.clients:close:581 | Weaviate connection closed safely
+2025-12-24 14:18:42 | [32mINFO[0m | mobifone_chatbot.clients:cleanup_clients:902 | All clients and threadpools cleaned up
+2025-12-24 14:18:42 | [32mINFO[0m | mobifone_chatbot.app:lifespan:174 | Application shutdown completed in 2024.0ms
+2025-12-24 14:18:44 | [32mINFO[0m | mobifone_chatbot:setup_logging:105 | File logging enabled: G:\chatbot\bot\mobi-chatbot\backend\chatbot.log
+2025-12-24 14:18:48 | [32mINFO[0m | mobifone_chatbot.middleware:__init__:42 | Dynamic concurrency: 160 (CPU cores: 8)
+2025-12-24 14:18:48 | [32mINFO[0m | mobifone_chatbot.middleware:_init_redis_connection:82 | Redis connection initialized for sliding window rate limiting
+2025-12-24 14:18:48 | [32mINFO[0m | mobifone_chatbot.app:lifespan:67 | Starting MobiFone Cloud Chatbot API (Production Mode)...
+2025-12-24 14:18:48 | [32mINFO[0m | mobifone_chatbot.app:lifespan:71 | Phase 1: Initializing cache manager...
+2025-12-24 14:18:48 | [32mINFO[0m | mobifone_chatbot.cache:initialize:80 | Redis cache initialized successfully (URL: redis://localhost:6379/0)
+2025-12-24 14:18:48 | [32mINFO[0m | mobifone_chatbot.cache:initialize:284 | Cache manager initialized
+2025-12-24 14:18:48 | [32mINFO[0m | mobifone_chatbot.app:lifespan:75 | Phase 2: Initializing external clients...
+2025-12-24 14:18:48 | [32mINFO[0m | mobifone_chatbot.clients:_create_optimized_client:139 | Weaviate client connected: localhost:8080
+2025-12-24 14:18:48 | [32mINFO[0m | mobifone_chatbot.app:lifespan:84 | Weaviate client initialized and ready
+2025-12-24 14:18:48 | [32mINFO[0m | mobifone_chatbot.clients:configure:627 | Google AI client configured successfully
+2025-12-24 14:18:48 | [32mINFO[0m | mobifone_chatbot.app:lifespan:95 | Google AI client configured
+2025-12-24 14:18:48 | [32mINFO[0m | mobifone_chatbot.app:lifespan:125 | Phase 3: Warming up cache...
+2025-12-24 14:18:48 | [32mINFO[0m | mobifone_chatbot.cache:get_faq_data:521 | Loaded 19 FAQ entries from G:\chatbot\bot\mobi-chatbot\data\faq_data.json
+2025-12-24 14:18:48 | [32mINFO[0m | mobifone_chatbot.app:test_google_ai:109 | Google AI connectivity verified
+2025-12-24 14:18:48 | [32mINFO[0m | mobifone_chatbot.cache:warm_up_cache:488 | Cache warmed up with 19 FAQ entries
+2025-12-24 14:18:48 | [32mINFO[0m | mobifone_chatbot.app:lifespan:128 | Cache warm-up completed
+2025-12-24 14:18:48 | [32mINFO[0m | mobifone_chatbot.app:lifespan:135 | Phase 4: Final health check...
+2025-12-24 14:18:48 | [32mINFO[0m | mobifone_chatbot.app:lifespan:140 | APPLICATION STARTUP COMPLETED SUCCESSFULLY!
+2025-12-24 14:18:48 | [32mINFO[0m | mobifone_chatbot.app:lifespan:141 | Total startup time: 681.6ms
+2025-12-24 14:18:48 | [32mINFO[0m | mobifone_chatbot.app:lifespan:142 | Cache status: Redis=connected
+2025-12-24 14:18:48 | [32mINFO[0m | mobifone_chatbot.app:lifespan:143 | Configuration: 200 max concurrent, 4 workers
+2025-12-24 14:18:48 | [32mINFO[0m | mobifone_chatbot.app:lifespan:144 | Ready to handle production traffic!
+2025-12-24 14:18:58 | [32mINFO[0m | mobifone_chatbot.rag:process_query_optimized:768 | Processing query for user test_chunks_new_001: cách khởi tạo máy ảo...
+2025-12-24 14:18:58 | [31mERROR[0m | mobifone_chatbot.rag:_check_faq_optimized:585 | FAQ check error: 'FAQMatcher' object has no attribute 'find_best_match'
+2025-12-24 14:18:59 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:245 | [SEMANTIC] Found 9 chunks
+2025-12-24 14:18:59 | [32mINFO[0m | mobifone_chatbot.keywords:load_stopwords:47 | Loaded 1942 Vietnamese stopwords
+2025-12-24 14:18:59 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:254 | [KEYWORD] Found 4 chunks
+2025-12-24 14:18:59 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:267 |   [KEYWORD #1] BM25=6.506 normalized=1.000 [1. Vận hành dịch vụ máy ảo • 1.3 Vận hành dịch vụ máy ảo]
+2025-12-24 14:18:59 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:267 |   [KEYWORD #2] BM25=4.636 normalized=0.927 [8.1 Đăng ký dịch vụ - khách hàng cá nhân • ]
+2025-12-24 14:18:59 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:267 |   [KEYWORD #3] BM25=4.201 normalized=0.840 [1. Các chức năng của hệ thống phân quyền cho người dùng • ]
+2025-12-24 14:18:59 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:267 |   [KEYWORD #4] BM25=4.038 normalized=0.808 [1. Các chức năng của hệ thống phân quyền cho người dùng • ]
+2025-12-24 14:18:59 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:297 | [SELECTION] After sem+kw: 11 chunks
+2025-12-24 14:18:59 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:348 | [EXPAND] Top 5 candidates for seed selection:
+2025-12-24 14:18:59 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:355 |   #1: score=0.927 bonus=1.077 keyword=True [8.1 Đăng ký dịch vụ - khách hàng cá nhân • ]
+2025-12-24 14:18:59 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:355 |   #2: score=0.840 bonus=0.990 keyword=True [1. Các chức năng của hệ thống phân quyền cho người dùng • ]
+2025-12-24 14:18:59 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:355 |   #3: score=0.658 bonus=0.808 keyword=True [ • ]
+2025-12-24 14:18:59 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:355 |   #4: score=0.639 bonus=0.789 keyword=True [ • ]
+2025-12-24 14:18:59 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:355 |   #5: score=0.638 bonus=0.788 keyword=True [ • ]
+2025-12-24 14:18:59 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:369 | [EXPAND] Picked 2 seeds for neighbor expansion
+2025-12-24 14:18:59 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:374 |   Seed #1 (score=1.077): [8.1 Đăng ký dịch vụ - khách hàng cá nhân • ]
+2025-12-24 14:18:59 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:374 |   Seed #2 (score=0.990): [1. Các chức năng của hệ thống phân quyền cho người dùng • ]
+2025-12-24 14:18:59 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:516 | [EXPAND] Added 3 neighbor chunks via round-robin
+2025-12-24 14:18:59 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:546 | [FILL] Filled 0 more chunks to reach target (with section bonus)
+2025-12-24 14:18:59 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:552 | [FINAL] Returning 14 chunks to generate answer
+2025-12-24 14:18:59 | [32mINFO[0m | mobifone_chatbot.rag:_search_with_embedding_optimized:203 | Search completed and cached: 14 results
+2025-12-24 14:18:59 | [32mINFO[0m | mobifone_chatbot.rag:_generate_answer_optimized:597 | _generate_answer_optimized START: 14 search results
+2025-12-24 14:19:14 | [31mERROR[0m | mobifone_chatbot.clients:wrapper:61 | Operation generate_answer timed out after 15s
+2025-12-24 14:19:14 | [31mERROR[0m | mobifone_chatbot.rag:_generate_answer_optimized:621 | Answer generation timeout
+2025-12-24 14:19:14 | [32mINFO[0m | mobifone_chatbot.api:chat_query:209 | Query processed for user test_chunks_new_001 in 15860.9ms
+2025-12-24 14:19:14 | [32mINFO[0m | mobifone_chatbot.middleware:dispatch:185 | Request completed: id=a5dc8916, user=test_chunks_new_001, time=16678.2ms, path=/api/v1/query
+2025-12-24 14:19:14 | [33mWARNING[0m | mobifone_chatbot.app:performance_monitoring_middleware:322 | Slow request: POST http://localhost:8000/api/v1/query took 16678.2ms
+2025-12-24 14:20:46 | [32mINFO[0m | mobifone_chatbot.app:lifespan:154 | Shutting down MobiFone Cloud Chatbot API...
+2025-12-24 14:20:46 | [32mINFO[0m | mobifone_chatbot.app:lifespan:158 | Phase 1: Stopping new request acceptance...
+2025-12-24 14:20:46 | [32mINFO[0m | mobifone_chatbot.app:lifespan:161 | Phase 2: Completing pending requests...
+2025-12-24 14:20:48 | [32mINFO[0m | mobifone_chatbot.app:lifespan:166 | Phase 3: Cleaning up cache manager...
+2025-12-24 14:20:48 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:205 | Redis connection closed
+2025-12-24 14:20:48 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:501 | Cache manager cleanup completed
+2025-12-24 14:20:48 | [32mINFO[0m | mobifone_chatbot.app:lifespan:170 | Phase 4: Cleaning up clients and threadpools...
+2025-12-24 14:20:48 | [32mINFO[0m | mobifone_chatbot.clients:close:581 | Weaviate connection closed safely
+2025-12-24 14:20:48 | [32mINFO[0m | mobifone_chatbot.clients:cleanup_clients:902 | All clients and threadpools cleaned up
+2025-12-24 14:20:48 | [32mINFO[0m | mobifone_chatbot.app:lifespan:174 | Application shutdown completed in 2025.2ms
+2025-12-24 14:20:52 | [32mINFO[0m | mobifone_chatbot:setup_logging:105 | File logging enabled: G:\chatbot\bot\mobi-chatbot\backend\chatbot.log
+2025-12-24 14:20:55 | [32mINFO[0m | mobifone_chatbot.middleware:__init__:42 | Dynamic concurrency: 160 (CPU cores: 8)
+2025-12-24 14:20:55 | [32mINFO[0m | mobifone_chatbot.middleware:_init_redis_connection:82 | Redis connection initialized for sliding window rate limiting
+2025-12-24 14:20:55 | [32mINFO[0m | mobifone_chatbot.app:lifespan:67 | Starting MobiFone Cloud Chatbot API (Production Mode)...
+2025-12-24 14:20:55 | [32mINFO[0m | mobifone_chatbot.app:lifespan:71 | Phase 1: Initializing cache manager...
+2025-12-24 14:20:56 | [32mINFO[0m | mobifone_chatbot.cache:initialize:80 | Redis cache initialized successfully (URL: redis://localhost:6379/0)
+2025-12-24 14:20:56 | [32mINFO[0m | mobifone_chatbot.cache:initialize:284 | Cache manager initialized
+2025-12-24 14:20:56 | [32mINFO[0m | mobifone_chatbot.app:lifespan:75 | Phase 2: Initializing external clients...
+2025-12-24 14:20:56 | [32mINFO[0m | mobifone_chatbot.clients:_create_optimized_client:139 | Weaviate client connected: localhost:8080
+2025-12-24 14:20:56 | [32mINFO[0m | mobifone_chatbot.app:lifespan:84 | Weaviate client initialized and ready
+2025-12-24 14:20:56 | [32mINFO[0m | mobifone_chatbot.clients:configure:627 | Google AI client configured successfully
+2025-12-24 14:20:56 | [32mINFO[0m | mobifone_chatbot.app:lifespan:95 | Google AI client configured
+2025-12-24 14:20:56 | [32mINFO[0m | mobifone_chatbot.app:lifespan:125 | Phase 3: Warming up cache...
+2025-12-24 14:20:56 | [32mINFO[0m | mobifone_chatbot.cache:get_faq_data:521 | Loaded 19 FAQ entries from G:\chatbot\bot\mobi-chatbot\data\faq_data.json
+2025-12-24 14:20:56 | [32mINFO[0m | mobifone_chatbot.cache:warm_up_cache:488 | Cache warmed up with 19 FAQ entries
+2025-12-24 14:20:56 | [32mINFO[0m | mobifone_chatbot.app:lifespan:128 | Cache warm-up completed
+2025-12-24 14:20:56 | [32mINFO[0m | mobifone_chatbot.app:lifespan:135 | Phase 4: Final health check...
+2025-12-24 14:20:56 | [32mINFO[0m | mobifone_chatbot.app:lifespan:140 | APPLICATION STARTUP COMPLETED SUCCESSFULLY!
+2025-12-24 14:20:56 | [32mINFO[0m | mobifone_chatbot.app:lifespan:141 | Total startup time: 596.6ms
+2025-12-24 14:20:56 | [32mINFO[0m | mobifone_chatbot.app:lifespan:142 | Cache status: Redis=connected
+2025-12-24 14:20:56 | [32mINFO[0m | mobifone_chatbot.app:lifespan:143 | Configuration: 200 max concurrent, 4 workers
+2025-12-24 14:20:56 | [32mINFO[0m | mobifone_chatbot.app:lifespan:144 | Ready to handle production traffic!
+2025-12-24 14:20:56 | [32mINFO[0m | mobifone_chatbot.app:test_google_ai:109 | Google AI connectivity verified
+2025-12-24 14:21:52 | [32mINFO[0m | mobifone_chatbot.app:lifespan:154 | Shutting down MobiFone Cloud Chatbot API...
+2025-12-24 14:21:52 | [32mINFO[0m | mobifone_chatbot.app:lifespan:158 | Phase 1: Stopping new request acceptance...
+2025-12-24 14:21:52 | [32mINFO[0m | mobifone_chatbot.app:lifespan:161 | Phase 2: Completing pending requests...
+2025-12-24 14:21:54 | [32mINFO[0m | mobifone_chatbot.app:lifespan:166 | Phase 3: Cleaning up cache manager...
+2025-12-24 14:21:54 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:205 | Redis connection closed
+2025-12-24 14:21:54 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:501 | Cache manager cleanup completed
+2025-12-24 14:21:54 | [32mINFO[0m | mobifone_chatbot.app:lifespan:170 | Phase 4: Cleaning up clients and threadpools...
+2025-12-24 14:21:54 | [32mINFO[0m | mobifone_chatbot.clients:close:581 | Weaviate connection closed safely
+2025-12-24 14:21:54 | [32mINFO[0m | mobifone_chatbot.clients:cleanup_clients:902 | All clients and threadpools cleaned up
+2025-12-24 14:21:54 | [32mINFO[0m | mobifone_chatbot.app:lifespan:174 | Application shutdown completed in 2024.2ms
+2025-12-24 14:21:57 | [32mINFO[0m | mobifone_chatbot:setup_logging:105 | File logging enabled: G:\chatbot\bot\mobi-chatbot\backend\chatbot.log
+2025-12-24 14:22:01 | [32mINFO[0m | mobifone_chatbot.middleware:__init__:42 | Dynamic concurrency: 160 (CPU cores: 8)
+2025-12-24 14:22:01 | [32mINFO[0m | mobifone_chatbot.middleware:_init_redis_connection:82 | Redis connection initialized for sliding window rate limiting
+2025-12-24 14:22:01 | [32mINFO[0m | mobifone_chatbot.app:lifespan:67 | Starting MobiFone Cloud Chatbot API (Production Mode)...
+2025-12-24 14:22:01 | [32mINFO[0m | mobifone_chatbot.app:lifespan:71 | Phase 1: Initializing cache manager...
+2025-12-24 14:22:01 | [32mINFO[0m | mobifone_chatbot.cache:initialize:80 | Redis cache initialized successfully (URL: redis://localhost:6379/0)
+2025-12-24 14:22:01 | [32mINFO[0m | mobifone_chatbot.cache:initialize:284 | Cache manager initialized
+2025-12-24 14:22:01 | [32mINFO[0m | mobifone_chatbot.app:lifespan:75 | Phase 2: Initializing external clients...
+2025-12-24 14:22:01 | [32mINFO[0m | mobifone_chatbot.clients:_create_optimized_client:139 | Weaviate client connected: localhost:8080
+2025-12-24 14:22:01 | [32mINFO[0m | mobifone_chatbot.app:lifespan:84 | Weaviate client initialized and ready
+2025-12-24 14:22:01 | [32mINFO[0m | mobifone_chatbot.clients:configure:627 | Google AI client configured successfully
+2025-12-24 14:22:01 | [32mINFO[0m | mobifone_chatbot.app:lifespan:95 | Google AI client configured
+2025-12-24 14:22:01 | [32mINFO[0m | mobifone_chatbot.app:lifespan:125 | Phase 3: Warming up cache...
+2025-12-24 14:22:01 | [32mINFO[0m | mobifone_chatbot.cache:get_faq_data:521 | Loaded 19 FAQ entries from G:\chatbot\bot\mobi-chatbot\data\faq_data.json
+2025-12-24 14:22:01 | [32mINFO[0m | mobifone_chatbot.app:test_google_ai:109 | Google AI connectivity verified
+2025-12-24 14:22:01 | [32mINFO[0m | mobifone_chatbot.cache:warm_up_cache:488 | Cache warmed up with 19 FAQ entries
+2025-12-24 14:22:01 | [32mINFO[0m | mobifone_chatbot.app:lifespan:128 | Cache warm-up completed
+2025-12-24 14:22:01 | [32mINFO[0m | mobifone_chatbot.app:lifespan:135 | Phase 4: Final health check...
+2025-12-24 14:22:01 | [32mINFO[0m | mobifone_chatbot.app:lifespan:140 | APPLICATION STARTUP COMPLETED SUCCESSFULLY!
+2025-12-24 14:22:01 | [32mINFO[0m | mobifone_chatbot.app:lifespan:141 | Total startup time: 621.1ms
+2025-12-24 14:22:01 | [32mINFO[0m | mobifone_chatbot.app:lifespan:142 | Cache status: Redis=connected
+2025-12-24 14:22:01 | [32mINFO[0m | mobifone_chatbot.app:lifespan:143 | Configuration: 200 max concurrent, 4 workers
+2025-12-24 14:22:01 | [32mINFO[0m | mobifone_chatbot.app:lifespan:144 | Ready to handle production traffic!
+2025-12-24 14:22:09 | [32mINFO[0m | mobifone_chatbot.app:lifespan:154 | Shutting down MobiFone Cloud Chatbot API...
+2025-12-24 14:22:09 | [32mINFO[0m | mobifone_chatbot.app:lifespan:158 | Phase 1: Stopping new request acceptance...
+2025-12-24 14:22:09 | [32mINFO[0m | mobifone_chatbot.app:lifespan:161 | Phase 2: Completing pending requests...
+2025-12-24 14:22:11 | [32mINFO[0m | mobifone_chatbot.app:lifespan:166 | Phase 3: Cleaning up cache manager...
+2025-12-24 14:22:11 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:205 | Redis connection closed
+2025-12-24 14:22:11 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:501 | Cache manager cleanup completed
+2025-12-24 14:22:11 | [32mINFO[0m | mobifone_chatbot.app:lifespan:170 | Phase 4: Cleaning up clients and threadpools...
+2025-12-24 14:22:11 | [32mINFO[0m | mobifone_chatbot.clients:close:581 | Weaviate connection closed safely
+2025-12-24 14:22:11 | [32mINFO[0m | mobifone_chatbot.clients:cleanup_clients:905 | All clients and threadpools cleaned up
+2025-12-24 14:22:11 | [32mINFO[0m | mobifone_chatbot.app:lifespan:174 | Application shutdown completed in 2016.4ms
+2025-12-24 14:22:13 | [32mINFO[0m | mobifone_chatbot:setup_logging:105 | File logging enabled: G:\chatbot\bot\mobi-chatbot\backend\chatbot.log
+2025-12-24 14:22:16 | [32mINFO[0m | mobifone_chatbot.middleware:__init__:42 | Dynamic concurrency: 160 (CPU cores: 8)
+2025-12-24 14:22:16 | [32mINFO[0m | mobifone_chatbot.middleware:_init_redis_connection:82 | Redis connection initialized for sliding window rate limiting
+2025-12-24 14:22:16 | [32mINFO[0m | mobifone_chatbot.app:lifespan:67 | Starting MobiFone Cloud Chatbot API (Production Mode)...
+2025-12-24 14:22:16 | [32mINFO[0m | mobifone_chatbot.app:lifespan:71 | Phase 1: Initializing cache manager...
+2025-12-24 14:22:16 | [32mINFO[0m | mobifone_chatbot.cache:initialize:80 | Redis cache initialized successfully (URL: redis://localhost:6379/0)
+2025-12-24 14:22:16 | [32mINFO[0m | mobifone_chatbot.cache:initialize:284 | Cache manager initialized
+2025-12-24 14:22:16 | [32mINFO[0m | mobifone_chatbot.app:lifespan:75 | Phase 2: Initializing external clients...
+2025-12-24 14:22:16 | [32mINFO[0m | mobifone_chatbot.clients:_create_optimized_client:139 | Weaviate client connected: localhost:8080
+2025-12-24 14:22:16 | [32mINFO[0m | mobifone_chatbot.app:lifespan:84 | Weaviate client initialized and ready
+2025-12-24 14:22:16 | [32mINFO[0m | mobifone_chatbot.clients:configure:627 | Google AI client configured successfully
+2025-12-24 14:22:16 | [32mINFO[0m | mobifone_chatbot.app:lifespan:95 | Google AI client configured
+2025-12-24 14:22:16 | [32mINFO[0m | mobifone_chatbot.app:lifespan:125 | Phase 3: Warming up cache...
+2025-12-24 14:22:16 | [32mINFO[0m | mobifone_chatbot.cache:get_faq_data:521 | Loaded 19 FAQ entries from G:\chatbot\bot\mobi-chatbot\data\faq_data.json
+2025-12-24 14:22:16 | [32mINFO[0m | mobifone_chatbot.app:test_google_ai:109 | Google AI connectivity verified
+2025-12-24 14:22:16 | [32mINFO[0m | mobifone_chatbot.cache:warm_up_cache:488 | Cache warmed up with 19 FAQ entries
+2025-12-24 14:22:16 | [32mINFO[0m | mobifone_chatbot.app:lifespan:128 | Cache warm-up completed
+2025-12-24 14:22:16 | [32mINFO[0m | mobifone_chatbot.app:lifespan:135 | Phase 4: Final health check...
+2025-12-24 14:22:16 | [32mINFO[0m | mobifone_chatbot.app:lifespan:140 | APPLICATION STARTUP COMPLETED SUCCESSFULLY!
+2025-12-24 14:22:16 | [32mINFO[0m | mobifone_chatbot.app:lifespan:141 | Total startup time: 585.1ms
+2025-12-24 14:22:16 | [32mINFO[0m | mobifone_chatbot.app:lifespan:142 | Cache status: Redis=connected
+2025-12-24 14:22:16 | [32mINFO[0m | mobifone_chatbot.app:lifespan:143 | Configuration: 200 max concurrent, 4 workers
+2025-12-24 14:22:16 | [32mINFO[0m | mobifone_chatbot.app:lifespan:144 | Ready to handle production traffic!
+2025-12-24 14:22:20 | [32mINFO[0m | mobifone_chatbot.app:lifespan:154 | Shutting down MobiFone Cloud Chatbot API...
+2025-12-24 14:22:20 | [32mINFO[0m | mobifone_chatbot.app:lifespan:158 | Phase 1: Stopping new request acceptance...
+2025-12-24 14:22:20 | [32mINFO[0m | mobifone_chatbot.app:lifespan:161 | Phase 2: Completing pending requests...
+2025-12-24 14:22:22 | [32mINFO[0m | mobifone_chatbot.app:lifespan:166 | Phase 3: Cleaning up cache manager...
+2025-12-24 14:22:22 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:205 | Redis connection closed
+2025-12-24 14:22:22 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:501 | Cache manager cleanup completed
+2025-12-24 14:22:22 | [32mINFO[0m | mobifone_chatbot.app:lifespan:170 | Phase 4: Cleaning up clients and threadpools...
+2025-12-24 14:22:22 | [32mINFO[0m | mobifone_chatbot.clients:close:581 | Weaviate connection closed safely
+2025-12-24 14:22:22 | [32mINFO[0m | mobifone_chatbot.clients:cleanup_clients:905 | All clients and threadpools cleaned up
+2025-12-24 14:22:22 | [32mINFO[0m | mobifone_chatbot.app:lifespan:174 | Application shutdown completed in 2015.2ms
+2025-12-24 14:22:24 | [32mINFO[0m | mobifone_chatbot:setup_logging:105 | File logging enabled: G:\chatbot\bot\mobi-chatbot\backend\chatbot.log
+2025-12-24 14:22:27 | [32mINFO[0m | mobifone_chatbot.middleware:__init__:42 | Dynamic concurrency: 160 (CPU cores: 8)
+2025-12-24 14:22:27 | [32mINFO[0m | mobifone_chatbot.middleware:_init_redis_connection:82 | Redis connection initialized for sliding window rate limiting
+2025-12-24 14:22:27 | [32mINFO[0m | mobifone_chatbot.app:lifespan:67 | Starting MobiFone Cloud Chatbot API (Production Mode)...
+2025-12-24 14:22:27 | [32mINFO[0m | mobifone_chatbot.app:lifespan:71 | Phase 1: Initializing cache manager...
+2025-12-24 14:22:27 | [32mINFO[0m | mobifone_chatbot.cache:initialize:80 | Redis cache initialized successfully (URL: redis://localhost:6379/0)
+2025-12-24 14:22:27 | [32mINFO[0m | mobifone_chatbot.cache:initialize:284 | Cache manager initialized
+2025-12-24 14:22:27 | [32mINFO[0m | mobifone_chatbot.app:lifespan:75 | Phase 2: Initializing external clients...
+2025-12-24 14:22:28 | [32mINFO[0m | mobifone_chatbot.clients:_create_optimized_client:139 | Weaviate client connected: localhost:8080
+2025-12-24 14:22:28 | [32mINFO[0m | mobifone_chatbot.app:lifespan:84 | Weaviate client initialized and ready
+2025-12-24 14:22:28 | [32mINFO[0m | mobifone_chatbot.clients:configure:627 | Google AI client configured successfully
+2025-12-24 14:22:28 | [32mINFO[0m | mobifone_chatbot.app:lifespan:95 | Google AI client configured
+2025-12-24 14:22:28 | [32mINFO[0m | mobifone_chatbot.app:lifespan:125 | Phase 3: Warming up cache...
+2025-12-24 14:22:28 | [32mINFO[0m | mobifone_chatbot.cache:get_faq_data:521 | Loaded 19 FAQ entries from G:\chatbot\bot\mobi-chatbot\data\faq_data.json
+2025-12-24 14:22:28 | [32mINFO[0m | mobifone_chatbot.app:test_google_ai:109 | Google AI connectivity verified
+2025-12-24 14:22:28 | [32mINFO[0m | mobifone_chatbot.cache:warm_up_cache:488 | Cache warmed up with 19 FAQ entries
+2025-12-24 14:22:28 | [32mINFO[0m | mobifone_chatbot.app:lifespan:128 | Cache warm-up completed
+2025-12-24 14:22:28 | [32mINFO[0m | mobifone_chatbot.app:lifespan:135 | Phase 4: Final health check...
+2025-12-24 14:22:28 | [32mINFO[0m | mobifone_chatbot.app:lifespan:140 | APPLICATION STARTUP COMPLETED SUCCESSFULLY!
+2025-12-24 14:22:28 | [32mINFO[0m | mobifone_chatbot.app:lifespan:141 | Total startup time: 867.4ms
+2025-12-24 14:22:28 | [32mINFO[0m | mobifone_chatbot.app:lifespan:142 | Cache status: Redis=connected
+2025-12-24 14:22:28 | [32mINFO[0m | mobifone_chatbot.app:lifespan:143 | Configuration: 200 max concurrent, 4 workers
+2025-12-24 14:22:28 | [32mINFO[0m | mobifone_chatbot.app:lifespan:144 | Ready to handle production traffic!
+2025-12-24 14:23:16 | [32mINFO[0m | mobifone_chatbot.app:lifespan:154 | Shutting down MobiFone Cloud Chatbot API...
+2025-12-24 14:23:16 | [32mINFO[0m | mobifone_chatbot.app:lifespan:158 | Phase 1: Stopping new request acceptance...
+2025-12-24 14:23:16 | [32mINFO[0m | mobifone_chatbot.app:lifespan:161 | Phase 2: Completing pending requests...
+2025-12-24 14:23:18 | [32mINFO[0m | mobifone_chatbot.app:lifespan:166 | Phase 3: Cleaning up cache manager...
+2025-12-24 14:23:18 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:205 | Redis connection closed
+2025-12-24 14:23:18 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:501 | Cache manager cleanup completed
+2025-12-24 14:23:18 | [32mINFO[0m | mobifone_chatbot.app:lifespan:170 | Phase 4: Cleaning up clients and threadpools...
+2025-12-24 14:23:18 | [32mINFO[0m | mobifone_chatbot.clients:close:581 | Weaviate connection closed safely
+2025-12-24 14:23:18 | [32mINFO[0m | mobifone_chatbot.clients:cleanup_clients:905 | All clients and threadpools cleaned up
+2025-12-24 14:23:18 | [32mINFO[0m | mobifone_chatbot.app:lifespan:174 | Application shutdown completed in 2023.9ms
+2025-12-24 14:23:21 | [32mINFO[0m | mobifone_chatbot:setup_logging:105 | File logging enabled: G:\chatbot\bot\mobi-chatbot\backend\chatbot.log
+2025-12-24 14:23:32 | [32mINFO[0m | mobifone_chatbot.middleware:__init__:42 | Dynamic concurrency: 160 (CPU cores: 8)
+2025-12-24 14:23:32 | [32mINFO[0m | mobifone_chatbot.middleware:_init_redis_connection:82 | Redis connection initialized for sliding window rate limiting
+2025-12-24 14:23:32 | [32mINFO[0m | mobifone_chatbot.app:lifespan:67 | Starting MobiFone Cloud Chatbot API (Production Mode)...
+2025-12-24 14:23:32 | [32mINFO[0m | mobifone_chatbot.app:lifespan:71 | Phase 1: Initializing cache manager...
+2025-12-24 14:23:32 | [32mINFO[0m | mobifone_chatbot.cache:initialize:80 | Redis cache initialized successfully (URL: redis://localhost:6379/0)
+2025-12-24 14:23:32 | [32mINFO[0m | mobifone_chatbot.cache:initialize:284 | Cache manager initialized
+2025-12-24 14:23:32 | [32mINFO[0m | mobifone_chatbot.app:lifespan:75 | Phase 2: Initializing external clients...
+2025-12-24 14:23:33 | [32mINFO[0m | mobifone_chatbot.clients:_create_optimized_client:139 | Weaviate client connected: localhost:8080
+2025-12-24 14:23:33 | [32mINFO[0m | mobifone_chatbot.app:lifespan:84 | Weaviate client initialized and ready
+2025-12-24 14:23:33 | [32mINFO[0m | mobifone_chatbot.clients:configure:627 | Google AI client configured successfully
+2025-12-24 14:23:33 | [32mINFO[0m | mobifone_chatbot.app:lifespan:95 | Google AI client configured
+2025-12-24 14:23:33 | [32mINFO[0m | mobifone_chatbot.app:lifespan:125 | Phase 3: Warming up cache...
+2025-12-24 14:23:34 | [32mINFO[0m | mobifone_chatbot.cache:get_faq_data:521 | Loaded 19 FAQ entries from G:\chatbot\bot\mobi-chatbot\data\faq_data.json
+2025-12-24 14:23:35 | [32mINFO[0m | mobifone_chatbot.app:test_google_ai:109 | Google AI connectivity verified
+2025-12-24 14:23:35 | [32mINFO[0m | mobifone_chatbot.cache:warm_up_cache:488 | Cache warmed up with 19 FAQ entries
+2025-12-24 14:23:35 | [32mINFO[0m | mobifone_chatbot.app:lifespan:128 | Cache warm-up completed
+2025-12-24 14:23:35 | [32mINFO[0m | mobifone_chatbot.app:lifespan:135 | Phase 4: Final health check...
+2025-12-24 14:23:35 | [32mINFO[0m | mobifone_chatbot.app:lifespan:140 | APPLICATION STARTUP COMPLETED SUCCESSFULLY!
+2025-12-24 14:23:35 | [32mINFO[0m | mobifone_chatbot.app:lifespan:141 | Total startup time: 3570.7ms
+2025-12-24 14:23:35 | [32mINFO[0m | mobifone_chatbot.app:lifespan:142 | Cache status: Redis=connected
+2025-12-24 14:23:35 | [32mINFO[0m | mobifone_chatbot.app:lifespan:143 | Configuration: 200 max concurrent, 4 workers
+2025-12-24 14:23:35 | [32mINFO[0m | mobifone_chatbot.app:lifespan:144 | Ready to handle production traffic!
+2025-12-24 14:24:22 | [32mINFO[0m | mobifone_chatbot.rag:process_query_optimized:770 | Processing query for user test_chunks_new_001: cách khởi tạo máy ảo...
+2025-12-24 14:24:22 | [31mERROR[0m | mobifone_chatbot.rag:_check_faq_optimized:585 | FAQ check error: 'FAQMatcher' object has no attribute 'find_best_match'
+2025-12-24 14:24:24 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:245 | [SEMANTIC] Found 9 chunks
+2025-12-24 14:24:24 | [32mINFO[0m | mobifone_chatbot.keywords:load_stopwords:47 | Loaded 1942 Vietnamese stopwords
+2025-12-24 14:24:24 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:254 | [KEYWORD] Found 4 chunks
+2025-12-24 14:24:24 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:267 |   [KEYWORD #1] BM25=6.506 normalized=1.000 [1. Vận hành dịch vụ máy ảo • 1.3 Vận hành dịch vụ máy ảo]
+2025-12-24 14:24:24 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:267 |   [KEYWORD #2] BM25=4.636 normalized=0.927 [8.1 Đăng ký dịch vụ - khách hàng cá nhân • ]
+2025-12-24 14:24:24 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:267 |   [KEYWORD #3] BM25=4.201 normalized=0.840 [1. Các chức năng của hệ thống phân quyền cho người dùng • ]
+2025-12-24 14:24:24 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:267 |   [KEYWORD #4] BM25=4.038 normalized=0.808 [1. Các chức năng của hệ thống phân quyền cho người dùng • ]
+2025-12-24 14:24:24 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:297 | [SELECTION] After sem+kw: 11 chunks
+2025-12-24 14:24:24 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:348 | [EXPAND] Top 5 candidates for seed selection:
+2025-12-24 14:24:24 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:355 |   #1: score=0.927 bonus=1.077 keyword=True [8.1 Đăng ký dịch vụ - khách hàng cá nhân • ]
+2025-12-24 14:24:24 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:355 |   #2: score=0.840 bonus=0.990 keyword=True [1. Các chức năng của hệ thống phân quyền cho người dùng • ]
+2025-12-24 14:24:24 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:355 |   #3: score=0.658 bonus=0.808 keyword=True [ • ]
+2025-12-24 14:24:24 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:355 |   #4: score=0.639 bonus=0.789 keyword=True [ • ]
+2025-12-24 14:24:24 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:355 |   #5: score=0.638 bonus=0.788 keyword=True [ • ]
+2025-12-24 14:24:24 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:369 | [EXPAND] Picked 2 seeds for neighbor expansion
+2025-12-24 14:24:24 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:374 |   Seed #1 (score=1.077): [8.1 Đăng ký dịch vụ - khách hàng cá nhân • ]
+2025-12-24 14:24:24 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:374 |   Seed #2 (score=0.990): [1. Các chức năng của hệ thống phân quyền cho người dùng • ]
+2025-12-24 14:24:24 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:516 | [EXPAND] Added 3 neighbor chunks via round-robin
+2025-12-24 14:24:24 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:546 | [FILL] Filled 0 more chunks to reach target (with section bonus)
+2025-12-24 14:24:24 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:552 | [FINAL] Returning 14 chunks to generate answer
+2025-12-24 14:24:24 | [32mINFO[0m | mobifone_chatbot.rag:_search_with_embedding_optimized:203 | Search completed and cached: 14 results
+2025-12-24 14:24:24 | [32mINFO[0m | mobifone_chatbot.rag:_generate_answer_optimized:596 | _generate_answer_optimized START: 14 search results
+2025-12-24 14:24:35 | [32mINFO[0m | mobifone_chatbot.rag:process_query_optimized:830 | RAG processing completed for user test_chunks_new_001 in 13414.5ms
+2025-12-24 14:24:35 | [32mINFO[0m | mobifone_chatbot.api:chat_query:209 | Query processed for user test_chunks_new_001 in 13415.0ms
+2025-12-24 14:24:35 | [32mINFO[0m | mobifone_chatbot.middleware:dispatch:185 | Request completed: id=04e19c2a, user=test_chunks_new_001, time=13480.8ms, path=/api/v1/query
+2025-12-24 14:24:35 | [33mWARNING[0m | mobifone_chatbot.app:performance_monitoring_middleware:322 | Slow request: POST http://localhost:8000/api/v1/query took 13484.6ms
+2025-12-24 14:27:39 | [32mINFO[0m | mobifone_chatbot.app:lifespan:154 | Shutting down MobiFone Cloud Chatbot API...
+2025-12-24 14:27:39 | [32mINFO[0m | mobifone_chatbot.app:lifespan:158 | Phase 1: Stopping new request acceptance...
+2025-12-24 14:27:39 | [32mINFO[0m | mobifone_chatbot.app:lifespan:161 | Phase 2: Completing pending requests...
+2025-12-24 14:27:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:166 | Phase 3: Cleaning up cache manager...
+2025-12-24 14:27:41 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:205 | Redis connection closed
+2025-12-24 14:27:41 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:501 | Cache manager cleanup completed
+2025-12-24 14:27:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:170 | Phase 4: Cleaning up clients and threadpools...
+2025-12-24 14:27:41 | [32mINFO[0m | mobifone_chatbot.clients:close:581 | Weaviate connection closed safely
+2025-12-24 14:27:41 | [32mINFO[0m | mobifone_chatbot.clients:cleanup_clients:905 | All clients and threadpools cleaned up
+2025-12-24 14:27:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:174 | Application shutdown completed in 2035.5ms
+2025-12-24 14:27:45 | [32mINFO[0m | mobifone_chatbot:setup_logging:105 | File logging enabled: G:\chatbot\bot\mobi-chatbot\backend\chatbot.log
+2025-12-24 14:27:48 | [32mINFO[0m | mobifone_chatbot.middleware:__init__:42 | Dynamic concurrency: 160 (CPU cores: 8)
+2025-12-24 14:27:48 | [32mINFO[0m | mobifone_chatbot.middleware:_init_redis_connection:82 | Redis connection initialized for sliding window rate limiting
+2025-12-24 14:27:48 | [32mINFO[0m | mobifone_chatbot.app:lifespan:67 | Starting MobiFone Cloud Chatbot API (Production Mode)...
+2025-12-24 14:27:48 | [32mINFO[0m | mobifone_chatbot.app:lifespan:71 | Phase 1: Initializing cache manager...
+2025-12-24 14:27:49 | [32mINFO[0m | mobifone_chatbot.cache:initialize:80 | Redis cache initialized successfully (URL: redis://localhost:6379/0)
+2025-12-24 14:27:49 | [32mINFO[0m | mobifone_chatbot.cache:initialize:284 | Cache manager initialized
+2025-12-24 14:27:49 | [32mINFO[0m | mobifone_chatbot.app:lifespan:75 | Phase 2: Initializing external clients...
+2025-12-24 14:27:49 | [32mINFO[0m | mobifone_chatbot.clients:_create_optimized_client:139 | Weaviate client connected: localhost:8080
+2025-12-24 14:27:49 | [32mINFO[0m | mobifone_chatbot.app:lifespan:84 | Weaviate client initialized and ready
+2025-12-24 14:27:49 | [32mINFO[0m | mobifone_chatbot.clients:configure:627 | Google AI client configured successfully
+2025-12-24 14:27:49 | [32mINFO[0m | mobifone_chatbot.app:lifespan:95 | Google AI client configured
+2025-12-24 14:27:49 | [32mINFO[0m | mobifone_chatbot.app:lifespan:125 | Phase 3: Warming up cache...
+2025-12-24 14:27:49 | [32mINFO[0m | mobifone_chatbot.cache:get_faq_data:521 | Loaded 19 FAQ entries from G:\chatbot\bot\mobi-chatbot\data\faq_data.json
+2025-12-24 14:27:49 | [32mINFO[0m | mobifone_chatbot.cache:warm_up_cache:488 | Cache warmed up with 19 FAQ entries
+2025-12-24 14:27:49 | [32mINFO[0m | mobifone_chatbot.app:lifespan:128 | Cache warm-up completed
+2025-12-24 14:27:49 | [32mINFO[0m | mobifone_chatbot.app:lifespan:135 | Phase 4: Final health check...
+2025-12-24 14:27:49 | [32mINFO[0m | mobifone_chatbot.app:lifespan:140 | APPLICATION STARTUP COMPLETED SUCCESSFULLY!
+2025-12-24 14:27:49 | [32mINFO[0m | mobifone_chatbot.app:lifespan:141 | Total startup time: 637.2ms
+2025-12-24 14:27:49 | [32mINFO[0m | mobifone_chatbot.app:lifespan:142 | Cache status: Redis=connected
+2025-12-24 14:27:49 | [32mINFO[0m | mobifone_chatbot.app:lifespan:143 | Configuration: 200 max concurrent, 4 workers
+2025-12-24 14:27:49 | [32mINFO[0m | mobifone_chatbot.app:lifespan:144 | Ready to handle production traffic!
+2025-12-24 14:27:49 | [32mINFO[0m | mobifone_chatbot.app:test_google_ai:109 | Google AI connectivity verified
+2025-12-24 14:29:07 | [32mINFO[0m | mobifone_chatbot.app:lifespan:154 | Shutting down MobiFone Cloud Chatbot API...
+2025-12-24 14:29:07 | [32mINFO[0m | mobifone_chatbot.app:lifespan:158 | Phase 1: Stopping new request acceptance...
+2025-12-24 14:29:07 | [32mINFO[0m | mobifone_chatbot.app:lifespan:161 | Phase 2: Completing pending requests...
+2025-12-24 14:29:09 | [32mINFO[0m | mobifone_chatbot.app:lifespan:166 | Phase 3: Cleaning up cache manager...
+2025-12-24 14:29:09 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:205 | Redis connection closed
+2025-12-24 14:29:09 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:501 | Cache manager cleanup completed
+2025-12-24 14:29:09 | [32mINFO[0m | mobifone_chatbot.app:lifespan:170 | Phase 4: Cleaning up clients and threadpools...
+2025-12-24 14:29:09 | [32mINFO[0m | mobifone_chatbot.clients:close:581 | Weaviate connection closed safely
+2025-12-24 14:29:09 | [32mINFO[0m | mobifone_chatbot.clients:cleanup_clients:905 | All clients and threadpools cleaned up
+2025-12-24 14:29:09 | [32mINFO[0m | mobifone_chatbot.app:lifespan:174 | Application shutdown completed in 2028.6ms
+2025-12-24 14:29:13 | [32mINFO[0m | mobifone_chatbot:setup_logging:105 | File logging enabled: G:\chatbot\bot\mobi-chatbot\backend\chatbot.log
+2025-12-24 14:29:16 | [32mINFO[0m | mobifone_chatbot.middleware:__init__:42 | Dynamic concurrency: 160 (CPU cores: 8)
+2025-12-24 14:29:16 | [32mINFO[0m | mobifone_chatbot.middleware:_init_redis_connection:82 | Redis connection initialized for sliding window rate limiting
+2025-12-24 14:29:16 | [32mINFO[0m | mobifone_chatbot.app:lifespan:67 | Starting MobiFone Cloud Chatbot API (Production Mode)...
+2025-12-24 14:29:16 | [32mINFO[0m | mobifone_chatbot.app:lifespan:71 | Phase 1: Initializing cache manager...
+2025-12-24 14:29:16 | [32mINFO[0m | mobifone_chatbot.cache:initialize:80 | Redis cache initialized successfully (URL: redis://localhost:6379/0)
+2025-12-24 14:29:16 | [32mINFO[0m | mobifone_chatbot.cache:initialize:284 | Cache manager initialized
+2025-12-24 14:29:16 | [32mINFO[0m | mobifone_chatbot.app:lifespan:75 | Phase 2: Initializing external clients...
+2025-12-24 14:29:17 | [32mINFO[0m | mobifone_chatbot.clients:_create_optimized_client:139 | Weaviate client connected: localhost:8080
+2025-12-24 14:29:17 | [32mINFO[0m | mobifone_chatbot.app:lifespan:84 | Weaviate client initialized and ready
+2025-12-24 14:29:17 | [32mINFO[0m | mobifone_chatbot.clients:configure:627 | Google AI client configured successfully
+2025-12-24 14:29:17 | [32mINFO[0m | mobifone_chatbot.app:lifespan:95 | Google AI client configured
+2025-12-24 14:29:17 | [32mINFO[0m | mobifone_chatbot.app:lifespan:125 | Phase 3: Warming up cache...
+2025-12-24 14:29:17 | [32mINFO[0m | mobifone_chatbot.cache:get_faq_data:521 | Loaded 19 FAQ entries from G:\chatbot\bot\mobi-chatbot\data\faq_data.json
+2025-12-24 14:29:17 | [32mINFO[0m | mobifone_chatbot.app:test_google_ai:109 | Google AI connectivity verified
+2025-12-24 14:29:17 | [32mINFO[0m | mobifone_chatbot.cache:warm_up_cache:488 | Cache warmed up with 19 FAQ entries
+2025-12-24 14:29:17 | [32mINFO[0m | mobifone_chatbot.app:lifespan:128 | Cache warm-up completed
+2025-12-24 14:29:17 | [32mINFO[0m | mobifone_chatbot.app:lifespan:135 | Phase 4: Final health check...
+2025-12-24 14:29:17 | [32mINFO[0m | mobifone_chatbot.app:lifespan:140 | APPLICATION STARTUP COMPLETED SUCCESSFULLY!
+2025-12-24 14:29:17 | [32mINFO[0m | mobifone_chatbot.app:lifespan:141 | Total startup time: 532.3ms
+2025-12-24 14:29:17 | [32mINFO[0m | mobifone_chatbot.app:lifespan:142 | Cache status: Redis=connected
+2025-12-24 14:29:17 | [32mINFO[0m | mobifone_chatbot.app:lifespan:143 | Configuration: 200 max concurrent, 4 workers
+2025-12-24 14:29:17 | [32mINFO[0m | mobifone_chatbot.app:lifespan:144 | Ready to handle production traffic!
+2025-12-24 14:29:48 | [32mINFO[0m | mobifone_chatbot.rag:process_query_optimized:773 | Processing query for user test_chunks_new_001: cách tạo máy ảo trên region miền nam...
+2025-12-24 14:29:48 | [31mERROR[0m | mobifone_chatbot.rag:_check_faq_optimized:588 | FAQ check error: 'FAQMatcher' object has no attribute 'find_best_match'
+2025-12-24 14:29:49 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:245 | [SEMANTIC] Found 9 chunks
+2025-12-24 14:29:49 | [32mINFO[0m | mobifone_chatbot.keywords:load_stopwords:47 | Loaded 1942 Vietnamese stopwords
+2025-12-24 14:29:49 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:254 | [KEYWORD] Found 6 chunks
+2025-12-24 14:29:49 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:298 | [SELECTION] After sem+kw: 11 chunks
+2025-12-24 14:29:49 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:371 | [EXPAND] Picked 1 seeds for neighbor expansion
+2025-12-24 14:29:49 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:519 | [EXPAND] Added 0 neighbor chunks via round-robin
+2025-12-24 14:29:49 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:549 | [FILL] Filled 0 more chunks to reach target (with section bonus)
+2025-12-24 14:29:49 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:555 | [FINAL] Returning 11 chunks to generate answer
+2025-12-24 14:29:49 | [32mINFO[0m | mobifone_chatbot.rag:_search_with_embedding_optimized:203 | Search completed and cached: 11 results
+2025-12-24 14:29:49 | [32mINFO[0m | mobifone_chatbot.rag:_generate_answer_optimized:599 | _generate_answer_optimized START: 11 search results
+2025-12-24 14:29:52 | [32mINFO[0m | mobifone_chatbot.rag:process_query_optimized:833 | RAG processing completed for user test_chunks_new_001 in 3987.7ms
+2025-12-24 14:29:52 | [32mINFO[0m | mobifone_chatbot.api:chat_query:209 | Query processed for user test_chunks_new_001 in 3990.6ms
+2025-12-24 14:29:52 | [32mINFO[0m | mobifone_chatbot.middleware:dispatch:185 | Request completed: id=0f2d6bfc, user=test_chunks_new_001, time=4007.0ms, path=/api/v1/query
+2025-12-24 14:29:52 | [33mWARNING[0m | mobifone_chatbot.app:performance_monitoring_middleware:322 | Slow request: POST http://localhost:8000/api/v1/query took 4009.4ms
+2025-12-24 14:30:48 | [32mINFO[0m | mobifone_chatbot.app:lifespan:154 | Shutting down MobiFone Cloud Chatbot API...
+2025-12-24 14:30:48 | [32mINFO[0m | mobifone_chatbot.app:lifespan:158 | Phase 1: Stopping new request acceptance...
+2025-12-24 14:30:48 | [32mINFO[0m | mobifone_chatbot.app:lifespan:161 | Phase 2: Completing pending requests...
+2025-12-24 14:30:50 | [32mINFO[0m | mobifone_chatbot.app:lifespan:166 | Phase 3: Cleaning up cache manager...
+2025-12-24 14:30:50 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:205 | Redis connection closed
+2025-12-24 14:30:50 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:501 | Cache manager cleanup completed
+2025-12-24 14:30:50 | [32mINFO[0m | mobifone_chatbot.app:lifespan:170 | Phase 4: Cleaning up clients and threadpools...
+2025-12-24 14:30:50 | [32mINFO[0m | mobifone_chatbot.clients:close:581 | Weaviate connection closed safely
+2025-12-24 14:30:50 | [32mINFO[0m | mobifone_chatbot.clients:cleanup_clients:905 | All clients and threadpools cleaned up
+2025-12-24 14:30:50 | [32mINFO[0m | mobifone_chatbot.app:lifespan:174 | Application shutdown completed in 2023.5ms
+2025-12-24 14:30:54 | [32mINFO[0m | mobifone_chatbot:setup_logging:105 | File logging enabled: G:\chatbot\bot\mobi-chatbot\backend\chatbot.log
+2025-12-24 14:30:57 | [32mINFO[0m | mobifone_chatbot.middleware:__init__:42 | Dynamic concurrency: 160 (CPU cores: 8)
+2025-12-24 14:30:57 | [32mINFO[0m | mobifone_chatbot.middleware:_init_redis_connection:82 | Redis connection initialized for sliding window rate limiting
+2025-12-24 14:30:57 | [32mINFO[0m | mobifone_chatbot.app:lifespan:67 | Starting MobiFone Cloud Chatbot API (Production Mode)...
+2025-12-24 14:30:57 | [32mINFO[0m | mobifone_chatbot.app:lifespan:71 | Phase 1: Initializing cache manager...
+2025-12-24 14:30:57 | [32mINFO[0m | mobifone_chatbot.cache:initialize:80 | Redis cache initialized successfully (URL: redis://localhost:6379/0)
+2025-12-24 14:30:57 | [32mINFO[0m | mobifone_chatbot.cache:initialize:284 | Cache manager initialized
+2025-12-24 14:30:57 | [32mINFO[0m | mobifone_chatbot.app:lifespan:75 | Phase 2: Initializing external clients...
+2025-12-24 14:30:59 | [32mINFO[0m | mobifone_chatbot.clients:_create_optimized_client:139 | Weaviate client connected: localhost:8080
+2025-12-24 14:30:59 | [32mINFO[0m | mobifone_chatbot.app:lifespan:84 | Weaviate client initialized and ready
+2025-12-24 14:30:59 | [32mINFO[0m | mobifone_chatbot.clients:configure:627 | Google AI client configured successfully
+2025-12-24 14:30:59 | [32mINFO[0m | mobifone_chatbot.app:lifespan:95 | Google AI client configured
+2025-12-24 14:30:59 | [32mINFO[0m | mobifone_chatbot.app:lifespan:125 | Phase 3: Warming up cache...
+2025-12-24 14:30:59 | [32mINFO[0m | mobifone_chatbot.cache:get_faq_data:521 | Loaded 19 FAQ entries from G:\chatbot\bot\mobi-chatbot\data\faq_data.json
+2025-12-24 14:30:59 | [32mINFO[0m | mobifone_chatbot.app:test_google_ai:109 | Google AI connectivity verified
+2025-12-24 14:30:59 | [32mINFO[0m | mobifone_chatbot.cache:warm_up_cache:488 | Cache warmed up with 19 FAQ entries
+2025-12-24 14:30:59 | [32mINFO[0m | mobifone_chatbot.app:lifespan:128 | Cache warm-up completed
+2025-12-24 14:30:59 | [32mINFO[0m | mobifone_chatbot.app:lifespan:135 | Phase 4: Final health check...
+2025-12-24 14:30:59 | [32mINFO[0m | mobifone_chatbot.app:lifespan:140 | APPLICATION STARTUP COMPLETED SUCCESSFULLY!
+2025-12-24 14:30:59 | [32mINFO[0m | mobifone_chatbot.app:lifespan:141 | Total startup time: 1646.9ms
+2025-12-24 14:30:59 | [32mINFO[0m | mobifone_chatbot.app:lifespan:142 | Cache status: Redis=connected
+2025-12-24 14:30:59 | [32mINFO[0m | mobifone_chatbot.app:lifespan:143 | Configuration: 200 max concurrent, 4 workers
+2025-12-24 14:30:59 | [32mINFO[0m | mobifone_chatbot.app:lifespan:144 | Ready to handle production traffic!
+2025-12-24 14:31:39 | [32mINFO[0m | mobifone_chatbot.app:lifespan:154 | Shutting down MobiFone Cloud Chatbot API...
+2025-12-24 14:31:39 | [32mINFO[0m | mobifone_chatbot.app:lifespan:158 | Phase 1: Stopping new request acceptance...
+2025-12-24 14:31:39 | [32mINFO[0m | mobifone_chatbot.app:lifespan:161 | Phase 2: Completing pending requests...
+2025-12-24 14:31:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:166 | Phase 3: Cleaning up cache manager...
+2025-12-24 14:31:41 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:205 | Redis connection closed
+2025-12-24 14:31:41 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:501 | Cache manager cleanup completed
+2025-12-24 14:31:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:170 | Phase 4: Cleaning up clients and threadpools...
+2025-12-24 14:31:41 | [32mINFO[0m | mobifone_chatbot.clients:close:581 | Weaviate connection closed safely
+2025-12-24 14:31:41 | [32mINFO[0m | mobifone_chatbot.clients:cleanup_clients:905 | All clients and threadpools cleaned up
+2025-12-24 14:31:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:174 | Application shutdown completed in 2009.6ms
+2025-12-24 14:31:42 | [32mINFO[0m | mobifone_chatbot:setup_logging:105 | File logging enabled: G:\chatbot\bot\mobi-chatbot\backend\chatbot.log
+2025-12-24 14:31:46 | [32mINFO[0m | mobifone_chatbot.middleware:__init__:42 | Dynamic concurrency: 160 (CPU cores: 8)
+2025-12-24 14:31:46 | [32mINFO[0m | mobifone_chatbot.middleware:_init_redis_connection:82 | Redis connection initialized for sliding window rate limiting
+2025-12-24 14:31:46 | [32mINFO[0m | mobifone_chatbot.app:lifespan:67 | Starting MobiFone Cloud Chatbot API (Production Mode)...
+2025-12-24 14:31:46 | [32mINFO[0m | mobifone_chatbot.app:lifespan:71 | Phase 1: Initializing cache manager...
+2025-12-24 14:31:46 | [32mINFO[0m | mobifone_chatbot.cache:initialize:80 | Redis cache initialized successfully (URL: redis://localhost:6379/0)
+2025-12-24 14:31:46 | [32mINFO[0m | mobifone_chatbot.cache:initialize:284 | Cache manager initialized
+2025-12-24 14:31:46 | [32mINFO[0m | mobifone_chatbot.app:lifespan:75 | Phase 2: Initializing external clients...
+2025-12-24 14:31:47 | [32mINFO[0m | mobifone_chatbot.clients:_create_optimized_client:139 | Weaviate client connected: localhost:8080
+2025-12-24 14:31:47 | [32mINFO[0m | mobifone_chatbot.app:lifespan:84 | Weaviate client initialized and ready
+2025-12-24 14:31:47 | [32mINFO[0m | mobifone_chatbot.clients:configure:627 | Google AI client configured successfully
+2025-12-24 14:31:47 | [32mINFO[0m | mobifone_chatbot.app:lifespan:95 | Google AI client configured
+2025-12-24 14:31:47 | [32mINFO[0m | mobifone_chatbot.app:lifespan:125 | Phase 3: Warming up cache...
+2025-12-24 14:31:47 | [32mINFO[0m | mobifone_chatbot.cache:get_faq_data:521 | Loaded 19 FAQ entries from G:\chatbot\bot\mobi-chatbot\data\faq_data.json
+2025-12-24 14:31:47 | [32mINFO[0m | mobifone_chatbot.app:test_google_ai:109 | Google AI connectivity verified
+2025-12-24 14:31:47 | [32mINFO[0m | mobifone_chatbot.cache:warm_up_cache:488 | Cache warmed up with 19 FAQ entries
+2025-12-24 14:31:47 | [32mINFO[0m | mobifone_chatbot.app:lifespan:128 | Cache warm-up completed
+2025-12-24 14:31:47 | [32mINFO[0m | mobifone_chatbot.app:lifespan:135 | Phase 4: Final health check...
+2025-12-24 14:31:47 | [32mINFO[0m | mobifone_chatbot.app:lifespan:140 | APPLICATION STARTUP COMPLETED SUCCESSFULLY!
+2025-12-24 14:31:47 | [32mINFO[0m | mobifone_chatbot.app:lifespan:141 | Total startup time: 634.7ms
+2025-12-24 14:31:47 | [32mINFO[0m | mobifone_chatbot.app:lifespan:142 | Cache status: Redis=connected
+2025-12-24 14:31:47 | [32mINFO[0m | mobifone_chatbot.app:lifespan:143 | Configuration: 200 max concurrent, 4 workers
+2025-12-24 14:31:47 | [32mINFO[0m | mobifone_chatbot.app:lifespan:144 | Ready to handle production traffic!
+2025-12-24 14:31:58 | [32mINFO[0m | mobifone_chatbot.rag:process_query_optimized:773 | Processing query for user test_chunks_new_001: cách tạo máy ảo...
+2025-12-24 14:31:58 | [31mERROR[0m | mobifone_chatbot.rag:_check_faq_optimized:588 | FAQ check error: 'FAQMatcher' object has no attribute 'find_best_match'
+2025-12-24 14:32:02 | [31mERROR[0m | mobifone_chatbot.clients:wrapper:61 | Operation semantic_search timed out after 3s
+2025-12-24 14:32:02 | [31mERROR[0m | mobifone_chatbot.rag:progressive_search_optimized:559 | Progressive search timeout
+2025-12-24 14:32:02 | [32mINFO[0m | mobifone_chatbot.api:chat_query:209 | Query processed for user test_chunks_new_001 in 4152.1ms
+2025-12-24 14:32:04 | [32mINFO[0m | mobifone_chatbot.middleware:dispatch:185 | Request completed: id=08ccbc2e, user=test_chunks_new_001, time=5601.5ms, path=/api/v1/query
+2025-12-24 14:32:04 | [33mWARNING[0m | mobifone_chatbot.app:performance_monitoring_middleware:322 | Slow request: POST http://localhost:8000/api/v1/query took 5602.5ms
+2025-12-24 14:32:39 | [32mINFO[0m | mobifone_chatbot.rag:process_query_optimized:773 | Processing query for user test_chunks_new_001: cách khởi tạo volume...
+2025-12-24 14:32:39 | [31mERROR[0m | mobifone_chatbot.rag:_check_faq_optimized:588 | FAQ check error: 'FAQMatcher' object has no attribute 'find_best_match'
+2025-12-24 14:32:40 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:245 | [SEMANTIC] Found 9 chunks
+2025-12-24 14:32:40 | [32mINFO[0m | mobifone_chatbot.keywords:load_stopwords:47 | Loaded 1942 Vietnamese stopwords
+2025-12-24 14:32:40 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:254 | [KEYWORD] Found 0 chunks
+2025-12-24 14:32:40 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:298 | [SELECTION] After sem+kw: 9 chunks
+2025-12-24 14:32:40 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:371 | [EXPAND] Picked 0 seeds for neighbor expansion
+2025-12-24 14:32:40 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:519 | [EXPAND] Added 0 neighbor chunks via round-robin
+2025-12-24 14:32:40 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:549 | [FILL] Filled 0 more chunks to reach target (with section bonus)
+2025-12-24 14:32:40 | [32mINFO[0m | mobifone_chatbot.rag:progressive_search_optimized:555 | [FINAL] Returning 9 chunks to generate answer
+2025-12-24 14:32:40 | [32mINFO[0m | mobifone_chatbot.rag:_search_with_embedding_optimized:203 | Search completed and cached: 9 results
+2025-12-24 14:32:40 | [32mINFO[0m | mobifone_chatbot.rag:_generate_answer_optimized:599 | _generate_answer_optimized START: 9 search results
+2025-12-24 14:32:45 | [32mINFO[0m | mobifone_chatbot.rag:process_query_optimized:833 | RAG processing completed for user test_chunks_new_001 in 5318.6ms
+2025-12-24 14:32:45 | [32mINFO[0m | mobifone_chatbot.api:chat_query:209 | Query processed for user test_chunks_new_001 in 5326.0ms
+2025-12-24 14:32:45 | [32mINFO[0m | mobifone_chatbot.middleware:dispatch:185 | Request completed: id=8b6e2f04, user=test_chunks_new_001, time=5331.3ms, path=/api/v1/query
+2025-12-24 14:32:45 | [33mWARNING[0m | mobifone_chatbot.app:performance_monitoring_middleware:322 | Slow request: POST http://localhost:8000/api/v1/query took 5332.6ms
+2025-12-24 14:33:39 | [32mINFO[0m | mobifone_chatbot.app:lifespan:154 | Shutting down MobiFone Cloud Chatbot API...
+2025-12-24 14:33:39 | [32mINFO[0m | mobifone_chatbot.app:lifespan:158 | Phase 1: Stopping new request acceptance...
+2025-12-24 14:33:39 | [32mINFO[0m | mobifone_chatbot.app:lifespan:161 | Phase 2: Completing pending requests...
+2025-12-24 14:33:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:166 | Phase 3: Cleaning up cache manager...
+2025-12-24 14:33:41 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:205 | Redis connection closed
+2025-12-24 14:33:41 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:501 | Cache manager cleanup completed
+2025-12-24 14:33:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:170 | Phase 4: Cleaning up clients and threadpools...
+2025-12-24 14:33:41 | [32mINFO[0m | mobifone_chatbot.clients:close:581 | Weaviate connection closed safely
+2025-12-24 14:33:41 | [32mINFO[0m | mobifone_chatbot.clients:cleanup_clients:905 | All clients and threadpools cleaned up
+2025-12-24 14:33:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:174 | Application shutdown completed in 2022.3ms
+2025-12-24 14:33:45 | [32mINFO[0m | mobifone_chatbot:setup_logging:105 | File logging enabled: G:\chatbot\bot\mobi-chatbot\backend\chatbot.log
+2025-12-24 14:33:48 | [32mINFO[0m | mobifone_chatbot:setup_logging:105 | File logging enabled: G:\chatbot\bot\mobi-chatbot\backend\chatbot.log
+2025-12-24 14:33:52 | [32mINFO[0m | mobifone_chatbot.middleware:__init__:42 | Dynamic concurrency: 160 (CPU cores: 8)
+2025-12-24 14:33:52 | [32mINFO[0m | mobifone_chatbot.middleware:_init_redis_connection:82 | Redis connection initialized for sliding window rate limiting
+2025-12-24 14:33:52 | [32mINFO[0m | mobifone_chatbot.app:lifespan:67 | Starting MobiFone Cloud Chatbot API (Production Mode)...
+2025-12-24 14:33:52 | [32mINFO[0m | mobifone_chatbot.app:lifespan:71 | Phase 1: Initializing cache manager...
+2025-12-24 14:33:52 | [32mINFO[0m | mobifone_chatbot.cache:initialize:80 | Redis cache initialized successfully (URL: redis://localhost:6379/0)
+2025-12-24 14:33:52 | [32mINFO[0m | mobifone_chatbot.cache:initialize:284 | Cache manager initialized
+2025-12-24 14:33:52 | [32mINFO[0m | mobifone_chatbot.app:lifespan:75 | Phase 2: Initializing external clients...
+2025-12-24 14:33:53 | [32mINFO[0m | mobifone_chatbot.clients:_create_optimized_client:139 | Weaviate client connected: localhost:8080
+2025-12-24 14:33:53 | [32mINFO[0m | mobifone_chatbot.app:lifespan:84 | Weaviate client initialized and ready
+2025-12-24 14:33:53 | [32mINFO[0m | mobifone_chatbot.clients:configure:627 | Google AI client configured successfully
+2025-12-24 14:33:53 | [32mINFO[0m | mobifone_chatbot.app:lifespan:95 | Google AI client configured
+2025-12-24 14:33:53 | [32mINFO[0m | mobifone_chatbot.app:lifespan:125 | Phase 3: Warming up cache...
+2025-12-24 14:33:53 | [32mINFO[0m | mobifone_chatbot.cache:get_faq_data:521 | Loaded 19 FAQ entries from G:\chatbot\bot\mobi-chatbot\data\faq_data.json
+2025-12-24 14:33:53 | [32mINFO[0m | mobifone_chatbot.app:test_google_ai:109 | Google AI connectivity verified
+2025-12-24 14:33:53 | [32mINFO[0m | mobifone_chatbot.cache:warm_up_cache:488 | Cache warmed up with 19 FAQ entries
+2025-12-24 14:33:53 | [32mINFO[0m | mobifone_chatbot.app:lifespan:128 | Cache warm-up completed
+2025-12-24 14:33:53 | [32mINFO[0m | mobifone_chatbot.app:lifespan:135 | Phase 4: Final health check...
+2025-12-24 14:33:53 | [32mINFO[0m | mobifone_chatbot.app:lifespan:140 | APPLICATION STARTUP COMPLETED SUCCESSFULLY!
+2025-12-24 14:33:53 | [32mINFO[0m | mobifone_chatbot.app:lifespan:141 | Total startup time: 863.2ms
+2025-12-24 14:33:53 | [32mINFO[0m | mobifone_chatbot.app:lifespan:142 | Cache status: Redis=connected
+2025-12-24 14:33:53 | [32mINFO[0m | mobifone_chatbot.app:lifespan:143 | Configuration: 200 max concurrent, 4 workers
+2025-12-24 14:33:53 | [32mINFO[0m | mobifone_chatbot.app:lifespan:144 | Ready to handle production traffic!
+2025-12-24 14:34:13 | [32mINFO[0m | mobifone_chatbot.app:lifespan:154 | Shutting down MobiFone Cloud Chatbot API...
+2025-12-24 14:34:13 | [32mINFO[0m | mobifone_chatbot.app:lifespan:158 | Phase 1: Stopping new request acceptance...
+2025-12-24 14:34:13 | [32mINFO[0m | mobifone_chatbot.app:lifespan:161 | Phase 2: Completing pending requests...
+2025-12-24 14:34:15 | [32mINFO[0m | mobifone_chatbot.app:lifespan:166 | Phase 3: Cleaning up cache manager...
+2025-12-24 14:34:15 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:205 | Redis connection closed
+2025-12-24 14:34:15 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:501 | Cache manager cleanup completed
+2025-12-24 14:34:15 | [32mINFO[0m | mobifone_chatbot.app:lifespan:170 | Phase 4: Cleaning up clients and threadpools...
+2025-12-24 14:34:15 | [32mINFO[0m | mobifone_chatbot.clients:close:581 | Weaviate connection closed safely
+2025-12-24 14:34:15 | [32mINFO[0m | mobifone_chatbot.clients:cleanup_clients:905 | All clients and threadpools cleaned up
+2025-12-24 14:34:15 | [32mINFO[0m | mobifone_chatbot.app:lifespan:174 | Application shutdown completed in 2010.8ms
+2025-12-24 14:34:17 | [32mINFO[0m | mobifone_chatbot:setup_logging:105 | File logging enabled: G:\chatbot\bot\mobi-chatbot\backend\chatbot.log
+2025-12-24 14:34:20 | [32mINFO[0m | mobifone_chatbot.middleware:__init__:42 | Dynamic concurrency: 160 (CPU cores: 8)
+2025-12-24 14:34:20 | [32mINFO[0m | mobifone_chatbot.middleware:_init_redis_connection:82 | Redis connection initialized for sliding window rate limiting
+2025-12-24 14:34:20 | [32mINFO[0m | mobifone_chatbot.app:lifespan:67 | Starting MobiFone Cloud Chatbot API (Production Mode)...
+2025-12-24 14:34:20 | [32mINFO[0m | mobifone_chatbot.app:lifespan:71 | Phase 1: Initializing cache manager...
+2025-12-24 14:34:20 | [32mINFO[0m | mobifone_chatbot.cache:initialize:80 | Redis cache initialized successfully (URL: redis://localhost:6379/0)
+2025-12-24 14:34:20 | [32mINFO[0m | mobifone_chatbot.cache:initialize:284 | Cache manager initialized
+2025-12-24 14:34:20 | [32mINFO[0m | mobifone_chatbot.app:lifespan:75 | Phase 2: Initializing external clients...
+2025-12-24 14:34:21 | [32mINFO[0m | mobifone_chatbot.clients:_create_optimized_client:139 | Weaviate client connected: localhost:8080
+2025-12-24 14:34:21 | [32mINFO[0m | mobifone_chatbot.app:lifespan:84 | Weaviate client initialized and ready
+2025-12-24 14:34:21 | [32mINFO[0m | mobifone_chatbot.clients:configure:627 | Google AI client configured successfully
+2025-12-24 14:34:21 | [32mINFO[0m | mobifone_chatbot.app:lifespan:95 | Google AI client configured
+2025-12-24 14:34:21 | [32mINFO[0m | mobifone_chatbot.app:lifespan:125 | Phase 3: Warming up cache...
+2025-12-24 14:34:21 | [32mINFO[0m | mobifone_chatbot.cache:get_faq_data:521 | Loaded 19 FAQ entries from G:\chatbot\bot\mobi-chatbot\data\faq_data.json
+2025-12-24 14:34:21 | [32mINFO[0m | mobifone_chatbot.app:test_google_ai:109 | Google AI connectivity verified
+2025-12-24 14:34:21 | [32mINFO[0m | mobifone_chatbot.cache:warm_up_cache:488 | Cache warmed up with 19 FAQ entries
+2025-12-24 14:34:21 | [32mINFO[0m | mobifone_chatbot.app:lifespan:128 | Cache warm-up completed
+2025-12-24 14:34:21 | [32mINFO[0m | mobifone_chatbot.app:lifespan:135 | Phase 4: Final health check...
+2025-12-24 14:34:21 | [32mINFO[0m | mobifone_chatbot.app:lifespan:140 | APPLICATION STARTUP COMPLETED SUCCESSFULLY!
+2025-12-24 14:34:21 | [32mINFO[0m | mobifone_chatbot.app:lifespan:141 | Total startup time: 619.9ms
+2025-12-24 14:34:21 | [32mINFO[0m | mobifone_chatbot.app:lifespan:142 | Cache status: Redis=connected
+2025-12-24 14:34:21 | [32mINFO[0m | mobifone_chatbot.app:lifespan:143 | Configuration: 200 max concurrent, 4 workers
+2025-12-24 14:34:21 | [32mINFO[0m | mobifone_chatbot.app:lifespan:144 | Ready to handle production traffic!
+2025-12-24 14:34:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:154 | Shutting down MobiFone Cloud Chatbot API...
+2025-12-24 14:34:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:158 | Phase 1: Stopping new request acceptance...
+2025-12-24 14:34:41 | [32mINFO[0m | mobifone_chatbot.app:lifespan:161 | Phase 2: Completing pending requests...
+2025-12-24 14:34:43 | [32mINFO[0m | mobifone_chatbot.app:lifespan:166 | Phase 3: Cleaning up cache manager...
+2025-12-24 14:34:43 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:205 | Redis connection closed
+2025-12-24 14:34:43 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:501 | Cache manager cleanup completed
+2025-12-24 14:34:43 | [32mINFO[0m | mobifone_chatbot.app:lifespan:170 | Phase 4: Cleaning up clients and threadpools...
+2025-12-24 14:34:43 | [32mINFO[0m | mobifone_chatbot.clients:close:581 | Weaviate connection closed safely
+2025-12-24 14:34:43 | [32mINFO[0m | mobifone_chatbot.clients:cleanup_clients:905 | All clients and threadpools cleaned up
+2025-12-24 14:34:43 | [32mINFO[0m | mobifone_chatbot.app:lifespan:174 | Application shutdown completed in 2008.7ms
+2025-12-24 14:34:45 | [32mINFO[0m | mobifone_chatbot:setup_logging:105 | File logging enabled: G:\chatbot\bot\mobi-chatbot\backend\chatbot.log
+2025-12-24 14:34:49 | [32mINFO[0m | mobifone_chatbot.middleware:__init__:42 | Dynamic concurrency: 160 (CPU cores: 8)
+2025-12-24 14:34:49 | [32mINFO[0m | mobifone_chatbot.middleware:_init_redis_connection:82 | Redis connection initialized for sliding window rate limiting
+2025-12-24 14:34:49 | [32mINFO[0m | mobifone_chatbot.app:lifespan:67 | Starting MobiFone Cloud Chatbot API (Production Mode)...
+2025-12-24 14:34:49 | [32mINFO[0m | mobifone_chatbot.app:lifespan:71 | Phase 1: Initializing cache manager...
+2025-12-24 14:34:49 | [32mINFO[0m | mobifone_chatbot.cache:initialize:80 | Redis cache initialized successfully (URL: redis://localhost:6379/0)
+2025-12-24 14:34:49 | [32mINFO[0m | mobifone_chatbot.cache:initialize:284 | Cache manager initialized
+2025-12-24 14:34:49 | [32mINFO[0m | mobifone_chatbot.app:lifespan:75 | Phase 2: Initializing external clients...
+2025-12-24 14:34:50 | [32mINFO[0m | mobifone_chatbot.clients:_create_optimized_client:139 | Weaviate client connected: localhost:8080
+2025-12-24 14:34:50 | [32mINFO[0m | mobifone_chatbot.app:lifespan:84 | Weaviate client initialized and ready
+2025-12-24 14:34:50 | [32mINFO[0m | mobifone_chatbot.clients:configure:627 | Google AI client configured successfully
+2025-12-24 14:34:50 | [32mINFO[0m | mobifone_chatbot.app:lifespan:95 | Google AI client configured
+2025-12-24 14:34:50 | [32mINFO[0m | mobifone_chatbot.app:lifespan:125 | Phase 3: Warming up cache...
+2025-12-24 14:34:50 | [32mINFO[0m | mobifone_chatbot.cache:get_faq_data:521 | Loaded 19 FAQ entries from G:\chatbot\bot\mobi-chatbot\data\faq_data.json
+2025-12-24 14:34:50 | [32mINFO[0m | mobifone_chatbot.app:test_google_ai:109 | Google AI connectivity verified
+2025-12-24 14:34:50 | [32mINFO[0m | mobifone_chatbot.cache:warm_up_cache:488 | Cache warmed up with 19 FAQ entries
+2025-12-24 14:34:50 | [32mINFO[0m | mobifone_chatbot.app:lifespan:128 | Cache warm-up completed
+2025-12-24 14:34:50 | [32mINFO[0m | mobifone_chatbot.app:lifespan:135 | Phase 4: Final health check...
+2025-12-24 14:34:50 | [32mINFO[0m | mobifone_chatbot.app:lifespan:140 | APPLICATION STARTUP COMPLETED SUCCESSFULLY!
+2025-12-24 14:34:50 | [32mINFO[0m | mobifone_chatbot.app:lifespan:141 | Total startup time: 588.1ms
+2025-12-24 14:34:50 | [32mINFO[0m | mobifone_chatbot.app:lifespan:142 | Cache status: Redis=connected
+2025-12-24 14:34:50 | [32mINFO[0m | mobifone_chatbot.app:lifespan:143 | Configuration: 200 max concurrent, 4 workers
+2025-12-24 14:34:50 | [32mINFO[0m | mobifone_chatbot.app:lifespan:144 | Ready to handle production traffic!
+2025-12-24 14:35:06 | [32mINFO[0m | mobifone_chatbot.app:lifespan:154 | Shutting down MobiFone Cloud Chatbot API...
+2025-12-24 14:35:06 | [32mINFO[0m | mobifone_chatbot.app:lifespan:158 | Phase 1: Stopping new request acceptance...
+2025-12-24 14:35:06 | [32mINFO[0m | mobifone_chatbot.app:lifespan:161 | Phase 2: Completing pending requests...
+2025-12-24 14:35:08 | [32mINFO[0m | mobifone_chatbot.app:lifespan:166 | Phase 3: Cleaning up cache manager...
+2025-12-24 14:35:08 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:205 | Redis connection closed
+2025-12-24 14:35:08 | [32mINFO[0m | mobifone_chatbot.cache:cleanup:501 | Cache manager cleanup completed
+2025-12-24 14:35:08 | [32mINFO[0m | mobifone_chatbot.app:lifespan:170 | Phase 4: Cleaning up clients and threadpools...
+2025-12-24 14:35:08 | [32mINFO[0m | mobifone_chatbot.clients:close:581 | Weaviate connection closed safely
+2025-12-24 14:35:08 | [32mINFO[0m | mobifone_chatbot.clients:cleanup_clients:905 | All clients and threadpools cleaned up
+2025-12-24 14:35:08 | [32mINFO[0m | mobifone_chatbot.app:lifespan:174 | Application shutdown completed in 2013.7ms
+2025-12-24 14:35:09 | [32mINFO[0m | mobifone_chatbot:setup_logging:105 | File logging enabled: G:\chatbot\bot\mobi-chatbot\backend\chatbot.log

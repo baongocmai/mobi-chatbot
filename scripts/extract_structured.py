@@ -1,11 +1,15 @@
 from pathlib import Path
 import sys
+
+# Thiết lập đường dẫn động
+PROJECT_ROOT = Path(__file__).parent.parent
+LOG_FILE = PROJECT_ROOT / "log.txt"
 import traceback
 import time
 from xml.etree.ElementTree import Element, SubElement, ElementTree
 
 def debug_log(msg):
-    with open("E:/VHC/cloudserver/log.txt", "a", encoding="utf-8") as f:
+    with open(str(PROJECT_ROOT / "log.txt"), "a", encoding="utf-8") as f:
         f.write(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] {msg}\n")
 
 debug_log("=== Script Started ===")
@@ -137,7 +141,7 @@ if __name__ == "__main__":
             file_path = Path(sys.argv[1])
             debug_log(f"[CLI] File received: {file_path}")
         else:
-            file_path = Path("E:/VHC/cloudserver/data/drive/raw")  # fallback
+            file_path = PROJECT_ROOT / "data" / "drive/raw"  # fallback
             debug_log(f"[DEFAULT] File received: {file_path}")
 
         if not file_path.exists():
@@ -147,7 +151,7 @@ if __name__ == "__main__":
 
         root = extract_file_to_xml(file_path)
 
-        output_dir = Path("E:/VHC/cloudserver/data/xml/extracted")
+        output_dir = PROJECT_ROOT / "data" / "xml/extracted"
         output_dir.mkdir(parents=True, exist_ok=True)
         output_file = output_dir / f"{file_path.stem}.xml"
 

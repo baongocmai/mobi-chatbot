@@ -46,10 +46,10 @@ const handleSendUpdateNotification = async () => {
     return;
   }
 
-  const API_URL = "http://localhost:8000";
+  const API_URL = "/api";
 
   try {
-    await axios.post(`${API_URL}/notify-update`, {
+    await axios.post(`${API_URL}/v1/notify-update`, {
       username: username,
       message: "Đã cập nhật dữ liệu",
     });
@@ -78,7 +78,7 @@ const handleSendUpdateNotification = async () => {
         <FaUserCircle style={{ marginRight: "6px", fontSize: "1.4em", color: "#fff" }} />
         {username}
       </span>
-      <button className="logout-btn" onClick={() => setIsLoggedIn(false)}>
+      <button className="logout-btn" onClick={handleLogout}>
         Đăng xuất
       </button>
     </div>

@@ -6,6 +6,9 @@ from processor.utils import get_logger
 
 logger = get_logger(__name__)
 
+# Define project root
+PROJECT_ROOT = Path(__file__).parent.parent
+
 class MarkdownCleaner:
     def __init__(self):
         self.image_comment_pattern = r'<!-- image -->'
@@ -260,21 +263,42 @@ class MarkdownCleaner:
 
 
 if __name__ == "__main__":
-    input_dir = Path("E:\\VHC\\cloudserver\\data\\markdown\\extracted")
-    output_dir = Path("E:\\VHC\\cloudserver\\data\\markdown\\cleaned")
+    import sys
+    
+    output_dir = PROJECT_ROOT / "data" / "markdown" / "cleaned"
     output_dir.mkdir(parents=True, exist_ok=True)
-
     cleaner = MarkdownCleaner()
-
-    for md_file in input_dir.glob("*.md"):
+    
+    # Check if single file argument provided
+    if len(sys.argv) > 1:
+        # Process single file
+        md_file = Path(sys.argv[1])
+        if not md_file.exists():
+            logger.error(f"File not found: {md_file}")
+            sys.exit(1)
+        
+        logger.info(f"Processing single file: {md_file}")
         with md_file.open("r", encoding="utf-8") as f:
             raw_markdown = f.read()
-
+        
         cleaned = cleaner.clean_markdown(raw_markdown)
-
         output_path = output_dir / md_file.name
         with output_path.open("w", encoding="utf-8") as f:
             f.write(cleaned)
-
+        
         logger.info(f"Đã xử lý: {md_file.name}")
         logger.info(f"Lưu kết quả tại: {output_path}")
+    else:
+        # Process entire folder
+        input_dir = PROJECT_ROOT / "data" / "markdown" / "extracted"
+        for md_file in input_dir.glob("*.md"):
+            with md_file.open("r", encoding="utf-8") as f:
+                raw_markdown = f.read()
+
+            cleaned = cleaner.clean_markdown(raw_markdown)
+            output_path = output_dir / md_file.name
+            with output_path.open("w", encoding="utf-8") as f:
+                f.write(cleaned)
+
+            logger.info(f"Đã xử lý: {md_file.name}")
+            logger.info(f"Lưu kết quả tại: {output_path}")

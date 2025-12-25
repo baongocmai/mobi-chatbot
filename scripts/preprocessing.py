@@ -2,6 +2,9 @@ import json
 import re
 from pathlib import Path
 
+# Define project root
+PROJECT_ROOT = Path(__file__).parent.parent
+
 def clean_text(text: str) -> str:
     text = re.sub(r'\s+', ' ', text)
     return text.strip()
@@ -67,8 +70,8 @@ def process_files(input_dir: Path, output_dir: Path, json_fields: list[str]):
         print(f"[Saved] {output_file.name}")
 
 # Ví dụ gọi hàm:
-input_dir = Path("E:/VHC/cloudserver/data/text/extracted")
-output_dir = Path("E:/VHC/cloudserver/data/text/cleaned")
+input_dir = PROJECT_ROOT / "data" / "text/extracted"
+output_dir = PROJECT_ROOT / "data" / "text/cleaned"
 json_fields = ["text"]  # chỉnh theo dữ liệu bạn có
 
 process_files(input_dir, output_dir, json_fields)

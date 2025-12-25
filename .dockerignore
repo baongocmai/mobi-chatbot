@@ -1,0 +1,82 @@
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+log.txt
+formatter_pipeline.log
+
+# Test files and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Docker files (don't copy docker files into containers)
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Git files
+.git/
+.gitignore
+
+# Testing and development files
+testing/
+test_*
+*_test.py
+quick_test*
+load_test*
+performance_test*
+production_readiness_test*
+verify_optimization*
+
+# Large data directories (copy specifically if needed)
+weaviate_data/
+n8n-docker/
+
+# Documentation
+README.md
+*.md
+LICENSE
+
+# Environment files
+.env
+.env.*
+
+# Node.js (for frontend)
+node_modules/
+npm-debug.log
+
+# Jupyter notebooks
+*.ipynb
+
+# Output files that shouldn't be in containers
+output.jsonl
+aggregate_results.csv

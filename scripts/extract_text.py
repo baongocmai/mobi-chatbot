@@ -1,11 +1,15 @@
 from pathlib import Path
 import sys
+
+# Thiết lập đường dẫn động
+PROJECT_ROOT = Path(__file__).parent.parent
+LOG_FILE = PROJECT_ROOT / "log.txt"
 import traceback
 import time
 
 
 def debug_log(msg):
-    with open("E:/VHC/cloudserver/log.txt", "a", encoding="utf-8") as f:
+    with open(str(PROJECT_ROOT / "log.txt"), "a", encoding="utf-8") as f:
         f.write(msg + "\n")
 
 debug_log("=== Script Started ===")
@@ -91,7 +95,7 @@ if __name__ == "__main__":
         text = extract_text(file_path)
         debug_log(f"Extracted {len(text)} characters from {file_path}")
 
-        output_dir = Path("E:/VHC/cloudserver/data/text/extracted")
+        output_dir = PROJECT_ROOT / "data" / "text/extracted"
         output_dir.mkdir(parents=True, exist_ok=True)
         output_file = output_dir / f"{file_path.stem}.txt"
 

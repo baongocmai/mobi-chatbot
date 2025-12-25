@@ -1,0 +1,94 @@
+# === WEB FRAMEWORK & API ===
+fastapi>=0.95.0                    # Web framework cho backend API
+uvicorn>=0.22.0                   # ASGI server cho FastAPI
+gunicorn>=21.2.0                  # Production WSGI server for multi-worker deployment
+pydantic>=2.0.0                   # Data validation và serialization
+httpx>=0.24.0                     # HTTP client cho async requests
+aiohttp>=3.8.0                   # Async HTTP client/server cho performance testing
+
+# === AI & ML LIBRARIES ===
+# Google AI
+google-generativeai>=0.8.5        # Google Gemini API
+weaviate-client>=4.7.0            # Vector database client
+
+# OpenAI & Groq
+openai==1.95.1                    # OpenAI API client (cũng dùng cho Groq)
+
+# PyTorch ecosystem (CPU only)
+torch==2.6.0                      # Deep learning framework
+torchvision==0.21.0               # Computer vision models
+torchaudio==2.6.0                 # Audio processing
+
+# Docling ecosystem (Document processing)
+docling==2.39.0                   # Document processing
+docling-core==2.42.0              # Core docling functionality
+docling-ibm-models==3.8.1         # IBM models for docling
+docling-parse==4.1.0              # Parsing utilities
+
+# AI Models & Embeddings
+transformers>=4.30.0              # Hugging Face transformers
+sentence-transformers>=2.2.0      # Sentence embeddings
+huggingface-hub>=0.16.0           # HF model hub client
+
+# === DOCUMENT PROCESSING ===
+unstructured[all-docs]            # Document extraction (PDF, DOCX, etc.)
+python-docx>=0.8.11              # Microsoft Word documents
+pdfplumber>=0.9.0                 # PDF text extraction
+beautifulsoup4>=4.12.0            # HTML/XML parsing
+lxml>=4.9.0                       # XML/HTML parser (backend for bs4)
+pypdf>=3.0.0                      # Additional PDF processing
+
+# === TEXT PROCESSING ===
+rapidfuzz>=3.0.0                  # Fast string matching
+unicodedata2>=15.0.0              # Unicode normalization
+regex>=2023.6.0                   # Advanced regex support
+
+# === DATA PROCESSING ===
+pandas>=1.5.0                     # Data analysis
+numpy>=1.24.0                     # Numerical computing
+openpyxl>=3.1.0                   # Excel file processing
+
+# === ENVIRONMENT & CONFIG ===
+python-dotenv>=1.0.0              # Environment variables loading
+
+# === EMAIL FUNCTIONALITY ===
+aiosmtplib>=2.0.0                 # Async SMTP client
+email-validator>=2.0.0            # Email validation
+
+# === DATABASE ===
+# PostgreSQL
+psycopg2-binary>=2.9.0            # PostgreSQL adapter
+sqlalchemy>=2.0.0                 # ORM/Database toolkit
+
+# Redis - cache memory and rate limiting
+redis>=4.5.0                      # Redis client
+hiredis>=2.2.0                    # Fast redis parser
+
+# === SYSTEM MONITORING ===
+psutil==7.1.0                     # System and process monitoring for dynamic concurrency
+
+# === ASYNC & CONCURRENCY ===
+asyncio-throttle>=1.0.0           # Rate limiting for async operations
+aiofiles>=23.0.0                  # Async file operations
+
+# === LOGGING & MONITORING ===
+structlog>=23.0.0                 # Structured logging
+python-json-logger>=2.0.0         # JSON logging
+
+# === DEVELOPMENT & TESTING (Optional) ===
+# pytest>=7.0.0                   # Testing framework
+# pytest-asyncio>=0.21.0          # Async testing
+# pytest-cov>=4.0.0               # Coverage reporting
+# black>=23.0.0                   # Code formatting
+# flake8>=6.0.0                   # Linting
+# mypy>=1.0.0                     # Type checking
+
+# === UTILITY LIBRARIES ===
+pathlib-mate>=1.0.0              # Enhanced pathlib
+python-multipart>=0.0.6          # Multipart form data
+typing-extensions>=4.5.0         # Extended typing support
+
+# === SECURITY ===
+cryptography>=41.0.0             # Cryptographic recipes
+bcrypt>=4.0.0                    # Password hashing
+python-jose>=3.3.0               # JWT handling

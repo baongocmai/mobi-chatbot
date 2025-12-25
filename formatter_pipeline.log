@@ -1,173 +1,93 @@
-2025-07-31 17:14:48,533 | INFO | === Bắt đầu quá trình format markdown ===
-2025-07-31 17:20:00,347 | INFO | === Bắt đầu quá trình format markdown ===
-2025-07-31 17:20:00,444 | INFO | Tìm thấy 3 file markdown trong thư mục E:\VHC\cloudserver\data\text\cleaned
-2025-07-31 17:20:00,444 | INFO | --- Bắt đầu format file: file_0.md ---
-2025-07-31 17:20:00,448 | INFO | Format phần 1/1 của file_0.md
-2025-07-31 17:20:00,449 | INFO | LLM Formatter - Prompt tokens: 950
-2025-07-31 17:20:03,444 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
-2025-07-31 17:20:03,466 | INFO | LLM Formatter - Output tokens: 618
-2025-07-31 17:20:03,467 | INFO | Đã lưu file đã format: E:\VHC\cloudserver\data\text\formatted\file_0.md
-2025-07-31 17:20:03,467 | INFO | --- Bắt đầu format file: file_1.md ---
-2025-07-31 17:20:04,618 | INFO | Format phần 1/1 của file_1.md
-2025-07-31 17:20:04,622 | INFO | LLM Formatter - Prompt tokens: 13558
-2025-07-31 17:20:05,234 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 413 Payload Too Large"
-2025-07-31 17:20:05,235 | WARNING | LLM formatting attempt 1 failed (groq): APIStatusError - Error code: 413 - {'error': {'message': 'Request too large for model `llama-3.3-70b-versatile` in organization `org_01k1d1r0hwen4ay6deb8te8sfe` service tier `on_demand` on tokens per minute (TPM): Limit 12000, Requested 14812, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
-2025-07-31 17:20:05,236 | INFO | Retrying in 2.18 seconds... (attempt 2/4)
-2025-07-31 17:20:10,900 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 413 Payload Too Large"
-2025-07-31 17:20:10,902 | WARNING | LLM formatting attempt 2 failed (groq): APIStatusError - Error code: 413 - {'error': {'message': 'Request too large for model `llama-3.3-70b-versatile` in organization `org_01k1d1r0hwen4ay6deb8te8sfe` service tier `on_demand` on tokens per minute (TPM): Limit 12000, Requested 14812, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
-2025-07-31 17:20:10,903 | INFO | Retrying in 4.37 seconds... (attempt 3/4)
-2025-07-31 17:20:18,986 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 413 Payload Too Large"
-2025-07-31 17:20:18,987 | WARNING | LLM formatting attempt 3 failed (groq): APIStatusError - Error code: 413 - {'error': {'message': 'Request too large for model `llama-3.3-70b-versatile` in organization `org_01k1d1r0hwen4ay6deb8te8sfe` service tier `on_demand` on tokens per minute (TPM): Limit 12000, Requested 14812, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
-2025-07-31 17:20:18,987 | INFO | Retrying in 8.04 seconds... (attempt 4/4)
-2025-07-31 17:20:30,690 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 413 Payload Too Large"
-2025-07-31 17:20:30,691 | ERROR | LLM formatting failed after 4 attempts (groq): APIStatusError - Error code: 413 - {'error': {'message': 'Request too large for model `llama-3.3-70b-versatile` in organization `org_01k1d1r0hwen4ay6deb8te8sfe` service tier `on_demand` on tokens per minute (TPM): Limit 12000, Requested 14812, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
-2025-07-31 17:20:30,691 | INFO | Fallback: returning original content without LLM formatting
-2025-07-31 17:20:30,692 | INFO | Đã lưu file đã format: E:\VHC\cloudserver\data\text\formatted\file_1.md
-2025-07-31 17:20:30,693 | INFO | --- Bắt đầu format file: file_2.md ---
-2025-07-31 17:20:31,209 | INFO | Format phần 1/1 của file_2.md
-2025-07-31 17:20:31,213 | INFO | LLM Formatter - Prompt tokens: 9800
-2025-07-31 17:20:48,323 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
-2025-07-31 17:20:48,387 | INFO | LLM Formatter - Output tokens: 5914
-2025-07-31 17:20:48,388 | INFO | Đã lưu file đã format: E:\VHC\cloudserver\data\text\formatted\file_2.md
-2025-07-31 17:20:48,388 | INFO | === Kết thúc quá trình format markdown ===
-2025-07-31 17:21:12,727 | INFO | === Bắt đầu quá trình format markdown ===
-2025-07-31 17:21:12,794 | INFO | Tìm thấy 3 file markdown trong thư mục E:\VHC\cloudserver\data\text\cleaned
-2025-07-31 17:21:12,794 | INFO | --- Bắt đầu format file: file_0.md ---
-2025-07-31 17:21:12,798 | INFO | Format phần 1/1 của file_0.md
-2025-07-31 17:21:12,799 | INFO | LLM Formatter - Prompt tokens: 950
-2025-07-31 17:21:13,579 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 404 Not Found"
-2025-07-31 17:21:13,584 | ERROR | LLM formatting failed with non-retryable error (groq): NotFoundError - Error code: 404 - {'error': {'message': 'The model `llama-3-8b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}
-2025-07-31 17:21:13,584 | INFO | Fallback: returning original content without LLM formatting
-2025-07-31 17:21:13,585 | INFO | Đã lưu file đã format: E:\VHC\cloudserver\data\text\formatted\file_0.md
-2025-07-31 17:21:13,585 | INFO | --- Bắt đầu format file: file_1.md ---
-2025-07-31 17:21:14,837 | INFO | Format phần 1/1 của file_1.md
-2025-07-31 17:21:14,842 | INFO | LLM Formatter - Prompt tokens: 13558
-2025-07-31 17:21:15,179 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 404 Not Found"
-2025-07-31 17:21:15,182 | ERROR | LLM formatting failed with non-retryable error (groq): NotFoundError - Error code: 404 - {'error': {'message': 'The model `llama-3-8b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}
-2025-07-31 17:21:15,183 | INFO | Fallback: returning original content without LLM formatting
-2025-07-31 17:21:15,184 | INFO | Đã lưu file đã format: E:\VHC\cloudserver\data\text\formatted\file_1.md
-2025-07-31 17:21:15,185 | INFO | --- Bắt đầu format file: file_2.md ---
-2025-07-31 17:21:15,561 | INFO | Format phần 1/1 của file_2.md
-2025-07-31 17:21:15,564 | INFO | LLM Formatter - Prompt tokens: 9800
-2025-07-31 17:21:16,093 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 404 Not Found"
-2025-07-31 17:21:16,094 | ERROR | LLM formatting failed with non-retryable error (groq): NotFoundError - Error code: 404 - {'error': {'message': 'The model `llama-3-8b-versatile` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}
-2025-07-31 17:21:16,094 | INFO | Fallback: returning original content without LLM formatting
-2025-07-31 17:21:16,095 | INFO | Đã lưu file đã format: E:\VHC\cloudserver\data\text\formatted\file_2.md
-2025-07-31 17:21:16,095 | INFO | === Kết thúc quá trình format markdown ===
-2025-07-31 17:22:10,998 | INFO | === Bắt đầu quá trình format markdown ===
-2025-07-31 17:22:11,060 | INFO | Tìm thấy 3 file markdown trong thư mục E:\VHC\cloudserver\data\text\cleaned
-2025-07-31 17:22:11,060 | INFO | --- Bắt đầu format file: file_0.md ---
-2025-07-31 17:22:11,064 | INFO | Format phần 1/1 của file_0.md
-2025-07-31 17:22:11,064 | INFO | LLM Formatter - Prompt tokens: 950
-2025-07-31 17:22:11,715 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
-2025-07-31 17:22:11,722 | ERROR | LLM formatting failed with non-retryable error (groq): BadRequestError - Error code: 400 - {'error': {'message': '`max_tokens` must be less than or equal to `8192`, the maximum value for `max_tokens` is less than the `context_window` for this model', 'type': 'invalid_request_error'}}
-2025-07-31 17:22:11,723 | INFO | Fallback: returning original content without LLM formatting
-2025-07-31 17:22:11,724 | INFO | Đã lưu file đã format: E:\VHC\cloudserver\data\text\formatted\file_0.md
-2025-07-31 17:22:11,724 | INFO | --- Bắt đầu format file: file_1.md ---
-2025-07-31 17:22:12,926 | INFO | Format phần 1/1 của file_1.md
-2025-07-31 17:22:12,929 | INFO | LLM Formatter - Prompt tokens: 13558
-2025-07-31 17:22:13,201 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
-2025-07-31 17:22:13,203 | ERROR | LLM formatting failed with non-retryable error (groq): BadRequestError - Error code: 400 - {'error': {'message': '`max_tokens` must be less than or equal to `8192`, the maximum value for `max_tokens` is less than the `context_window` for this model', 'type': 'invalid_request_error'}}
-2025-07-31 17:22:13,204 | INFO | Fallback: returning original content without LLM formatting
-2025-07-31 17:22:13,205 | INFO | Đã lưu file đã format: E:\VHC\cloudserver\data\text\formatted\file_1.md
-2025-07-31 17:22:13,205 | INFO | --- Bắt đầu format file: file_2.md ---
-2025-07-31 17:22:13,625 | INFO | Format phần 1/1 của file_2.md
-2025-07-31 17:22:13,627 | INFO | LLM Formatter - Prompt tokens: 9800
-2025-07-31 17:22:14,022 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
-2025-07-31 17:22:14,024 | ERROR | LLM formatting failed with non-retryable error (groq): BadRequestError - Error code: 400 - {'error': {'message': '`max_tokens` must be less than or equal to `8192`, the maximum value for `max_tokens` is less than the `context_window` for this model', 'type': 'invalid_request_error'}}
-2025-07-31 17:22:14,025 | INFO | Fallback: returning original content without LLM formatting
-2025-07-31 17:22:14,027 | INFO | Đã lưu file đã format: E:\VHC\cloudserver\data\text\formatted\file_2.md
-2025-07-31 17:22:14,027 | INFO | === Kết thúc quá trình format markdown ===
-2025-07-31 17:24:26,281 | INFO | === Bắt đầu quá trình format markdown ===
-2025-07-31 17:24:26,362 | INFO | Tìm thấy 3 file markdown trong thư mục E:\VHC\cloudserver\data\text\cleaned
-2025-07-31 17:24:26,362 | INFO | --- Bắt đầu format file: file_0.md ---
-2025-07-31 17:24:26,366 | INFO | Format phần 1/1 của file_0.md
-2025-07-31 17:24:26,367 | INFO | LLM Formatter - Prompt tokens: 950
-2025-07-31 17:24:29,533 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
-2025-07-31 17:24:29,544 | INFO | LLM Formatter - Output tokens: 670
-2025-07-31 17:24:29,545 | INFO | Đã lưu file đã format: E:\VHC\cloudserver\data\text\formatted\file_0.md
-2025-07-31 17:24:29,546 | INFO | --- Bắt đầu format file: file_1.md ---
-2025-07-31 17:24:30,086 | INFO | Format phần 1/2 của file_1.md
-2025-07-31 17:24:30,088 | INFO | LLM Formatter - Prompt tokens: 7290
-2025-07-31 17:24:30,088 | WARNING | Input prompt (7290 tokens) exceeds maximum allowed input tokens (7040). This may cause API errors.
-2025-07-31 17:24:30,333 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 413 Payload Too Large"
-2025-07-31 17:24:30,335 | WARNING | LLM formatting attempt 1 failed (groq): APIStatusError - Error code: 413 - {'error': {'message': 'Request too large for model `llama3-8b-8192` in organization `org_01k1d1r0hwen4ay6deb8te8sfe` service tier `on_demand` on tokens per minute (TPM): Limit 6000, Requested 8836, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
-2025-07-31 17:24:30,335 | INFO | Retrying in 2.09 seconds... (attempt 2/4)
-2025-07-31 17:24:35,926 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 413 Payload Too Large"
-2025-07-31 17:24:35,927 | WARNING | LLM formatting attempt 2 failed (groq): APIStatusError - Error code: 413 - {'error': {'message': 'Request too large for model `llama3-8b-8192` in organization `org_01k1d1r0hwen4ay6deb8te8sfe` service tier `on_demand` on tokens per minute (TPM): Limit 6000, Requested 8836, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
-2025-07-31 17:24:35,927 | INFO | Retrying in 4.07 seconds... (attempt 3/4)
-2025-07-31 17:24:43,834 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 413 Payload Too Large"
-2025-07-31 17:24:43,834 | WARNING | LLM formatting attempt 3 failed (groq): APIStatusError - Error code: 413 - {'error': {'message': 'Request too large for model `llama3-8b-8192` in organization `org_01k1d1r0hwen4ay6deb8te8sfe` service tier `on_demand` on tokens per minute (TPM): Limit 6000, Requested 8836, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
-2025-07-31 17:24:43,835 | INFO | Retrying in 8.38 seconds... (attempt 4/4)
-2025-07-31 17:24:55,623 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 413 Payload Too Large"
-2025-07-31 17:24:55,624 | ERROR | LLM formatting failed after 4 attempts (groq): APIStatusError - Error code: 413 - {'error': {'message': 'Request too large for model `llama3-8b-8192` in organization `org_01k1d1r0hwen4ay6deb8te8sfe` service tier `on_demand` on tokens per minute (TPM): Limit 6000, Requested 8836, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
-2025-07-31 17:24:55,624 | INFO | Fallback: returning original content without LLM formatting
-2025-07-31 17:24:55,625 | INFO | Format phần 2/2 của file_1.md
-2025-07-31 17:24:55,627 | INFO | LLM Formatter - Prompt tokens: 6534
-2025-07-31 17:24:56,326 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 413 Payload Too Large"
-2025-07-31 17:24:56,327 | WARNING | LLM formatting attempt 1 failed (groq): APIStatusError - Error code: 413 - {'error': {'message': 'Request too large for model `llama3-8b-8192` in organization `org_01k1d1r0hwen4ay6deb8te8sfe` service tier `on_demand` on tokens per minute (TPM): Limit 6000, Requested 6244, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
-2025-07-31 17:24:56,328 | INFO | Retrying in 2.33 seconds... (attempt 2/4)
-2025-07-31 17:25:11,765 | INFO | === Bắt đầu quá trình format markdown ===
-2025-07-31 17:25:11,862 | INFO | Tìm thấy 3 file markdown trong thư mục E:\VHC\cloudserver\data\text\cleaned
-2025-07-31 17:25:11,863 | INFO | --- Bắt đầu format file: file_0.md ---
-2025-07-31 17:25:11,867 | INFO | Format phần 1/1 của file_0.md
-2025-07-31 17:25:11,868 | INFO | LLM Formatter - Prompt tokens: 950
-2025-07-31 17:25:14,136 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
-2025-07-31 17:25:14,150 | INFO | LLM Formatter - Output tokens: 618
-2025-07-31 17:25:14,152 | INFO | Đã lưu file đã format: E:\VHC\cloudserver\data\text\formatted\file_0.md
-2025-07-31 17:25:14,152 | INFO | --- Bắt đầu format file: file_1.md ---
-2025-07-31 17:25:15,367 | INFO | Format phần 1/1 của file_1.md
-2025-07-31 17:25:15,371 | INFO | LLM Formatter - Prompt tokens: 13558
-2025-07-31 17:25:16,182 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 413 Payload Too Large"
-2025-07-31 17:25:16,183 | WARNING | LLM formatting attempt 1 failed (groq): APIStatusError - Error code: 413 - {'error': {'message': 'Request too large for model `llama-3.3-70b-versatile` in organization `org_01k1d1r0hwen4ay6deb8te8sfe` service tier `on_demand` on tokens per minute (TPM): Limit 12000, Requested 14812, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
-2025-07-31 17:25:16,183 | INFO | Retrying in 2.13 seconds... (attempt 2/4)
-2025-07-31 17:25:47,831 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 413 Payload Too Large"
-2025-07-31 17:25:47,834 | WARNING | LLM formatting attempt 2 failed (groq): APIStatusError - Error code: 413 - {'error': {'message': 'Request too large for model `llama-3.3-70b-versatile` in organization `org_01k1d1r0hwen4ay6deb8te8sfe` service tier `on_demand` on tokens per minute (TPM): Limit 12000, Requested 14812, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
-2025-07-31 17:25:47,835 | INFO | Retrying in 4.40 seconds... (attempt 3/4)
-2025-07-31 17:25:55,910 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 413 Payload Too Large"
-2025-07-31 17:25:55,911 | WARNING | LLM formatting attempt 3 failed (groq): APIStatusError - Error code: 413 - {'error': {'message': 'Request too large for model `llama-3.3-70b-versatile` in organization `org_01k1d1r0hwen4ay6deb8te8sfe` service tier `on_demand` on tokens per minute (TPM): Limit 12000, Requested 14812, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
-2025-07-31 17:25:55,911 | INFO | Retrying in 8.31 seconds... (attempt 4/4)
-2025-07-31 17:26:07,781 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 413 Payload Too Large"
-2025-07-31 17:26:07,782 | ERROR | LLM formatting failed after 4 attempts (groq): APIStatusError - Error code: 413 - {'error': {'message': 'Request too large for model `llama-3.3-70b-versatile` in organization `org_01k1d1r0hwen4ay6deb8te8sfe` service tier `on_demand` on tokens per minute (TPM): Limit 12000, Requested 14812, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
-2025-07-31 17:26:07,782 | INFO | Fallback: returning original content without LLM formatting
-2025-07-31 17:26:07,785 | INFO | Đã lưu file đã format: E:\VHC\cloudserver\data\text\formatted\file_1.md
-2025-07-31 17:26:07,785 | INFO | --- Bắt đầu format file: file_2.md ---
-2025-07-31 17:26:08,097 | INFO | Format phần 1/1 của file_2.md
-2025-07-31 17:26:08,099 | INFO | LLM Formatter - Prompt tokens: 9800
-2025-07-31 17:26:26,102 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
-2025-07-31 17:26:26,109 | INFO | LLM Formatter - Output tokens: 5914
-2025-07-31 17:26:26,112 | INFO | Đã lưu file đã format: E:\VHC\cloudserver\data\text\formatted\file_2.md
-2025-07-31 17:26:26,112 | INFO | === Kết thúc quá trình format markdown ===
-2025-07-31 17:26:51,485 | INFO | === Bắt đầu quá trình format markdown ===
-2025-07-31 17:26:51,550 | INFO | Tìm thấy 3 file markdown trong thư mục E:\VHC\cloudserver\data\text\cleaned
-2025-07-31 17:26:51,551 | INFO | --- Bắt đầu format file: file_0.md ---
-2025-07-31 17:26:51,555 | INFO | Format phần 1/1 của file_0.md
-2025-07-31 17:26:51,555 | INFO | LLM Formatter - Prompt tokens: 950
-2025-07-31 17:26:53,634 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
-2025-07-31 17:26:53,648 | INFO | LLM Formatter - Output tokens: 618
-2025-07-31 17:26:53,650 | INFO | Đã lưu file đã format: E:\VHC\cloudserver\data\text\formatted\file_0.md
-2025-07-31 17:26:53,650 | INFO | --- Bắt đầu format file: file_1.md ---
-2025-07-31 17:26:54,413 | INFO | Format phần 1/2 của file_1.md
-2025-07-31 17:26:54,416 | INFO | LLM Formatter - Prompt tokens: 9262
-2025-07-31 17:26:54,713 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
-2025-07-31 17:26:54,715 | INFO | Retrying request to /chat/completions in 3.000000 seconds
-2025-07-31 17:27:17,333 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
-2025-07-31 17:27:17,338 | INFO | LLM Formatter - Output tokens: 8288
-2025-07-31 17:27:17,338 | INFO | Format phần 2/2 của file_1.md
-2025-07-31 17:27:17,339 | INFO | LLM Formatter - Prompt tokens: 4561
-2025-07-31 17:27:27,727 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
-2025-07-31 17:27:27,730 | INFO | LLM Formatter - Output tokens: 4313
-2025-07-31 17:27:27,731 | INFO | Đã lưu file đã format: E:\VHC\cloudserver\data\text\formatted\file_1.md
-2025-07-31 17:27:27,732 | INFO | --- Bắt đầu format file: file_2.md ---
-2025-07-31 17:27:27,954 | INFO | Format phần 1/2 của file_2.md
-2025-07-31 17:27:27,956 | INFO | LLM Formatter - Prompt tokens: 9193
-2025-07-31 17:27:28,266 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
-2025-07-31 17:27:28,267 | INFO | Retrying request to /chat/completions in 38.000000 seconds
-2025-07-31 17:28:29,978 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
-2025-07-31 17:28:29,986 | INFO | LLM Formatter - Output tokens: 7065
-2025-07-31 17:28:29,987 | INFO | Format phần 2/2 của file_2.md
-2025-07-31 17:28:29,987 | INFO | LLM Formatter - Prompt tokens: 873
-2025-07-31 17:28:31,382 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
-2025-07-31 17:28:31,725 | INFO | LLM Formatter - Output tokens: 733
-2025-07-31 17:28:31,727 | INFO | Đã lưu file đã format: E:\VHC\cloudserver\data\text\formatted\file_2.md
-2025-07-31 17:28:31,728 | INFO | === Kết thúc quá trình format markdown ===
+2025-12-12 09:40:57,762 | INFO | === Bắt đầu quá trình format markdown ===
+2025-12-12 09:40:57,913 | INFO | Tìm thấy 0 file markdown trong thư mục G:\chatbot\bot\mobi-chatbot\data\markdown\cleaned
+2025-12-12 09:40:57,916 | INFO | === Kết thúc quá trình format markdown ===
+2025-12-12 09:41:01,218 | INFO | === Bắt đầu quá trình format markdown ===
+2025-12-12 09:41:01,303 | INFO | Tìm thấy 0 file markdown trong thư mục G:\chatbot\bot\mobi-chatbot\data\markdown\cleaned
+2025-12-12 09:41:01,304 | INFO | === Kết thúc quá trình format markdown ===
+2025-12-12 09:41:04,041 | INFO | === Bắt đầu quá trình format markdown ===
+2025-12-12 09:41:04,109 | INFO | Tìm thấy 0 file markdown trong thư mục G:\chatbot\bot\mobi-chatbot\data\markdown\cleaned
+2025-12-12 09:41:04,111 | INFO | === Kết thúc quá trình format markdown ===
+2025-12-12 09:41:06,254 | INFO | === Bắt đầu quá trình format markdown ===
+2025-12-12 09:41:06,325 | INFO | Tìm thấy 0 file markdown trong thư mục G:\chatbot\bot\mobi-chatbot\data\markdown\cleaned
+2025-12-12 09:41:06,327 | INFO | === Kết thúc quá trình format markdown ===
+2025-12-12 09:51:47,970 | INFO | === Bắt đầu quá trình format markdown ===
+2025-12-12 09:51:48,059 | INFO | Tìm thấy 9 file markdown trong thư mục G:\chatbot\bot\mobi-chatbot\data\markdown\cleaned
+2025-12-12 09:51:48,065 | INFO | --- Bắt đầu format file: 6523_MOBIFONE-KHDN_Huong dan trien khai MobiFone Cloud (6).md ---
+2025-12-12 09:51:48,348 | INFO | Format phần 1/1 của 6523_MOBIFONE-KHDN_Huong dan trien khai MobiFone Cloud (6).md
+2025-12-12 09:51:48,352 | INFO | LLM Formatter - Prompt tokens: 4932
+2025-12-12 09:52:07,099 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-12 09:52:07,118 | INFO | LLM Formatter - Output tokens: 4616
+2025-12-12 09:52:07,119 | INFO | Đã lưu file đã format: G:\chatbot\bot\mobi-chatbot\data\markdown\formatted\6523_MOBIFONE-KHDN_Huong dan trien khai MobiFone Cloud (6).md
+2025-12-12 09:52:07,120 | INFO | --- Bắt đầu format file: Bang-gia-MobiFoneCloud.md ---
+2025-12-12 09:52:07,141 | INFO | Format phần 1/1 của Bang-gia-MobiFoneCloud.md
+2025-12-12 09:52:07,141 | INFO | LLM Formatter - Prompt tokens: 950
+2025-12-12 09:52:08,648 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-12 09:52:08,648 | INFO | LLM Formatter - Output tokens: 607
+2025-12-12 09:52:08,648 | INFO | Đã lưu file đã format: G:\chatbot\bot\mobi-chatbot\data\markdown\formatted\Bang-gia-MobiFoneCloud.md
+2025-12-12 09:52:08,648 | INFO | --- Bắt đầu format file: Bảng giá các dịch vụ MobiFone Cloud.md ---
+2025-12-12 09:52:08,699 | INFO | Format phần 1/1 của Bảng giá các dịch vụ MobiFone Cloud.md
+2025-12-12 09:52:08,699 | INFO | LLM Formatter - Prompt tokens: 2371
+2025-12-12 09:52:11,935 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-12 09:52:11,938 | INFO | LLM Formatter - Output tokens: 1434
+2025-12-12 09:52:11,940 | INFO | Đã lưu file đã format: G:\chatbot\bot\mobi-chatbot\data\markdown\formatted\Bảng giá các dịch vụ MobiFone Cloud.md
+2025-12-12 09:52:11,940 | INFO | --- Bắt đầu format file: HDSD-Portal-Cloud.md ---
+2025-12-12 09:52:12,540 | INFO | Format phần 1/2 của HDSD-Portal-Cloud.md
+2025-12-12 09:52:12,543 | INFO | LLM Formatter - Prompt tokens: 9262
+2025-12-12 09:52:12,713 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-12 09:52:12,714 | INFO | Retrying request to /chat/completions in 36.000000 seconds
+2025-12-12 09:53:09,228 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-12 09:53:09,235 | INFO | LLM Formatter - Output tokens: 8885
+2025-12-12 09:53:09,235 | INFO | Format phần 2/2 của HDSD-Portal-Cloud.md
+2025-12-12 09:53:09,241 | INFO | LLM Formatter - Prompt tokens: 4561
+2025-12-12 09:53:09,387 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-12 09:53:09,391 | INFO | Retrying request to /chat/completions in 22.000000 seconds
+2025-12-12 09:53:41,093 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-12 09:53:41,100 | INFO | LLM Formatter - Output tokens: 4268
+2025-12-12 09:53:41,100 | INFO | Đã lưu file đã format: G:\chatbot\bot\mobi-chatbot\data\markdown\formatted\HDSD-Portal-Cloud.md
+2025-12-12 09:53:41,100 | INFO | --- Bắt đầu format file: MobiFone_Ban cong bo trung tam dich vu - portal cloud.md ---
+2025-12-12 09:53:41,501 | INFO | Format phần 1/2 của MobiFone_Ban cong bo trung tam dich vu - portal cloud.md
+2025-12-12 09:53:41,501 | INFO | LLM Formatter - Prompt tokens: 9193
+2025-12-12 09:53:41,704 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-12 09:53:41,705 | INFO | Retrying request to /chat/completions in 44.000000 seconds
+2025-12-12 09:54:49,911 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-12 09:54:49,955 | INFO | LLM Formatter - Output tokens: 8471
+2025-12-12 09:54:49,955 | INFO | Format phần 2/2 của MobiFone_Ban cong bo trung tam dich vu - portal cloud.md
+2025-12-12 09:54:49,955 | INFO | LLM Formatter - Prompt tokens: 873
+2025-12-12 09:54:50,121 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-12 09:54:50,129 | INFO | Retrying request to /chat/completions in 4.000000 seconds
+2025-12-12 09:54:55,381 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-12 09:54:55,381 | INFO | LLM Formatter - Output tokens: 675
+2025-12-12 09:54:55,391 | INFO | Đã lưu file đã format: G:\chatbot\bot\mobi-chatbot\data\markdown\formatted\MobiFone_Ban cong bo trung tam dich vu - portal cloud.md
+2025-12-12 09:54:55,391 | INFO | --- Bắt đầu format file: VB_DEN_4311_MOBIFONE-GPDVS_20241011_20250113_112546_1.md ---
+2025-12-12 09:54:55,613 | INFO | Format phần 1/1 của VB_DEN_4311_MOBIFONE-GPDVS_20241011_20250113_112546_1.md
+2025-12-12 09:54:55,613 | INFO | LLM Formatter - Prompt tokens: 4772
+2025-12-12 09:54:55,831 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-12 09:54:55,831 | INFO | Retrying request to /chat/completions in 22.000000 seconds
+2025-12-12 09:55:32,871 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-12 09:55:32,887 | INFO | LLM Formatter - Output tokens: 4246
+2025-12-12 09:55:32,890 | INFO | Đã lưu file đã format: G:\chatbot\bot\mobi-chatbot\data\markdown\formatted\VB_DEN_4311_MOBIFONE-GPDVS_20241011_20250113_112546_1.md
+2025-12-12 09:55:32,891 | INFO | --- Bắt đầu format file: VB_DEN_4449_MOBIFONE-GPDVS_20241021_20250113_155017.md ---
+2025-12-12 09:55:32,987 | INFO | Format phần 1/1 của VB_DEN_4449_MOBIFONE-GPDVS_20241021_20250113_155017.md
+2025-12-12 09:55:32,988 | INFO | LLM Formatter - Prompt tokens: 4858
+2025-12-12 09:55:33,168 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-12 09:55:33,168 | INFO | Retrying request to /chat/completions in 20.000000 seconds
+2025-12-12 09:55:59,042 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-12 09:55:59,056 | INFO | LLM Formatter - Output tokens: 4212
+2025-12-12 09:55:59,095 | INFO | Đã lưu file đã format: G:\chatbot\bot\mobi-chatbot\data\markdown\formatted\VB_DEN_4449_MOBIFONE-GPDVS_20241021_20250113_155017.md
+2025-12-12 09:55:59,095 | INFO | --- Bắt đầu format file: VB_DEN_4449_MOBIFONE-GPDVS_20241021_20250113_155017_1.md ---
+2025-12-12 09:55:59,190 | INFO | Format phần 1/1 của VB_DEN_4449_MOBIFONE-GPDVS_20241021_20250113_155017_1.md
+2025-12-12 09:55:59,192 | INFO | LLM Formatter - Prompt tokens: 4858
+2025-12-12 09:55:59,362 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-12 09:55:59,367 | INFO | Retrying request to /chat/completions in 20.000000 seconds
+2025-12-12 09:56:25,161 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-12 09:56:25,172 | INFO | LLM Formatter - Output tokens: 4212
+2025-12-12 09:56:25,173 | INFO | Đã lưu file đã format: G:\chatbot\bot\mobi-chatbot\data\markdown\formatted\VB_DEN_4449_MOBIFONE-GPDVS_20241021_20250113_155017_1.md
+2025-12-12 09:56:25,173 | INFO | --- Bắt đầu format file: VB_DEN_4928_MOBIFONE-GPDVS_20241113_20250113_111809_1.md ---
+2025-12-12 09:56:25,245 | INFO | Format phần 1/1 của VB_DEN_4928_MOBIFONE-GPDVS_20241113_20250113_111809_1.md
+2025-12-12 09:56:25,247 | INFO | LLM Formatter - Prompt tokens: 4508
+2025-12-12 09:56:25,408 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-12-12 09:56:25,412 | INFO | Retrying request to /chat/completions in 19.000000 seconds
+2025-12-12 09:56:50,145 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2025-12-12 09:56:50,151 | INFO | LLM Formatter - Output tokens: 3910
+2025-12-12 09:56:50,154 | INFO | Đã lưu file đã format: G:\chatbot\bot\mobi-chatbot\data\markdown\formatted\VB_DEN_4928_MOBIFONE-GPDVS_20241113_20250113_111809_1.md
+2025-12-12 09:56:50,161 | INFO | === Kết thúc quá trình format markdown ===

@@ -1,0 +1,56 @@
+# ==========================================================================
+# FRONTEND .DOCKERIGNORE - Optimize build context
+# ==========================================================================
+
+# Dependencies (will be installed in container)
+node_modules/
+
+# Production build (will be built in container)
+dist/
+build/
+
+# Development files
+.env.local
+.env.development
+.env.test
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Testing
+coverage/
+.nyc_output/
+
+# Documentation
+*.md
+README.*
+
+# Git
+.git/
+.gitignore
+
+# Docker files
+Dockerfile*
+docker-compose*
+
+# Backend files (not needed in frontend build)
+backend/
+data/
+weaviate_data/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp

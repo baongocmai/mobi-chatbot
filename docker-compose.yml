@@ -1,21 +1,145 @@
-version: "3.8"
 services:
-  backend:
-    build: ./backend
-    container_name: backend
-    expose:
-      - "5000"
+  # Vector Database
+  weaviate:
+    image: semitechnologies/weaviate:1.28.4
+    container_name: weaviate
+    ports:
+      - "8080:8080"
+      - "50051:50051"
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'        # 2 CPU cores for vector operations
+          memory: 2G         # 2GB for vector storage and processing
+        reservations:
+          cpus: '1.0'
+          memory: 1G
+    environment:
+      - AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED=true
+      - DEFAULT_VECTORIZER_MODULE=none
+      - ENABLE_MODULES=text2vec-openai
+      - OPENAI_APIKEY=${OPENAI_APIKEY:-}
+      - PERSISTENCE_DATA_PATH=/var/lib/weaviate
+      - QUERY_DEFAULTS_LIMIT=20
+      - CLUSTER_HOSTNAME=node1
+      - CLUSTER_GOSSIP_BIND_PORT=7100
+      - CLUSTER_DATA_BIND_PORT=7101
+    volumes:
+      - ./weaviate_data:/var/lib/weaviate
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:8080/v1/.well-known/ready"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
     networks:
       - app-network
+    restart: unless-stopped
 
+  # Redis Cache
+  redis:
+    image: redis:7.2-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes --maxmemory 512mb --maxmemory-policy allkeys-lru
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'        # Redis is I/O bound, needs minimal CPU
+          memory: 768M       # 768MB total (512MB data + 256MB overhead)
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+    volumes:
+      - redis_data:/data
+    networks:
+      - app-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Backend API
+  backend:
+    build: 
+      context: .  # Use root directory as build context
+      dockerfile: backend/Dockerfile
+    container_name: backend
+    expose:
+      - "8000"
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    deploy:
+      resources:
+        limits:
+          cpus: '4.0'        # 4 CPU cores for 6 Gunicorn workers (tăng từ 3)
+          memory: 4G         # 4GB for 6 workers + AI processing + cache (tăng từ 3G)
+        reservations:
+          cpus: '2.0'        # Reserve 2 cores minimum
+          memory: 2G         # Reserve 2GB minimum (tăng từ 1.5G)
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+        window: 60s
+    environment:
+      # Infrastructure connections
+      - WEAVIATE_HOST=http://weaviate:8080
+      - REDIS_URL=redis://redis:6379
+      # Performance tuning - có thể override từ .env hoặc docker run
+      - API_WORKERS=${API_WORKERS:-6}
+      - MAX_CONCURRENT_REQUESTS=${MAX_CONCURRENT_REQUESTS:-800}
+      - CPU_THREADS=${CPU_THREADS:-6}
+      - IO_THREADS=${IO_THREADS:-12}
+      - MAX_REQUESTS_PER_USER=${MAX_REQUESTS_PER_USER:-20}
+      - REQUEST_TIMEOUT=${REQUEST_TIMEOUT:-30}
+    env_file:
+      - ./.env
+    volumes:
+      # Mount data folder (không cần rebuild khi data thay đổi)
+      - ./data:/app/data:ro
+    depends_on:
+      weaviate:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  # Frontend
   frontend:
     build: ./frontend
     container_name: frontend
-    expose:
-      - "80"
+    ports:
+      - "3000:80"  # Map host 3000 to container 80
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'        # Frontend is static, minimal CPU
+          memory: 256M       # Nginx + static files
+        reservations:
+          cpus: '0.1'
+          memory: 64M
     networks:
       - app-network
+    restart: unless-stopped
 
+  # Reverse Proxy
   nginx:
     image: nginx:latest
     container_name: nginx
@@ -23,12 +147,31 @@ services:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
     ports:
       - "80:80"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'        # Nginx is efficient, minimal CPU needed
+          memory: 128M       # Very lightweight
+        reservations:
+          cpus: '0.1'
+          memory: 32M
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
     depends_on:
-      - backend
-      - frontend
+      backend:
+        condition: service_healthy
+      frontend:
+        condition: service_healthy
     networks:
       - app-network
+    restart: unless-stopped
 
 networks:
   app-network:
     driver: bridge
+
+volumes:
+  redis_data:
