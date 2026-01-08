@@ -1,55 +1,229 @@
 # clear redis 
 docker exec redis redis-cli FLUSHALL
 
+docker exec redis redis-cli KEYS "*"
 
-# các câu hỏi test trong locust 
-Simple Questions (40% traffic):
-"MobiFone Cloud là gì?"
-"Giá cước Cloud Server như thế nào?"
-"Cách đăng ký dịch vụ Cloud Storage?"
-"MobiFone Cloud có những dịch vụ nào?"
-"Hướng dẫn tạo tài khoản Cloud?"
-Medium Questions (40% traffic):
-"So sánh giữa Cloud VPS và Cloud Server"
-"Cách backup và restore dữ liệu trên Cloud"
-"Hướng dẫn cấu hình Load Balancer"
-"Thiết lập VPN kết nối đến Cloud Server"
-"Monitoring và alerting cho Cloud services"
-Complex Questions (20% traffic):
-"Thiết kế kiến trúc microservices trên MobiFone Cloud với high availability"
-"Ước tính chi phí triển khai hệ thống e-commerce 100,000 users/day"
-"Setup CI/CD pipeline với Kubernetes"
+# test cache script
+.\test_cache.ps1
+
+# expose link 
+docker ps --filter "name=nginx" --format "{{.Names}}: {{.Ports}}"
+
+Get-Process ngrok -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep -Seconds 2; Start-Process ngrok -ArgumentList "http 80" -WindowStyle Normal
+
+# testing 
+locust -f locustfile_chatbot.py --host=http://localhost:8000
+
+môi trường test 
+## Phần cứng Server (Host Machine)
+- CPU: 8 cores (Intel/AMD)
+- RAM: 8GB total
+- Storage: SSD
+- Network: Localhost (không qua internet)
+-> môi trường test với 8GB RAM, 8 cores, backend 4GB RAM, 4 workers, 
+MAX_CONCURRENT_REQUESTS = 200, test với 24 câu hỏi từ tài liệu đc dùng cho bot 
+3 kịch bản đc setup từ 50, 100 đến 200 người dùng đồng thời 
+
+### Lưu ý về Network Environment:
+**Test hiện tại: LOCALHOST**
+- Latency: ~0-1ms (gần như 0)
+- Bandwidth: Không giới hạn
+- Không qua firewall/router/SSL
+- Kết quả: Performance TỐI ƯU (không thực tế với user)
+
+**Production thực tế: INTERNET**
+- Latency: +50-200ms (tùy vị trí user)
+- Qua ngrok: +50-150ms latency
+- Qua SSL/TLS: +20-50ms overhead
+- Có packet loss: 0.1-1%
+- Kết quả: Response time cao hơn 150-300ms so với localhost
+
+→ Test localhost để đo performance backend thuần
+→ Nên test thêm qua ngrok/internet để có kết quả thực tế
+
+## Docker Resources Configuration
+### Backend (FastAPI + Gunicorn)
+- RAM Limit: 4GB
+- CPU Limit: 4 cores
+- Workers: 4-6 (default: 6 trong docker-compose)
+- Threads: 
+  + CPU threads: 4
+  + IO threads: 8
+
+### Weaviate (Vector Database)
+- RAM Limit: 2GB
+- CPU Limit: 2 cores
+- Version: 1.28.4
+
+### Redis (Cache)
+- RAM Limit: 768MB
+- CPU Limit: 0.5 cores
+- Version: 7.2-alpine
+
+## Backend Configuration (.env & config.py)
+- MAX_CONCURRENT_REQUESTS: 200
+- API_WORKERS: 4
+- CACHE_TTL: 3600s (1 hour)
+- EMBEDDING_CACHE_SIZE: 1000
+- QUERY_CACHE_SIZE: 500
+- LLM Provider: Google Gemini 2.5 Flash
+- Embedding Model: text-embedding-004
+
+## Test Configuration
+- Test Tool: Locust 2.x
+- Test Mode: Web UI
+- Host Target: http://localhost:8000
+- Network: Loopback (không có network latency)
+- Date: December 26, 2025
+
+# các câu hỏi test trong locust (DỰA TRÊN TÀI LIỆU NỘI BỘ THỰC TẾ)
+
+## Simple Questions (10 câu - 70% traffic)
+Nguồn: Bảng giá và Hướng dẫn triển khai MobiFone Cloud
+Đặc điểm: Câu hỏi ngắn, dễ cache, trả lời nhanh, thông tin cụ thể
+
+1. "Gói CLOUD 1 có cấu hình như thế nào?" (weight: 40)
+2. "Giá gói CLOUD 2 trả trước 1 tháng ổ cứng SSD là bao nhiêu?" (weight: 35)
+3. "MobiFone Cloud hỗ trợ những hệ điều hành nào?" (weight: 35)
+4. "Website dịch vụ MobiFone Cloud là gì?" (weight: 30)
+5. "Thời gian chính thức triển khai dịch vụ MobiFone Cloud?" (weight: 30)
+6. "Giá dịch vụ có bao gồm chi phí cài đặt ban đầu không?" (weight: 25)
+7. "Hình thức thanh toán của MobiFone Cloud?" (weight: 25)
+8. "Giá mua thêm 1 core CPU là bao nhiêu?" (weight: 20)
+9. "Giá mua thêm 1 GB RAM là bao nhiêu?" (weight: 20)
+10. "Chi phí 10GB SSD bổ sung là bao nhiêu?" (weight: 18)
+
+## Medium Questions (9 câu - 25% traffic)
+Nguồn: HDSD Portal Cloud và Bảng giá chi tiết
+Đặc điểm: Cần RAG search, so sánh, hướng dẫn từng bước, tốn tài nguyên vừa phải
+
+1. "Các bước đăng ký dịch vụ cho khách hàng cá nhân?" (weight: 15)
+2. "So sánh giá gói CLOUD 3 giữa ổ SSD và HDD trả trước 6 tháng?" (weight: 15)
+3. "Quy trình tạo máy ảo trên Portal Cloud có những bước nào?" (weight: 12)
+4. "Làm thế nào để nâng cấp cấu hình máy ảo?" (weight: 12)
+5. "Các tính năng vận hành máy ảo bao gồm những gì?" (weight: 10)
+6. "Cách tạo và quản lý volume trên MobiFone Cloud?" (weight: 10)
+7. "Đối tượng khách hàng của MobiFone Cloud là ai?" (weight: 8)
+8. "Gói CLOUD 5 có giá bao nhiêu khi trả trước 12 tháng ổ HDD?" (weight: 8)
+9. "Region trong Portal Cloud là gì?" (weight: 6)
+
+## Complex Questions (5 câu - 5% traffic)
+Nguồn: Tài liệu nội bộ đầy đủ (HDSD, Hướng dẫn triển khai, Quy trình)
+Đặc điểm: Câu hỏi phức tạp, cần tổng hợp nhiều nguồn, trả lời dài, tốn tài nguyên cao
+
+1. "So sánh chi tiết giá tất cả các gói CLOUD từ 1 đến 6 với các kỳ hạn khác nhau?" (weight: 3)
+2. "Quy trình phối hợp triển khai kinh doanh dịch vụ giữa các đơn vị MobiFone?" (weight: 3)
+3. "Hướng dẫn đầy đủ các bước tạo backup bucket và xác thực cấp phền đọc ghi?" (weight: 2)
+4. "Chi phí phát triển và duy trì dịch vụ cho Đại lý và AM/KAM được tính như thế nào?" (weight: 2)
+5. "Các chức năng của hệ thống Portal Cloud được phân quyền cho người dùng bao gồm những gì?" (weight: 1)
+
+Phân bố traffic thực tế:
+- Simple: ~70% requests (weight tổng: 278/389 = 71.5%)
+- Medium: ~25% requests (weight tổng: 96/389 = 24.7%)
+- Complex: ~5% requests (weight tổng: 11/389 = 2.8%)
+
+# set up kịch bản 
+1. 50 người, ram up 5 users/second, run time: 3m? 
+2. 100 người, ram up 10, run time: 5m
+3. 200 người, ram up 10, run time: 5m
+
 
 # kết quả test 
-tổng quan 
-Total Requests: 13,087 requests
-Success Rate: 100.0% ✅ (0 failures!)
-Average Response Time: 776ms
-Requests/sec: 31.70 RPS
-Max Response Time: 31.07s (câu hỏi phức tạp)
-phân tích theo loại câu hỏi
-Simple Questions (739 requests):
+## kịch bản 1
+**Tổng quan:**
+- Total Requests: 2,325
+- Failed Requests: 2 (0.09%)
+- Success Rate: 99.9% 
+- Average Response Time: 5,221ms (5.2s)
+- Max Response Time: 32,178ms (32.2s)
+- Requests/sec: 17.90 RPS
 
-Average: 2,176ms
-Median: 360ms
-P95: 12,000ms
-P99: 16,000ms
-Medium Questions (236 requests):
+**Đánh giá:**
+-  Success rate xuất sắc (99.9% - chỉ 2 lỗi)
+-  Response time tốt: 5.2s average
+-  Max 32s cho câu hỏi phức tạp (RAG + LLM)
+-  Baseline tốt cho so sánh với kịch bản khác
 
-Average: 4,048ms
-Median: 2,000ms
-P95: 14,000ms
-P99: 27,000ms
-Complex Questions (27 requests):
+## kịch bản 2 
+**Tổng quan:**
+- Total Requests: 7,112
+- Failed Requests: 4 (0.06%)
+- Success Rate: 99.9% 
+- Average Response Time: 6,218ms (6.2s)
+- Max Response Time: 32,314ms (32.3s)
+- Requests/sec: 40.30 RPS
 
-Average: 3,798ms
-Median: 2,200ms
-P95: 14,000ms
-P99: 15,000ms
+**Đánh giá:**
+-  Success rate xuất sắc (99.9% - chỉ 4 lỗi)
+-  Hệ thống rất ổn định với 100 concurrent users
+-  Response time cao (6.2s avg) nhưng chấp nhận được với chatbot LLM
+-  Max 32s cho câu hỏi phức tạp (bình thường với RAG + Gemini)
+-  Throughput tốt: 40 RPS
 
-Kết luận: 
-Success Rate 100% - Không có request nào failed
-RPS: 31.7 - Xử lý tốt 50 users đồng thời
-Median response: 230ms - Rất nhanh cho cached requests
-Cache đang hoạt động - Simple questions có median 360ms
-P99: 13s-16s - Một số requests phức tạp chậm (chấp nhận được với LLM)
+**Kết luận:** Hệ thống xử lý tốt 100 users, sẵn sàng test 200 users
+
+## kịch bản 3 
+**Tổng quan:**
+- Total Requests: 11,191
+- Failed Requests: 6 (0.05%)
+- Success Rate: 99.9% 
+- Average Response Time: 8,137ms (8.1s)
+- Max Response Time: 32,710ms (32.7s)
+- Requests/sec: 60.20 RPS
+
+**Đánh giá:**
+-  Success rate vẫn xuất sắc (99.9% - chỉ 6 lỗi)
+-  Hệ thống vẫn ổn định với 200 concurrent users (MAX_CONCURRENT_REQUESTS)
+-  Response time tăng lên 8.1s (tăng ~2s so với 100 users)
+-  Max vẫn ~32-33s cho câu hỏi phức tạp (consistent)
+-  Throughput scale tốt: 60 RPS (x3 so với 50 users)
+-  Chỉ 6 lỗi trong 11,191 requests → Rất ổn định
+
+**Kết luận:** Hệ thống handle tốt đến 200 concurrent users
+
+---
+
+# TỔNG KẾT 3 KỊCH BẢN
+
+## So sánh Performance
+
+| Metric | 50 Users | 100 Users | 200 Users | Xu hướng |
+|--------|----------|-----------|-----------|----------|
+| **Success Rate** | 99.9% | 99.9% | 99.9% |  Ổn định |
+| **Avg Response** | 5.2s | 6.2s | 8.1s | Tăng tuyến tính |
+| **Max Response** | 32.2s | 32.3s | 32.7s |  Stable |
+| **RPS** | 17.90 | 40.30 | 60.20 |  Scale tốt |
+| **Failed** | 2 | 4 | 6 |   Rất ít |
+| **Total Requests** | 2,325 | 7,112 | 11,191 | Tăng |
+
+## Kết luận chung
+
+###  Điểm mạnh:
+1. **Độ ổn định cao**: Success rate 99.9% ở cả 3 kịch bản
+2. **Scale tốt**: RPS tăng tuyến tính với số users (17→40→60)
+3. **Ít lỗi**: Chỉ 2-6 lỗi trên hàng nghìn requests
+4. **Xử lý tốt MAX limit**: 200 concurrent users vẫn stable
+
+###  Điểm cần lưu ý:
+1. **Response time cao**: 5-8 giây
+2. **Complex queries chậm**: 32-33 giây cho câu hỏi phức tạp
+3. **Tăng tuyến tính**: Response time tăng ~1.5s mỗi khi double users
+
+### Khuyến nghị Production:
+1. **Optimal range**: 50-100 concurrent users cho response time tốt (<6s)
+2. **Max capacity**: Hệ thống handle được 200 users (99.9% success)
+3. **Monitor**: Cần theo dõi LLM API latency và Weaviate search time
+4. **Cache**: Cache đang hoạt động tốt, giúp giảm load
+5. **Scale**: Có thể scale horizontal nếu cần xử lý >200 users
+
+### Production Recommendations:
+- **Soft limit**: 100 concurrent users (response time tốt)
+- **Hard limit**: 200 concurrent users (vẫn stable)
+- **Alert threshold**: Success rate < 95% hoặc Avg response > 10s
+- **Network overhead**: +150-300ms khi deploy qua internet 
+
+# test fail là do backend đạt giới hạn khi xử lý đồng thời. 
+nhưng code đã có xử lý error 
+Internal errors → Trả về message: "Xin lỗi, tôi gặp sự cố kỹ thuật..."
+Overload - quá tải → Trả về 503: "Hệ thống đang quá tải..."
+cơ chế cache: chỉ cache câu trả lời thành công, không cache error message

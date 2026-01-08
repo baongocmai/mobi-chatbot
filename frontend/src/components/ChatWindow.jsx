@@ -99,10 +99,17 @@ const handleSend = async (q) => {
   // Use relative URL to work with both localhost and ngrok
   const API_URL = "/api";
 
+  // Get or create persistent user ID for cache optimization
+  let userId = localStorage.getItem('chatbot_user_id');
+  if (!userId) {
+    userId = "web_user_" + Date.now();
+    localStorage.setItem('chatbot_user_id', userId);
+  }
+
   try {
     const requestData = {
       question: currentQuestion,
-      user_id: "web_user_" + Date.now(), // Generate unique user ID
+      user_id: userId, // Use persistent user ID for better cache hit rate
       history: historyPairs,
     };
     
